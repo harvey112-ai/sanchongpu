@@ -42,17 +42,18 @@ export function startConfig({ city, district, slug, title, nick }, edge, made) {
 }
 
 /* ---------- 向 OpenStreetMap 要資料 ---------- */
-export function overpassQuery(edge, pad = .012) {
+/** lanes：連有名字的巷弄一起抓，範圍小的時候才需要 */
+export function overpassQuery(edge, lanes = false, pad = lanes ? .004 : .012) {
   const b = box(edge), f = v => v.toFixed(4);
   return `[out:json][timeout:120][bbox:${f(b[0] - pad)},${f(b[1] - pad)},${f(b[2] + pad)},${f(b[3] + pad)}];
-(way[highway~"^(motorway|trunk|primary|secondary|tertiary)$"];way[highway~"^(residential|unclassified)$"][name];
+(way[highway~"^(motorway|trunk|primary|secondary|tertiary)$"];way[highway~"^(residential|unclassified${lanes ? "|service|living_street" : ""})$"][name];
 way[leisure=park][name];relation[leisure=park][name];way[natural=water];relation[natural=water];way[waterway=river][name];
 node[railway=station][name];);out geom;`;
 }
-export async function fetchOSM(edge) {
+export async function fetchOSM(edge, lanes) {
   let last;
   for (const u of OVERPASS) try {
-    const r = await fetch(u, { method: "POST", body: new URLSearchParams({ data: overpassQuery(edge) }), headers: typeof window === "undefined" ? { "User-Agent": "district-food-map-kit" } : {} });
+    const r = await fetch(u, { method: "POST", body: new URLSearchParams({ data: overpassQuery(edge, lanes) }), headers: typeof window === "undefined" ? { "User-Agent": "district-food-map-kit" } : {} });
     if (r.ok) return await r.json(); last = r.status;
   } catch (e) { last = e.message; }
   throw new Error(`OpenStreetMap 現在忙線中（${last}），等一兩分鐘再試`);
@@ -76,9 +77,9 @@ export function makeMap(edge, osm, { street = 260, streets = 160 } = {}) {
   const wet = p => water.some(r => inside(p, r.l));
 
   /* 道路：同名同級的路接起來；分隔島兩側只留一條；切到區內、水上和邊界旁 */
-  const CLASS = { motorway: 0, trunk: 0, primary: 1, secondary: 2, tertiary: 2, residential: 3, unclassified: 3 }, by = new Map();
+  const CLASS = { motorway: 0, trunk: 0, primary: 1, secondary: 2, tertiary: 2, residential: 3, unclassified: 3, service: 3, living_street: 3 }, by = new Map();
   for (const x of els) { const c = CLASS[x.tags?.highway]; if (c === undefined || !x.geometry || x.tags.tunnel === "yes") continue;
-    const nm = clean(x.tags.name || x.tags.ref); if (/機車道|公車專用|自行車|匝道|便道/.test(nm)) continue;   // 不是給人認路用的
+    const nm = clean(x.tags.name || x.tags.ref); if (/機車道|公車專用|自行車|匝道|便道|地下道|停車場/.test(nm)) continue;   // 不是給人認路用的
     const k = c + nm; if (!by.has(k)) by.set(k, { c, n: nm, ways: [] }); by.get(k).ways.push(ll(x.geometry)); }
   const roads = [];
   for (const { c, n, ways } of by.values()) {
@@ -87,7 +88,8 @@ export function makeMap(edge, osm, { street = 260, streets = 160 } = {}) {
       if (len(run) < (c === 3 ? street : Math.min(130, street))) continue; kept.push(simplify(run, c === 3 ? 7 : 5, K)); }
     if (kept.length) roads.push({ c, n, l: kept, m: kept.reduce((t, l) => t + len(l), 0) });
   }
-  const big = roads.filter(r => r.c < 3).sort((a, b) => a.c - b.c || b.m - a.m), small = roads.filter(r => r.c === 3).sort((a, b) => b.m - a.m).slice(0, streets);
+  if (!roads.some(r => r.c === 1)) for (const r of roads.filter(r => r.c === 2 && r.n).sort((a, b) => b.m - a.m).slice(0, 3)) r.c = 1;   // 範圍裡沒有主要道路，就把最長的幾條升上來
+  const big = roads.filter(r => r.c < 3 && (r.n || r.c < 2)).sort((a, b) => a.c - b.c || b.m - a.m), small = roads.filter(r => r.c === 3).sort((a, b) => b.m - a.m).slice(0, streets);
   /* 公園 */
   const parks = [];
   for (const x of els) if (x.tags?.leisure === "park") for (const r of rings(x, ll)) if (r.length > 3 && Math.abs(area(r)) * K[0] * K[1] > 4000 && inTown(mid(r))) parks.push({ n: clean(x.tags.name), l: simplify([...r, r[0]], 5, K).slice(0, -1) });
