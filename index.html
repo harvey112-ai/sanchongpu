@@ -1527,6 +1527,10 @@ function loadShops(){ gotAt=Date.now(); fetch(CONFIG.API).then(r=>r.json()).then
 }).catch(()=>{}); }
 if(CONFIG.API){ loadShops();  /* 從桌面打開時不會重新載入，離開超過 5 分鐘再回來就自己更新名單 */
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&Date.now()-gotAt>3e5) loadShops(); }); }
+/* 網站有新版就自己換：打開時、離開再回來時各問一次。正在操作的人不打擾，同一版只換一次，避免一直重新整理 */
+function freshen(){ if(document.hidden||location.protocol==="blob:") return; fetch(location.pathname,{method:"HEAD",cache:"no-cache"}).then(r=>{ const t=Date.parse(r.headers.get("last-modified")||""), mine=Date.parse(document.lastModified); if(!r.ok||!(t-mine>2000)) return;
+  if(view!=="home"||moved&&!back) return; let done; try{ done=sessionStorage.getItem("sc-ver"); sessionStorage.setItem("sc-ver",t); }catch{ return; } if(done!==String(t)) location.reload(); }).catch(()=>{}); }
+let back=false, leftAt=0; freshen(); document.addEventListener("visibilitychange",()=>{ if(document.hidden){ leftAt=Date.now(); return; } back=Date.now()-leftAt>6e4; if(back) freshen(); });
 </script>
 </body>
 </html>
