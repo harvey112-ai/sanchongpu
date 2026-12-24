@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>開一區新的美食手帖</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/wdxl-lubrifont-tc@5.3.2/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5.3.2/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5.3.2/700.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FAFAF3;color:#2B4238;font:500 16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 16px 48px;display:grid;gap:28px;grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+header{background:#B2D2A9;border-bottom:3px solid #2B4238;padding:22px 16px}header div{max-width:1148px;margin:auto}
+h1{font:400 38px/1.15 "WDXL Lubrifont TC","Noto Sans TC",sans-serif;letter-spacing:.05em;margin:0 0 6px}p{margin:0}
+form{display:grid;gap:16px;align-content:start}label{display:grid;gap:5px;font-weight:700}label small{font-weight:500;color:#4C6157;font-size:14px}
+input,select{font:inherit;color:inherit;width:100%;height:48px;border:2.5px solid #2B4238;border-radius:8px;background:#fff;padding:0 12px}
+button,.dl a{min-height:52px;border:3px solid #2B4238;border-radius:10px;font:700 17px/1.2 inherit;font-family:inherit;cursor:pointer;padding:0 16px}
+.go{background:#B4472A;color:#fff;font-size:18px}.go[disabled]{background:#4C6157;cursor:wait}
+:focus-visible{outline:3px solid #B4472A;outline-offset:3px}
+#msg{min-height:26px;font-weight:700}#msg.bad{color:#A03D22}
+.view{border:3px solid #2B4238;border-radius:12px;overflow:hidden;height:680px;background:#B2D2A9;display:grid;place-items:center;text-align:center}.view iframe{width:100%;height:100%;border:0}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.dl a{display:inline-flex;align-items:center;background:#fff;color:inherit;text-decoration:none}.dl a:first-child{background:#F6B73C}
+ol{margin:18px 0 0;padding-left:22px}li{margin-bottom:6px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.view{height:560px}h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header><div><h1>開一區新的美食手帖</h1><p>選好行政區，就會自動畫出那一區的復古地圖，下載後就是一個能用的網站。</p></div></header>
+<main>
+<form id="f">
+  <label>縣市<select id="city" required><option>載入中…</option></select></label>
+  <label>行政區<select id="district" required></select></label>
+  <label>網站名稱<input id="title" maxlength="12" required></label>
+  <label>暱稱<small>會印在票券和印章上，例如「三重埔」</small><input id="nick" maxlength="5" required></label>
+  <label>英文代號<small>小寫英文，當作網址的一部分，例如 banqiao</small><input id="slug" pattern="[a-z][a-z0-9-]{1,30}" required></label>
+  <label>「家」的位置<small>緯度,經度。建議放附近的車站或路口，不要放自己家，因為任何人都看得到。留空會先放在車站旁邊</small><input id="home" placeholder="25.01452, 121.46384" inputmode="text"></label>
+  <button class="go" id="go">產生這一區</button>
+  <p id="msg" role="status"></p>
+</form>
+<section aria-label="預覽">
+  <div class="view" id="view"><p>產生後，這裡會出現可以操作的預覽</p></div>
+  <div class="dl" id="dl" hidden></div>
+  <ol id="next" hidden><li>除了 index.html，其他四個檔案放進 <b id="where"></b>，之後加店、改設定都從這裡改。</li><li>店家名單、試算表和上線步驟，照<a href="https://github.com/harvey112-ai/sanchongpu/tree/main/kit#readme">說明文件</a>做。</li></ol>
+</section>
+</main>
+<script type="module">
+import { ATLAS_URL, townList, townEdge, fetchOSM, makeMap, startConfig, inside } from "./tools/map.mjs";
+import { renderPage } from "./tools/render.mjs";
+const $ = id => document.getElementById(id), text = u => fetch(u).then(r => { if (!r.ok) throw new Error("有檔案讀不到，請重新整理再試"); return r.text(); });
+const say = (t, bad) => { $("msg").textContent = t; $("msg").className = bad ? "bad" : ""; };
+const ORDER = "台北市 新北市 基隆市 桃園市 新竹市 新竹縣 宜蘭縣 苗栗縣 台中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 台南市 高雄市 屏東縣 花蓮縣 台東縣 澎湖縣 金門縣 連江縣".split(" ");
+let topo, urls = [];
+const fill = (el, list) => el.replaceChildren(...list.map(v => new Option(v, v)));
+const towns = () => { fill($("district"), townList(topo).filter(t => t.city === $("city").value).map(t => t.district).sort((a, b) => a.localeCompare(b, "zh-Hant"))); names(); };
+const names = () => { const d = $("district").value, a = d.length > 2 ? d.replace(/[區鄉鎮市]$/, "") : d; $("title").value = a + "美食手帖"; $("nick").value = a; };
+$("city").onchange = towns; $("district").onchange = names;
+fetch(ATLAS_URL).then(r => r.json()).then(j => { topo = j; fill($("city"), ORDER); $("city").value = "新北市"; towns(); }).catch(() => say("行政區資料讀不到，請檢查網路後重新整理", true));
+$("f").onsubmit = async e => {
+  e.preventDefault(); if (!topo) return; $("go").disabled = true;
+  try {
+    say("正在向 OpenStreetMap 要道路資料，大約半分鐘…");
+    const city = $("city").value, district = $("district").value, slug = $("slug").value, edge = townEdge(topo, city, district), made = makeMap(edge, await fetchOSM(edge));
+    const c = startConfig({ city, district, slug, title: $("title").value.trim(), nick: $("nick").value.trim() }, edge, made.config);
+    if ($("home").value.trim()) { const h = $("home").value.split(/[,，\s]+/).filter(Boolean).map(Number); if (h.length !== 2 || !h.every(Number.isFinite) || !inside(h, edge)) throw new Error(`「家」的位置不在${district}裡，請檢查緯度和經度的順序`); c.home = h; c.homeNote = "出發點"; }
+    const [page, icons, leafletJs, leafletCss] = await Promise.all(["src/page.html", "src/icons.svg", "src/vendor/leaflet.js", "src/vendor/leaflet.css"].map(text));
+    const site = renderPage(c, { page, icons, leafletJs, leafletCss, map: made.map, edge, shops: [] });
+    urls.forEach(URL.revokeObjectURL); urls = [];
+    const link = (s, type) => { const u = URL.createObjectURL(new Blob([s], { type: type + ";charset=utf-8" })); urls.push(u); return u; };
+    const f = document.createElement("iframe"); f.title = c.title + "預覽"; f.src = link(site, "text/html"); $("view").replaceChildren(f);
+    $("dl").replaceChildren(...[["index.html", site, "text/html"], ["config.json", JSON.stringify(c, null, 1) + "\n", "application/json"], ["map.txt", made.map, "text/plain"], ["edge.json", JSON.stringify(edge) + "\n", "application/json"], ["shops.json", "[]\n", "application/json"]].map(([n, s, t]) => { const a = document.createElement("a"); a.href = link(s, t); a.download = n; a.textContent = n === "index.html" ? "下載網站 index.html" : n; return a; }));
+    $("where").textContent = `kit/districts/${slug}/`; $("dl").hidden = $("next").hidden = false; window.made = { config: c, map: made.map, edge, site };
+    say("完成：" + Object.entries(made.stats).map(([k, v]) => `${k} ${v}`).join("、"));
+  } catch (err) { say(err.message, true); } finally { $("go").disabled = false; }
+};
+</script>
+</body>
+</html>
