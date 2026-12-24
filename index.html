@@ -716,8 +716,9 @@ h2:focus,#done:focus{outline:0}
 .sign>button:hover{background:#ffffffb0}
 .kinds{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:10px 10px 8px}.kinds::-webkit-scrollbar{display:none}
 .kind{flex:none;height:44px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;font-size:15px;font-weight:700;padding:0 11px 0 7px;display:flex;align-items:center;gap:5px;white-space:nowrap}
-.kind svg{width:28px;height:28px}.kind.all{padding:0 13px}
-.kind[aria-pressed=true]{background:var(--yel);box-shadow:inset 0 0 0 2px #fff}
+.kind svg{width:32px;height:32px;padding:3px;border-radius:50%;background:var(--c)}.kind.all{padding:0 13px}
+.kind.all[aria-pressed=true]{background:var(--yel);box-shadow:inset 0 0 0 2px #fff}
+.kind:not(.all)[aria-pressed=true]{background:var(--c);box-shadow:inset 0 0 0 2px #fff,0 3px 0 var(--ink)}
 .ctl{position:fixed;z-index:20;right:10px;bottom:calc(30px + var(--sb));display:flex;flex-direction:column;gap:9px}
 .ctl button{width:46px;height:46px;border:2.5px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 var(--ink)}
 .ctl button:hover{background:var(--yel2)}.ctl button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
@@ -801,7 +802,7 @@ h2:focus,#done:focus{outline:0}
 .shop{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + var(--sb));max-height:58dvh;overflow-y:auto;border:3px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 5px 0 var(--ink);animation:up .26s}
 .shop .hd{display:flex;gap:12px;align-items:center;padding:14px 14px 10px}
 .shop h2{font-size:32px;overflow-wrap:anywhere}.shop h2 small{display:block;font:700 14px/1.3 "Noto Sans TC",sans-serif;letter-spacing:0;margin-top:3px}
-.ic{flex:none;width:56px;height:56px;border:2.5px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center}.ic svg{width:40px;height:40px}.ic.off{border-color:#A3AFA6}.ic.off svg{opacity:.4}
+.ic{flex:none;width:56px;height:56px;border:2.5px solid var(--ink);border-radius:50%;background:var(--c,#fff);display:grid;place-items:center}.ic svg{width:40px;height:40px}
 .shop .bd{padding:0 14px 14px}
 .on{color:#2C6B3F;font-weight:700}.soon{color:#8A4B08;font-weight:700}.off2{color:var(--ink2);font-weight:700}
 .shop .memo{margin:10px 0}
@@ -824,10 +825,10 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;margin:-10px 0}
 .find .field{flex:1 1 180px;min-width:0;margin:0}
 .find label{display:flex;align-items:center;gap:7px;min-height:44px;font-size:15px;font-weight:700;white-space:nowrap}.find input[type=checkbox]{width:22px;height:22px;accent-color:var(--btn)}
 .jump{flex:1 0 100%;display:flex;gap:4px;justify-content:space-between}
-.jump button{flex:1;min-width:0;height:44px;border:0;border-radius:8px;background:none;padding:0;display:grid;place-items:center}.jump button:hover{background:var(--yel2)}.jump svg{width:34px;height:34px}
+.jump button{flex:1;min-width:0;height:44px;border:0;border-radius:8px;background:none;padding:0;display:grid;place-items:center}.jump button:hover{background:var(--yel2)}.jump svg{width:38px;height:38px;padding:4px;border-radius:50%;background:var(--c)}
 #v-list .scroll{padding:0 18px 20px;background:linear-gradient(#E3EBDD 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#E3EBDD 1px,transparent 1px) 0 0/22px 22px var(--paper)}
 #list h3{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;margin:0 -18px;padding:12px 18px 7px;font-size:27px;color:var(--red);background:var(--paper);border-bottom:2.5px solid var(--red)}
-#list h3 svg{width:34px;height:34px}#list h3 small{margin-left:auto;font:500 14px/1 "Noto Sans TC",sans-serif;letter-spacing:0;color:var(--ink2)}
+#list h3 svg{width:36px;height:36px;padding:3px;border-radius:50%;background:var(--c)}#list h3 small{margin-left:auto;font:500 14px/1 "Noto Sans TC",sans-serif;letter-spacing:0;color:var(--ink2)}
 #list ul{padding-bottom:14px}
 .row{width:100%;min-height:46px;display:flex;align-items:baseline;gap:7px;border:0;background:none;padding:10px 0;text-align:left;line-height:1.4}
 .row b{font-size:17px;min-width:0}.row s{flex:1;min-width:10px;border-bottom:2px dotted #8FA294;transform:translateY(-4px)}
@@ -848,19 +849,20 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;margin:-10px 0}
 .toast{position:fixed;z-index:90;left:50%;top:calc(112px + var(--st));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;max-width:88vw;width:max-content}.toast:empty{display:none}
 
 .pin{position:absolute}
-.pin i{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2.5px solid var(--ink);border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--ink);display:grid;place-items:center}
-.pin i svg{width:28px;height:28px}
-.pin.sm i{width:30px;height:30px;margin:-15px 0 0 -15px;border-width:2px}.pin.sm i svg{width:21px;height:21px}
-.pin.xs i{width:24px;height:24px;margin:-12px 0 0 -12px}.pin.xs i svg{width:18px;height:18px}
-.pin.no i{border-color:#A3AFA6;box-shadow:none}.pin.no i svg{opacity:.38}
-.pin.at i{width:54px;height:54px;margin:-27px 0 0 -27px;border:3px solid var(--ink);opacity:1;outline:4px solid var(--yel)}.pin.at i svg{width:38px;height:38px;opacity:1}
+.pin i{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2.5px solid var(--ink);border-radius:50%;background:var(--c,#fff);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center}
+.pin i svg{width:29px;height:29px}
+.pin.sm i{width:30px;height:30px;margin:-15px 0 0 -15px;border-width:2px}.pin.sm i svg{width:22px;height:22px}
+.pin.xs i{width:24px;height:24px;margin:-12px 0 0 -12px}.pin.xs i svg{width:19px;height:19px}
+.pin.at i{width:54px;height:54px;margin:-27px 0 0 -27px;border:3px solid var(--ink);outline:4px solid var(--yel)}.pin.at i svg{width:39px;height:39px}
+.pin q{position:absolute;left:5px;top:-24px;quotes:none;background:var(--ink);color:#fff;border:1.5px solid #fff;border-radius:4px;font:700 12px/15px "Noto Sans TC",sans-serif;padding:0 2px;transform:rotate(8deg)}
+.pin.sm q{left:3px;top:-20px}.pin.xs q{left:2px;top:-18px}.pin.at q{left:12px;top:-32px;font-size:14px;line-height:18px;padding:0 3px}
 .pin s{position:absolute;left:0;top:0;height:2px;margin-top:-1px;background:var(--ink);transform-origin:0 50%}
 .pin u{position:absolute;width:7px;height:7px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink)}
-.pin em{position:absolute;font:700 13px/17px "Noto Sans TC",sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
-.pin em.b{top:23px;transform:translateX(-50%)}.pin em.t{bottom:23px;transform:translateX(-50%)}.pin em.r{left:24px;transform:translateY(-50%)}.pin em.l{right:24px;transform:translateY(-50%)}
-.pin.at em{font-size:15px}.pin.at em.b{top:33px}.pin.at em.t{bottom:33px}.pin.at em.r{left:35px}.pin.at em.l{right:35px}
-.leaflet-marker-icon:focus-visible{outline:0}.leaflet-marker-icon:focus-visible i{outline:3px solid var(--btn);outline-offset:2px}
-/* 老站牌：白底、橘色站名帶、兩支腳 */
+.pin em{--o:23px;position:absolute;font:700 13px/17px "Noto Sans TC",sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none}
+.pin.sm em{--o:18px;font-size:12px;line-height:15px}.pin.xs em{--o:15px}.pin.at em{--o:33px;font-size:15px;line-height:20px}
+.pin em.b{top:var(--o);transform:translateX(-50%)}.pin em.t{bottom:var(--o);transform:translateX(-50%)}.pin em.r{left:var(--o);transform:translateY(-50%)}.pin em.l{right:var(--o);transform:translateY(-50%)}
+.pin em.tip{display:none;bottom:calc(var(--o) + 3px);transform:translateX(-50%);background:var(--ink);color:#fff;text-shadow:none;border-radius:6px;padding:3px 8px;font-size:14px;line-height:19px}
+@media(hover:hover){.leaflet-marker-icon:hover em.tip,.leaflet-marker-icon:focus-visible em.tip{display:block}.leaflet-marker-icon:hover .pin i{filter:brightness(1.05)}}
 .stn{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--ink);border-bottom-width:0;box-shadow:inset 0 -5px 0 var(--btn),0 2px 0 var(--ink);font:400 17px/20px var(--art);letter-spacing:.06em;padding:1px 7px 6px;border-radius:3px 3px 0 0;white-space:nowrap}
 .stn::before,.stn::after{content:"";position:absolute;top:100%;width:2.5px;height:8px;background:var(--ink)}.stn::before{left:7px}.stn::after{right:7px}
 .deco{position:absolute;transform:translate(-50%,-50%);display:block}
@@ -890,7 +892,7 @@ body.modal .shade{display:block}
 .find{padding:10px 26px}.find .field{flex:0 1 320px}.jump{display:none}
 #v-list .scroll{padding:6px 26px 14px}
 #list{columns:3 290px;column-gap:38px;column-rule:2px dashed var(--line)}
-#list h3{position:static;margin:0;padding:9px 0 5px;font-size:24px;break-after:avoid;background:none}#list h3 svg{width:30px;height:30px}
+#list h3{position:static;margin:0;padding:9px 0 5px;font-size:24px;break-after:avoid;background:none}#list h3 svg{width:32px;height:32px}
 #list section{break-inside:auto}#list li{break-inside:avoid}#list ul{padding-bottom:6px}
 .row{min-height:0;padding:5px 0}.row b{font-size:16px}
 #v-list .foot{padding:0;position:absolute;right:26px;top:83px}#v-list .foot .btn{min-height:44px;width:auto!important;font-size:19px;border-width:2.5px}
@@ -1037,6 +1039,7 @@ const BUILTIN = [
 
 /* 分類與圖標。日式照吃的東西分（拉麵＝麵食、丼飯＝飯食），越泰韓義放「異國味」 */
 const CATS = { "飯食":"rice", "麵食":"noodle", "火鍋":"pot", "異國味":"globe", "小吃":"bun", "甜點冰品":"ice", "早午餐":"toast" };
+const TINT = { "飯食":"#FFE08F", "麵食":"#BFE7F0", "火鍋":"#F9BFA9", "異國味":"#C8E2AB", "小吃":"#DCCFEA", "甜點冰品":"#FBCBD7", "早午餐":"#E6D3AE" };
 const OLDCAT = { "異國料理":"異國味", "小吃點心":"小吃" };
 /* 票價：用每間店最低價和最高價的平均來分 */
 const FARES = [["150 以內","普通車",0,150],["150–300","對號快車",150,300],["300 以上","觀光號",300,1e9]];
@@ -1047,6 +1050,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k,d){ try{ return JSON.parse(localStorage.getItem("sc-"+k)) ?? d }catch{ return d } }, set(k,v){ try{ localStorage.setItem("sc-"+k, JSON.stringify(v)) }catch{} } };
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 860px)");
+const tint = c => `--c:${TINT[c]||"#fff"}`;
 const ico = (s,cls="") => `<svg viewBox="0 0 48 48" aria-hidden="true"${cls}><use href="#${CATS[s.cat]||"rice"}"/></svg>`;
 { const wv=(c,o)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="7"><path d="M0 4q4-5 8 0t8 0" fill="none" stroke="${c}" opacity="${o}"/></svg>`)}")`;
   document.documentElement.style.setProperty("--waves",wv("#B4D0A9",1)); document.documentElement.style.setProperty("--waves2",wv("#DAE8D3",1)); }
@@ -1168,15 +1172,15 @@ function spread(list){ /* 太近的圖標互相推開，用細線連回真正位
 }
 function drawPins(){
   pins.clearLayers();
-  const zoomed=map.getZoom()>=17, sm=map.getZoom()<14.25?" sm xs":map.getZoom()<14.75?" sm":"", spots=spread(shops.filter(s=>hasPos(s)&&(s===current||shown().includes(s)))), used=spots.map(({s,x,y})=>{ const r=s===current?31:21; return [x-r,y-r,x+r,y+r]; });
+  const sm=map.getZoom()<14.25?" sm xs":map.getZoom()<14.75?" sm":"", spots=spread(shops.filter(s=>hasPos(s)&&(s===current||shown().includes(s)))), used=spots.map(({s,x,y})=>{ const r=s===current?31:sm?(sm.includes("xs")?13:16):21; return [x-r,y-r,x+r,y+r]; });
   for(const [n,c] of Object.entries(STATIONS)){ const q=map.latLngToLayerPoint(c), w=n.length*8.5+8; used.push([q.x-w,q.y-15,q.x+w,q.y+22]); }
-  const label=({s,x,y})=>{ const on=s===current; if(!zoomed&&!on) return ""; const t=split(s.name)[0], R=on?33:23, h=on?20:17, w=[...t].length*(on?15:13)+4;
-    const tries=[["b",x-w/2,y+R],["r",x+R,y-h/2],["l",x-R-w,y-h/2],["t",x-w/2,y-R-h]], ok=tries.find(([,a,b])=>used.every(u=>a+w<u[0]||a>u[2]||b+h<u[1]||b>u[3]))||(on&&tries[0]); if(!ok) return "";
+  const label=({s,x,y})=>{ const on=s===current; const t=split(s.name)[0], R=on?33:sm?(sm.includes("xs")?15:18):23, h=on?20:sm?15:17, w=[...t].length*(on?15:sm?12:13)+4;
+    const tries=[["b",x-w/2,y+R],["r",x+R,y-h/2],["l",x-R-w,y-h/2],["t",x-w/2,y-R-h]], ok=tries.find(([,a,b])=>used.every(u=>a+w<u[0]||a>u[2]||b+h<u[1]||b>u[3]))||(on&&tries[0]); if(!ok) return `<em class="tip">${esc(t)}</em>`;
     used.push([ok[1],ok[2],ok[1]+w,ok[2]+h]); return `<em class="${ok[0]}">${esc(t)}</em>`; };
   const tags=new Map([...spots].sort((a,b)=>(b.s===current)-(a.s===current)||status(b.s).open-status(a.s).open).map(p=>[p.s,label(p)]));
   spots.forEach(({s,x,y,ox,oy})=>{ const st=status(s), on=s===current, dx=x-ox, dy=y-oy, len=Math.hypot(dx,dy);
     if(len>9) L.marker([s.lat,s.lng],{pane:"lead",interactive:false,keyboard:false,icon:div(`<div class="pin" aria-hidden="true"><s style="width:${len}px;transform:rotate(${Math.atan2(dy,dx)}rad)"></s><u></u></div>`)}).addTo(pins);
-    L.marker([s.lat,s.lng],{icon:div(`<div class="pin${st.open?"":" no"}${on?" at":""}${sm}"><div style="position:absolute;left:${dx}px;top:${dy}px"><i>${ico(s)}</i>${tags.get(s)}</div></div>`),title:s.name,alt:`${s.name}，${st.text}`,zIndexOffset:on?9000:st.open?500:0}).on("click",()=>go(s.id)).addTo(pins); });
+    L.marker([s.lat,s.lng],{icon:div(`<div class="pin${on?" at":sm}" style="${tint(s.cat)}"><div style="position:absolute;left:${dx}px;top:${dy}px"><i>${ico(s)}</i>${st.open||!s.week.some(Boolean)?"":"<q>休</q>"}${tags.get(s)}<span class="sr">${esc(s.name)}，${st.text}</span></div></div>`),riseOnHover:true,zIndexOffset:on?9000:st.open?500:0}).on("click",()=>go(s.id)).addTo(pins); });
 }
 function drawFixed(){
   extra.clearLayers();
@@ -1201,7 +1205,7 @@ const match=()=>shops.filter(s=>(!pick.cats.size||pick.cats.has(s.cat))&&(!pick.
 function pool(){ const m=match(), o=m.filter(s=>status(s).open); return o.length?o:m; }
 $("cats").innerHTML=Object.entries(CATS).map(([n,i])=>`<button class="cat" data-c="${n}" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#${i}"/></svg>${n}</button>`).join("");
 $("fares").innerHTML=FARES.map((f,i)=>`<button class="fare" data-f="${i}" aria-pressed="false"><b>${f[0]}</b>${f[1]}</button>`).join("");
-$("kinds").innerHTML=`<button class="kind all" data-c="">全部</button>`+Object.entries(CATS).map(([n,i])=>`<button class="kind" data-c="${n}"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#${i}"/></svg>${n}</button>`).join("");
+$("kinds").innerHTML=`<button class="kind all" data-c="">全部</button>`+Object.entries(CATS).map(([n,i])=>`<button class="kind" data-c="${n}" style="${tint(n)}"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#${i}"/></svg>${n}</button>`).join("");
 function syncCats(){ $("kinds").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c?pick.cats.has(b.dataset.c):!pick.cats.size)); $("cats").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",pick.cats.has(b.dataset.c))); }
 $("kinds").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const c=b.dataset.c; if(!c) pick.cats.clear(); else pick.cats.has(c)?pick.cats.delete(c):pick.cats.add(c);
   syncCats(); if(view==="shop") go(""); drawPins(); const l=shown().filter(hasPos);
@@ -1242,7 +1246,7 @@ $("goPick").onclick=()=>go("pick"); $("rollBtn").onclick=$("again").onclick=roll
 /* ---------- 店家小卡 ---------- */
 function renderShop(s){
   const st=status(s), dn=tw().getUTCDay(), known=s.week&&s.week.some(Boolean), [n,sub]=split(s.name), el=$("v-shop");
-  el.innerHTML=`<div class="hd"><span class="ic${st.open?"":" off"}">${ico(s)}</span><h2 tabindex="-1" style="flex:1;min-width:0">${esc(n)}${sub?`<small>${esc(sub)}</small>`:""}</h2>${XB}</div>
+  el.innerHTML=`<div class="hd"><span class="ic" style="${tint(s.cat)}">${ico(s)}</span><h2 tabindex="-1" style="flex:1;min-width:0">${esc(n)}${sub?`<small>${esc(sub)}</small>`:""}</h2>${XB}</div>
   <div class="bd"><p><span class="${st.c}">${st.text}</span>${hasPos(s)?`，離${from==="me"?"你":"家"}約 ${far(dist(s))}`:""}</p>
   <div class="memo"><span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div>
   <div class="two"><button class="btn sm" id="share">分享給朋友</button><a class="btn sm main" target="_blank" rel="noopener" href="${esc(mapsUrl(s))}">帶我去</a></div>
@@ -1263,8 +1267,8 @@ function renderList(){
   const q=$("q").value.trim().toLowerCase(), l=byBest(shops.filter(s=>(!$("openOnly").checked||status(s).open)&&(!q||[s.name,s.cat,s.note,s.addr,s.by].join(" ").toLowerCase().includes(q))));
   const cats=[...ORDER,"其他"].map(c=>[c,l.filter(s=>c==="其他"?!ORDER.includes(s.cat):s.cat===c)]).filter(x=>x[1].length);
   $("count").textContent=`${l.length} 間，現在 ${l.filter(s=>status(s).open).length} 間有開`;
-  $("jump").innerHTML=cats.map(([c])=>`<button data-j="${c}" aria-label="${c}">${ico({cat:c})}</button>`).join("");
-  $("list").innerHTML=cats.map(([c,a])=>`<section data-c="${c}"><h3>${ico({cat:c})}${c}<small>${a.length} 間</small></h3><ul>${a.map(s=>{ const st=status(s); return `<li><button class="row${st.open?"":" no"}" data-id="${esc(s.id)}" title="${esc(s.name)}"><b>${esc(split(s.name)[0])}</b><s></s><span>${price(s).replace(" 元","")}</span><small class="${st.c}">${brief(st)}</small></button></li>`; }).join("")}</ul></section>`).join("")||'<p class="none">菜單上沒有這一味。換個字，或推薦一間進來。</p>';
+  $("jump").innerHTML=cats.map(([c])=>`<button data-j="${c}" style="${tint(c)}" aria-label="${c}">${ico({cat:c})}</button>`).join("");
+  $("list").innerHTML=cats.map(([c,a])=>`<section data-c="${c}"><h3 style="${tint(c)}">${ico({cat:c})}${c}<small>${a.length} 間</small></h3><ul>${a.map(s=>{ const st=status(s); return `<li><button class="row${st.open?"":" no"}" data-id="${esc(s.id)}" title="${esc(s.name)}"><b>${esc(split(s.name)[0])}</b><s></s><span>${price(s).replace(" 元","")}</span><small class="${st.c}">${brief(st)}</small></button></li>`; }).join("")}</ul></section>`).join("")||'<p class="none">菜單上沒有這一味。換個字，或推薦一間進來。</p>';
 }
 $("list").onclick=e=>{ const b=e.target.closest(".row"); if(b) go(b.dataset.id); };
 $("jump").onclick=e=>{ const b=e.target.closest("[data-j]"); if(b) $("menuBox").scrollTo({top:document.querySelector(`#list [data-c="${b.dataset.j}"]`).offsetTop-$("list").offsetTop,behavior:calm?"auto":"smooth"}); };
