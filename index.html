@@ -799,12 +799,22 @@ h2:focus,#done:focus{outline:0}
 .stamp{position:absolute;right:12px;top:0;width:92px;height:92px;border:3px solid var(--btn);border-radius:50%;color:var(--red);transform:rotate(-14deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;line-height:1;animation:stamp .22s .62s cubic-bezier(.5,0,.9,.5) both}
 .stamp b{width:100%;text-align:center;border:solid var(--btn);border-width:2.5px 0;font:400 22px/1.25 var(--art)}
 @keyframes stamp{from{transform:rotate(-14deg) scale(2.2);opacity:0}}
+.stamp.gold{width:98px;height:98px;right:9px;top:-3px;gap:1px;background:#F9C74F;border-color:#8A3A1C;color:#8A3A1C;box-shadow:0 0 0 3px #FFF3CF,0 0 0 6px #8A3A1C;font-size:11.500px}.stamp.gold b{border:0;font-size:39px;line-height:1.02;letter-spacing:.04em}
+.stamp.gold::before{content:"";position:absolute;z-index:-1;inset:-34px;border-radius:50%;background:repeating-conic-gradient(#F6B73C 0 9deg,#0000 0 30deg);-webkit-mask:radial-gradient(#0000 56%,#000 57% 69%,#0000 70%);mask:radial-gradient(#0000 56%,#000 57% 69%,#0000 70%);opacity:0;animation:shine .7s .84s ease-out}@keyframes shine{0%{opacity:1;scale:.7}60%{opacity:1}100%{opacity:0;scale:1.25}}
+/* 剪票：票的上緣剪掉一口，紙屑掉下來 */
+.bite{position:absolute;z-index:2;left:50%;top:-3px;width:32px;height:21px;margin-left:-16px;display:none}.punched .bite{display:block}.punch .bite{animation:bite .01s .1s both}@keyframes bite{from{visibility:hidden}}
+.nip,.chip{position:absolute;z-index:3;left:50%;display:none;pointer-events:none}.punch .nip,.punch .chip{display:block}
+.nip{top:-62px;width:72px;height:78px;margin-left:-36px;animation:nip .36s both}@keyframes nip{0%{translate:0 -46px;opacity:0}20%,55%{translate:0 0;opacity:1}100%{translate:10px -60px;opacity:0}}
+.nip g{transform-box:view-box;transform-origin:36px 44px;animation:shutL .36s both}.nip g+g{animation-name:shutR}@keyframes shutL{0%,16%{transform:rotate(-13deg)}28%,50%{transform:none}70%,100%{transform:rotate(-13deg)}}@keyframes shutR{0%,16%{transform:rotate(13deg)}28%,50%{transform:none}70%,100%{transform:rotate(13deg)}}
+.chip{top:2px;width:22px;height:15px;margin-left:-11px;animation:chip .75s .1s cubic-bezier(.4,0,.9,.6) both}@keyframes chip{0%{opacity:1}70%{opacity:1}100%{translate:46px 210px;rotate:420deg;opacity:0}}
+.punch .ticket{animation:thump .22s .1s}.punch .stamp,.punch .stamp::before{animation:none}.punch>i{display:none}
 .memo{display:flex;align-items:center;gap:12px;margin:10px 12px 12px;background:var(--yel2);border:2.5px solid var(--ink);border-radius:6px;padding:8px 12px;font:700 17px/1.45 var(--hand)}.memo svg{flex:none;width:42px;height:42px}
 #v-ticket .foot{position:relative;background:var(--ink);padding-top:14px}
 #v-ticket .foot .btn{min-height:54px}
 #v-ticket .btn.main{border-color:#fff}
 .tk-h p{font-weight:700;font-size:15px;margin-top:3px}
 #tkF.one{grid-template-columns:1fr}#tkF.one .btn{min-height:48px;font-size:22px;background:none;color:#fff;border-color:#8FA294}
+.mini em{position:absolute;right:10px;top:-11px;padding:3px 10px;border:2.500px solid #8A3A1C;border-radius:99px;background:#F9C74F;color:#8A3A1C;font:400 18px/1.15 var(--art);font-style:normal;rotate:4deg}
 .trio{display:grid;gap:14px}
 .mini{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);width:100%;min-height:104px;padding:0;text-align:left;border:3px solid var(--ink);border-radius:12px;background:var(--paper) var(--waves2);box-shadow:0 5px 0 var(--ink);animation:deal .32s cubic-bezier(.2,.8,.3,1.05) both}
 .mini:nth-child(1){transform:rotate(-1.2deg)}.mini:nth-child(2){animation-delay:.09s;transform:rotate(.9deg)}.mini:nth-child(3){animation-delay:.18s;transform:rotate(-.6deg)}
@@ -816,6 +826,7 @@ h2:focus,#done:focus{outline:0}
 .roll svg.d{position:relative;width:min(350px,84vw,52dvh);height:auto;overflow:visible}
 .roll canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .roll.off{pointer-events:none;animation:cloth .36s cubic-bezier(.55,0,.75,.3) both}@keyframes cloth{to{transform:translateY(104%)}}
+.roll::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 4deg at 50% 42%,#F6B73C 0 9deg,#0000 0 24deg);opacity:0}.roll.luck::before{opacity:1;animation:rays .5s ease-out}@keyframes rays{from{opacity:0;scale:.2}}.roll.luck p{background:#F9C74F;color:#8A3A1C}
 .roll.off{border-top:5px solid var(--ink)}
 .roll p{position:relative;font-size:38px;white-space:nowrap;background:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:12px 22px;min-width:250px;max-width:90vw;text-align:center;overflow:hidden}
 
@@ -1377,16 +1388,16 @@ function playDice(t){ /* 播放算好的滾動；碗會被撞得晃一下 */
     for(const b of l) DICE.shadow(g,b,x,y,z); for(const b of l) DICE.draw(g,b,x,y,z);
     for(const [h,p] of t.hits) if(p>.34&&h>felt+.09&&h<=s){ felt=h; buzz(Math.round(8+p*14)); }
     if(s<t.end+.25) requestAnimationFrame(step); })(t0); }
-let rollId=0;
+let rollId=0; const luck=new Set(), punched=new Set(); /* 三顆同點＝大吉，平均 36 次一次 */
 function roll(){
   if(rolling) return; const p=pool(); if(!p.length){ renderFit(); toast("沒有符合的店，換個條件試試"); if(view!=="pick") go("pick"); return; }
-  if(view!=="ticket"||round.length>=most){ round=[]; most=Math.min(3,p.length); }
+  if(view!=="ticket"||round.length>=most){ round=[]; most=Math.min(3,p.length); luck.clear(); punched.clear(); }
   let q=p.filter(s=>!round.includes(s.id)); if(!q.length) q=p;
   let left=q.filter(s=>!seen.includes(s.id)); if(!left.length){ seen=[...round]; left=q; }
   const w=left[Math.floor(Math.random()*left.length)]; rolling=true; rollAt=Date.now(); won=w; seen.push(w.id); round.push(w.id); clearTimeout(rollT);
   const old=view==="ticket"&&$("tk").firstElementChild;
-  const start=()=>{ $("tk").innerHTML=""; $("rollN").textContent="叩隆叩隆…"; $("roll").classList.remove("off"); $("roll").hidden=false; if(view!=="ticket") go("ticket"); if(calm) return reveal(true);
-    const t=nextToss||DICE.make(); nextToss=null; rollId++; playDice(t); rollT=setTimeout(()=>{ $("rollN").textContent="有了！"; rollT=setTimeout(reveal,170); },t.end*1000-40); };
+  const start=()=>{ $("tk").innerHTML=""; $("rollN").textContent="叩隆叩隆…"; $("roll").classList.remove("off","luck"); $("roll").hidden=false; if(view!=="ticket") go("ticket"); if(calm){ if(Math.random()<1/36) luck.add(w.id); return reveal(true); }
+    const t=nextToss||DICE.make(); nextToss=null; const same=t.face.every(n=>n===t.face[0]); if(same) luck.add(w.id); rollId++; playDice(t); rollT=setTimeout(()=>{ $("rollN").textContent=same?"大吉！":"有了！"; if(same){ $("roll").classList.add("luck"); buzz([30,50,30,50,60]); } rollT=setTimeout(reveal,same?750:170); },t.end*1000-40); };
   if(old&&!calm){ old.classList.add("bye"); rollT=setTimeout(start,240); } else start();
 }
 function reveal(quick){ /* 出票；點一下畫面可以跳過動畫 */
@@ -1404,22 +1415,28 @@ function foot(){ const n=round.length, left=most-n;
   $("tkN").textContent={more:`第 ${n} 次，還能再擲 ${left} 次`,last:`第 ${n} 次，擲完了`,only:"符合條件的只有這一間",picked:"就決定是它了",choose:"不能再擲了，挑一張吧"}[mode]; }
 function renderTrio(){ mode="choose"; const l=round.map(id=>shops.find(s=>s.id===id)).filter(Boolean);
   $("tkH").textContent=(NUM[l.length]||l.length)+"張選一張";
-  $("tk").innerHTML=`<div class="out trio">${l.map(s=>`<button class="mini" data-id="${esc(s.id)}" style="${tint(s.cat)}"><i>${ico(s)}</i><span><b>${esc(split(s.name)[0])}</b>${[status(s).text,price(s),hasPos(s)?"約 "+far(dist(s)):""].filter(Boolean).join("<br>")}</span></button>`).join("")}</div>`;
+  $("tk").innerHTML=`<div class="out trio">${l.map(s=>`<button class="mini" data-id="${esc(s.id)}" style="${tint(s.cat)}">${luck.has(s.id)?"<em>大吉</em>":""}<i>${ico(s)}</i><span><b>${esc(split(s.name)[0])}</b>${[status(s).text,price(s),hasPos(s)?"約 "+far(dist(s)):""].filter(Boolean).join("<br>")}</span></button>`).join("")}</div>`;
   fitTicket(); foot(); }
 $("tk").addEventListener("click",e=>{ const b=e.target.closest(".mini"); if(!b) return; won=shops.find(s=>s.id===b.dataset.id); mode="picked"; renderTicket(); buzz(35); $("tkH").focus({preventScroll:true}); });
 $("again").onclick=()=>{ if(mode==="more") roll(); else if(mode==="last"||mode==="picked"){ clearTimeout(rollT); renderTrio(); $("tkH").focus({preventScroll:true}); } else { round=[]; mode="more"; won=null; go("pick"); } };
 function renderTicket(quick){
-  const s=won, st=status(s), [n,sub]=split(s.name), t=tw(), d=dist(s), h=t.getUTCHours();
+  const s=won, st=status(s), [n,sub]=split(s.name), t=tw(), d=dist(s), h=t.getUTCHours(), day=`${t.getUTCFullYear()-1911}.${t.getUTCMonth()+1}.${t.getUTCDate()}`;
   $("tkH").textContent=st.open?"今晚就去這間":"下次去這間";
-  $("tk").innerHTML=`<div class="out${quick?" now":""}"><i></i><article class="ticket"><div class="cap"><span class="art">三重埔晚餐券</span><span>當日有效</span></div>
+  $("tk").innerHTML=`<div class="out${quick?" now":""}${punched.has(s.id)?" punched":""}"><i></i><article class="ticket"><div class="cap"><span class="art">三重埔晚餐券</span><span id="tkTag">${punched.has(s.id)?"已剪票":luck.has(s.id)?"大吉大利":"當日有效"}</span></div><svg class="bite" viewBox="0 0 32 21" aria-hidden="true"><path d="M2 0v8l6 10 8-7 8 7 6-10V0z" fill="#EE9C52"/><path d="M2 0v8l6 10 8-7 8 7 6-10V0" fill="none" stroke="#2B4238" stroke-width="3" stroke-linejoin="round"/></svg>
   <div class="route"><span>${from==="me"?"我的位置":"家"}</span><svg height="14" viewBox="0 0 120 14" preserveAspectRatio="none" fill="none" stroke="#2B4238" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h112M107 2l8 5-8 5"/></svg><span>${d===Infinity?"三重區":"約 "+far(d)}</span></div>
   <h3 class="nm1" id="nm1">${esc(n)}</h3>${sub?`<p class="nm2">${esc(sub)}</p>`:""}<div class="cut"></div>
   <div class="info"><dl class="facts"><dt>時間</dt><dd>${st.text}</dd>${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc((s.addr||"").replace(/^(?:新北市三重區)/,"").replace(/號1樓$/,"號"))||"待補"}<br><button class="lk" data-map style="padding-left:0">在地圖上看</button></dd></dl>
-  <div class="stamp" aria-hidden="true">三重埔<b>${t.getUTCFullYear()-1911}.${t.getUTCMonth()+1}.${t.getUTCDate()}</b>${h<10?"早餐":h<15?"午餐":h<21?"晚餐":"宵夜"}</div></div>
-  <div class="memo">${ico(s)}<span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div></article></div>`;
+  <div class="stamp${luck.has(s.id)?" gold":""}" aria-hidden="true">三重埔<b>${luck.has(s.id)?"大吉":day}</b>${luck.has(s.id)?day:h<10?"早餐":h<15?"午餐":h<21?"晚餐":"宵夜"}</div></div>
+  <div class="memo">${ico(s)}<span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div></article>
+  <svg class="chip" viewBox="0 0 28 19" aria-hidden="true"><path d="M2 2h24v6l-6 9-6-6-6 6-6-9z" fill="#B4472A" stroke="#2B4238" stroke-width="3" stroke-linejoin="round"/></svg>
+  <svg class="nip" viewBox="0 0 72 78" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><path d="M36 44C24 34 15 20 13 5M36 44l-5 25" stroke="#2B4238" stroke-width="15"/><path d="M36 44C24 34 15 20 13 5M36 44l-5 25" stroke="#CFDCCB" stroke-width="8.500"/></g><g><path d="M36 44C48 34 57 20 59 5M36 44l5 25" stroke="#2B4238" stroke-width="15"/><path d="M36 44C48 34 57 20 59 5M36 44l5 25" stroke="#EAF0E3" stroke-width="8.500"/></g><circle cx="36" cy="44" r="5" fill="#F6B73C" stroke="#2B4238" stroke-width="3"/></svg></div>`;
   fitName();
   $("tk").querySelector("[data-map]").onclick=()=>{ backTk=true; go(s.id); }; $("tkGo").href=mapsUrl(s); foot();
 }
+/* 剪票：手指按下「帶我去」就剪，連結照常立刻打開，不耽誤導航。按了又滑開就還原 */
+let nipped=false; function punch(on){ const o=$("tk").querySelector(".out"); if(!won||!o||!$("tkTag")) return; if(on===punched.has(won.id)) return; punched[on?"add":"delete"](won.id); o.classList.toggle("now",!on); o.classList.toggle("punched",on); o.classList.toggle("punch",on&&!calm); $("tkTag").textContent=on?"已剪票":luck.has(won.id)?"大吉大利":"當日有效"; if(on) setTimeout(()=>buzz(25),90); }
+$("tkGo").addEventListener("pointerdown",e=>{ if(e.button||!won||punched.has(won.id)) return; nipped=true; punch(true); }); $("tkGo").addEventListener("click",()=>{ nipped=false; punch(true); });
+for(const t of ["pointerup","pointercancel"]) addEventListener(t,()=>{ if(nipped) setTimeout(()=>{ if(nipped){ nipped=false; punch(false); } },400); });
 document.fonts?.ready.then(()=>{ if(view==="ticket"&&won&&!rolling) fitName(); });
 $("goPick").onclick=()=>go("pick"); $("rollBtn").onclick=roll;
 
