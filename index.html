@@ -752,6 +752,7 @@ h2:focus,#done:focus{outline:0}
 
 #v-pick{background-color:var(--ink);padding:calc(16px + var(--st)) 14px calc(16px + var(--sb))}
 .card{position:relative;flex:1;min-height:0;border-radius:16px;display:flex;flex-direction:column}
+.pp{background:#FBF3E2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Cpath d='M0 5q4-5 8 0t8 0' fill='none' stroke='%23EFDDBB'/%3E%3C/svg%3E")}.pp .cat,.pp .fare{background:#fff}.pp .fare[aria-pressed=true]{background:var(--btn)}
 .card::before,.card::after{content:"";position:absolute;top:83px;width:22px;height:22px;border-radius:50%;background:var(--ink)}
 .card::before{left:-11px}.card::after{right:-11px}
 .card .hd{flex:none;height:95px;margin:0 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px dashed var(--ink)}
@@ -774,32 +775,42 @@ h2:focus,#done:focus{outline:0}
 .card .btn::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--peach);border-radius:5px}
 .lk{border:0;background:none;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:12px 6px;margin:-12px 0}
 
-#v-ticket{background:var(--sage);overflow:hidden}
+#v-ticket{background:linear-gradient(#E98A5E,#F6B73C 62%,#FBE0AE);overflow:hidden;animation:none}
 .scene{position:absolute;inset:0;width:100%;height:100%}
 .tk-h{position:relative;flex:none;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + var(--st)) 18px 8px 20px}.tk-h h2{font-size:36px}
 .mid{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 22px 18px;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center}
-.ticket{position:relative;width:100%;max-width:350px;margin:0 auto;border:3px solid var(--ink);border-radius:12px;background-color:var(--paper);background-image:var(--waves2);transform:rotate(-1.5deg);box-shadow:0 8px 0 var(--ink);animation:print .5s cubic-bezier(.2,.9,.3,1.1)}
-@keyframes print{from{transform:translateY(-70%) rotate(-1.5deg);clip-path:inset(100% 0 0 0)}}
+.ticket{position:relative;width:100%;max-width:350px;margin:0 auto;border:3px solid var(--ink);border-radius:12px;background-color:var(--paper);background-image:var(--waves2);transform:rotate(-1.5deg);box-shadow:0 8px 0 var(--ink);animation:print .62s both,thump .24s .8s}
+@keyframes print{0%{transform:translateY(-100%);clip-path:inset(100% -6px -12px);animation-timing-function:steps(9)}88%{transform:none;clip-path:inset(0 -6px -12px)}100%{transform:rotate(-1.5deg);clip-path:inset(-12px -6px -12px)}}
+@keyframes thump{30%{transform:rotate(-2.6deg) translateY(5px) scale(.985)}65%{transform:rotate(-.9deg) translateY(-2px)}}
+.out{position:relative;width:100%;max-width:350px;margin:0 auto}
+.out>i{position:absolute;z-index:1;left:-9px;right:-9px;top:-8px;height:15px;border-radius:8px;background:var(--ink);box-shadow:inset 0 5px 0 #46604f;animation:gone .2s .62s both}@keyframes gone{to{opacity:0}}
+.out.bye{animation:bye .24s cubic-bezier(.5,0,.9,.6) both}@keyframes bye{to{transform:translate(-115%,-40px) rotate(-16deg)}}
+.out.now *{animation:none!important}.out.now>i{display:none}
 .ticket .cap{display:flex;justify-content:space-between;align-items:center;background:var(--btn);color:#fff;border-bottom:3px solid var(--ink);border-radius:8px 8px 0 0;padding:9px 16px 8px;font-size:14px;font-weight:700}.ticket .cap .art{font-size:22px;letter-spacing:.12em}
 .route{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:10px 16px 0}.route svg{flex:1;min-width:0}
 .nm1{padding:6px 16px 0;font-size:80px;line-height:1.02;white-space:nowrap;overflow:hidden}
 .nm2{padding:4px 18px 0;font-weight:700}
 .cut{position:relative;border-top:2.5px dashed var(--ink);margin:12px 0 11px}
-.cut::before,.cut::after{content:"";position:absolute;top:-14px;width:24px;height:24px;border-radius:50%;border:3px solid var(--ink);background:var(--sage);clip-path:inset(0 0 0 50%)}
+.cut::before,.cut::after{content:"";position:absolute;top:-14px;width:24px;height:24px;border-radius:50%;border:3px solid var(--ink);background:#F2A650;clip-path:inset(0 0 0 50%)}
 .cut::before{left:-15px}.cut::after{right:-15px;clip-path:inset(0 50% 0 0)}
 .info{position:relative;padding:0 16px;min-height:88px}
 .facts{display:grid;grid-template-columns:2.3em minmax(0,1fr);gap:4px 12px}.facts dd{font-weight:700}
 .ticket .facts{padding-right:92px}
-.stamp{position:absolute;right:12px;top:0;width:92px;height:92px;border:3px solid var(--btn);border-radius:50%;color:var(--red);transform:rotate(-14deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;line-height:1;animation:stamp .3s .45s cubic-bezier(.3,1.5,.5,1) both}
+.stamp{position:absolute;right:12px;top:0;width:92px;height:92px;border:3px solid var(--btn);border-radius:50%;color:var(--red);transform:rotate(-14deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;line-height:1;animation:stamp .22s .62s cubic-bezier(.5,0,.9,.5) both}
 .stamp b{width:100%;text-align:center;border:solid var(--btn);border-width:2.5px 0;font:400 22px/1.25 var(--art)}
 @keyframes stamp{from{transform:rotate(-14deg) scale(2.2);opacity:0}}
 .memo{display:flex;align-items:center;gap:12px;margin:10px 12px 12px;background:var(--yel2);border:2.5px solid var(--ink);border-radius:6px;padding:8px 12px;font:700 17px/1.45 var(--hand)}.memo svg{flex:none;width:42px;height:42px}
 #v-ticket .foot{position:relative;background:var(--ink);padding-top:14px}
 #v-ticket .foot .btn{min-height:54px}
 #v-ticket .btn.main{border-color:#fff}
-.roll{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:var(--sage)}
-.roll svg.d{position:relative;width:170px;height:175px;animation:roll .5s cubic-bezier(.4,0,.6,1) infinite}
-@keyframes roll{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-90px) rotate(120deg)}50%{transform:translateY(0) rotate(200deg)}75%{transform:translateY(-34px) rotate(300deg)}100%{transform:translateY(0) rotate(360deg)}}
+.roll{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;cursor:pointer;background-color:#FBE0AE;background-image:conic-gradient(from 45deg,#F3CE8C 25%,transparent 0 50%,#F3CE8C 0 75%,transparent 0);background-size:56px 56px}
+.roll svg.d{position:relative;width:min(330px,78vw,52dvh);height:auto;overflow:visible;animation:jig .16s .25s 5 alternate}
+@keyframes jig{from{transform:translate(-2px,1px) rotate(-.7deg)}to{transform:translate(2px,-1px) rotate(.7deg)}}
+.roll .die{transform-box:view-box;transform-origin:0 0;animation:1.2s cubic-bezier(.3,.5,.4,1) both}
+.roll .a{animation-name:da}.roll .b{animation-name:db}.roll .c{animation-name:dc}
+@keyframes da{0%{transform:translate(20px,-130px) rotate(-620deg)}24%{transform:translate(58px,112px) rotate(-430deg)}44%{transform:translate(118px,104px) rotate(-250deg)}64%{transform:translate(104px,62px) rotate(-120deg)}82%{transform:translate(66px,68px) rotate(-40deg)}100%{transform:translate(71px,76px) rotate(-20deg)}}
+@keyframes db{0%,8%{transform:translate(170px,-150px) rotate(700deg)}30%{transform:translate(122px,72px) rotate(480deg)}50%{transform:translate(72px,60px) rotate(290deg)}70%{transform:translate(62px,104px) rotate(150deg)}86%{transform:translate(100px,78px) rotate(50deg)}100%{transform:translate(107px,72px) rotate(24deg)}}
+@keyframes dc{0%,14%{transform:translate(90px,-170px) rotate(-560deg)}36%{transform:translate(90px,60px) rotate(-360deg)}56%{transform:translate(66px,96px) rotate(-210deg)}74%{transform:translate(112px,112px) rotate(-80deg)}100%{transform:translate(92px,107px) rotate(8deg)}}
 .roll p{position:relative;font-size:38px;white-space:nowrap;background:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:12px 22px;min-width:250px;max-width:90vw;text-align:center;overflow:hidden}
 
 .shop{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + var(--sb));max-height:58dvh;overflow-y:auto;border:3px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 5px 0 var(--ink);animation:up .26s}
@@ -943,7 +954,7 @@ body.modal .shade{display:block}
 <div class="shade" data-back></div>
 
 <section class="view" id="v-pick" hidden>
-  <div class="card w">
+  <div class="card pp">
     <div class="hd"><div><h2 tabindex="-1">今晚吃什麼？</h2><p>選好再擲，都不選就是全部</p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
     <div class="in"><h3>想吃哪一類<span>可以選好幾個</span></h3><div class="cats" id="cats"></div>
     <h3>一個人的票價<span>單位：元</span></h3><div class="fares" id="fares"></div></div>
@@ -952,11 +963,11 @@ body.modal .shade{display:block}
 </section>
 
 <section class="view" id="v-ticket" hidden>
-  <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M195 340 195-120M195 340 340-90M195 340 470 20M195 340 540 180M195 340 560 340M195 340 540 500M195 340 470 680M195 340 340 820M195 340 195 900M195 340 50 820M195 340-80 680M195 340-150 500M195 340-170 340M195 340-150 180M195 340-80 20M195 340 50-90" stroke="#fff" stroke-width="16" opacity=".3"/><g fill="none" stroke="#2B4238" stroke-width="3" stroke-linejoin="round"><path d="M-400 710H800" stroke-width="7"/><path d="M-400 686H800" stroke-width="2"/><path d="M-160 686Q-95 570-30 686M-30 686Q35 570 100 686M100 686Q165 570 230 686M230 686Q295 570 360 686M360 686Q425 570 490 686" stroke-width="5"/><path d="M35 686V628M165 686V628M295 686V628M-5 686V650M75 686V650M125 686V650M205 686V650M255 686V650M335 686V650M-5 650 35 686 75 650M125 650 165 686 205 650M255 650 295 686 335 650"/><path d="M100 710v40M230 710v40M360 710v40" stroke-width="12"/></g><path d="M-240 748q24-12 48 0t48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0V900H-240z" fill="#2B4238"/></svg>
+  <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M195 340 195-120M195 340 340-90M195 340 470 20M195 340 540 180M195 340 560 340M195 340 540 500M195 340 470 680M195 340 340 820M195 340 195 900M195 340 50 820M195 340-80 680M195 340-150 500M195 340-170 340M195 340-150 180M195 340-80 20M195 340 50-90" stroke="#fff" stroke-width="16" opacity=".3"/><circle cx="292" cy="652" r="74" fill="#FFF1C4"/><g fill="none" stroke="#2B4238" stroke-width="3" stroke-linejoin="round"><path d="M-400 710H800" stroke-width="7"/><path d="M-400 686H800" stroke-width="2"/><path d="M-160 686Q-95 570-30 686M-30 686Q35 570 100 686M100 686Q165 570 230 686M230 686Q295 570 360 686M360 686Q425 570 490 686" stroke-width="5"/><path d="M35 686V628M165 686V628M295 686V628M-5 686V650M75 686V650M125 686V650M205 686V650M255 686V650M335 686V650M-5 650 35 686 75 650M125 650 165 686 205 650M255 650 295 686 335 650"/><path d="M100 710v40M230 710v40M360 710v40" stroke-width="12"/></g><path d="M-240 748q24-12 48 0t48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0V900H-240z" fill="#2B4238"/></svg>
   <div class="tk-h"><h2 id="tkH" tabindex="-1">今晚就去這間</h2><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
   <div class="mid" id="tk" aria-live="polite"></div>
   <div class="foot two"><button class="btn" id="again"><svg width="30" height="31" viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg>再擲一次</button><a class="btn main" id="tkGo" target="_blank" rel="noopener">帶我去</a></div>
-  <div class="roll" id="roll" hidden><svg class="d" viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg><p class="art" id="rollN"></p></div>
+  <div class="roll" id="roll" hidden><svg class="d" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="93" r="76" fill="#2B4238"/><circle cx="90" cy="89" r="75" fill="#FAFAF3" stroke="#2B4238" stroke-width="6"/><ellipse cx="71.2" cy="26.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(-10 71.2 26.0)"/><ellipse cx="108.8" cy="26.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(10 108.8 26.0)"/><circle cx="96.1" cy="26.0" r="5.2" fill="#C8402A"/><circle cx="91.9" cy="31.8" r="5.2" fill="#C8402A"/><circle cx="85.1" cy="29.6" r="5.2" fill="#C8402A"/><circle cx="85.1" cy="22.4" r="5.2" fill="#C8402A"/><circle cx="91.9" cy="20.2" r="5.2" fill="#C8402A"/><circle cx="90.0" cy="26.0" r="3.5" fill="#F6B73C"/><ellipse cx="144.1" cy="51.6" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(62 144.1 51.6)"/><ellipse cx="155.7" cy="87.5" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(82 155.7 87.5)"/><circle cx="156.0" cy="69.5" r="5.2" fill="#C8402A"/><circle cx="151.8" cy="75.3" r="5.2" fill="#C8402A"/><circle cx="145.0" cy="73.1" r="5.2" fill="#C8402A"/><circle cx="145.0" cy="66.0" r="5.2" fill="#C8402A"/><circle cx="151.8" cy="63.7" r="5.2" fill="#C8402A"/><circle cx="149.9" cy="69.5" r="3.5" fill="#F6B73C"/><ellipse cx="142.3" cy="128.9" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(134 142.3 128.9)"/><ellipse cx="111.8" cy="151.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(154 111.8 151.0)"/><circle cx="133.1" cy="140.0" r="5.2" fill="#C8402A"/><circle cx="128.9" cy="145.8" r="5.2" fill="#C8402A"/><circle cx="122.1" cy="143.5" r="5.2" fill="#C8402A"/><circle cx="122.1" cy="136.4" r="5.2" fill="#C8402A"/><circle cx="128.9" cy="134.2" r="5.2" fill="#C8402A"/><circle cx="127.0" cy="140.0" r="3.5" fill="#F6B73C"/><ellipse cx="68.2" cy="151.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(206 68.2 151.0)"/><ellipse cx="37.7" cy="128.9" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(226 37.7 128.9)"/><circle cx="59.1" cy="140.0" r="5.2" fill="#C8402A"/><circle cx="54.9" cy="145.8" r="5.2" fill="#C8402A"/><circle cx="48.0" cy="143.5" r="5.2" fill="#C8402A"/><circle cx="48.0" cy="136.4" r="5.2" fill="#C8402A"/><circle cx="54.9" cy="134.2" r="5.2" fill="#C8402A"/><circle cx="53.0" cy="140.0" r="3.5" fill="#F6B73C"/><ellipse cx="24.3" cy="87.5" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(278 24.3 87.5)"/><ellipse cx="35.9" cy="51.6" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(298 35.9 51.6)"/><circle cx="36.2" cy="69.5" r="5.2" fill="#C8402A"/><circle cx="32.0" cy="75.3" r="5.2" fill="#C8402A"/><circle cx="25.2" cy="73.1" r="5.2" fill="#C8402A"/><circle cx="25.2" cy="66.0" r="5.2" fill="#C8402A"/><circle cx="32.0" cy="63.7" r="5.2" fill="#C8402A"/><circle cx="30.1" cy="69.5" r="3.5" fill="#F6B73C"/><circle cx="90" cy="89" r="51.7" fill="#E4EEE0" stroke="#2B4238" stroke-width="3.500"/><g class="die a"></g><g class="die b"></g><g class="die c"></g></svg><p class="art" id="rollN"></p></div>
 </section>
 
 <section class="view" id="v-list" hidden>
@@ -1234,28 +1245,37 @@ $("v-pick").onclick=e=>{ if(e.target.closest("[data-reco]")) return go("recommen
   const [set,v]=b.dataset.c?[pick.cats,b.dataset.c]:[pick.fares,+b.dataset.f]; set.has(v)?set.delete(v):set.add(v); b.setAttribute("aria-pressed",set.has(v)); syncCats(); drawPins(); renderFit(); };
 
 /* ---------- 擲骰子、開獎 ---------- */
-let rollT=0;
+let rollT=0, rollAt=0;
+const buzz=t=>{ try{ navigator.vibrate?.(t); }catch{} };
+const PIPS=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+function faces(){ document.querySelectorAll("#roll .die").forEach(g=>{ const n=Math.floor(Math.random()*6), red=n===0||n===3;
+  g.innerHTML=`<rect x="-15" y="-15" width="30" height="30" rx="6.500" fill="#fff" stroke="#2B4238" stroke-width="4"/>`+PIPS[n].map(i=>`<circle cx="${(i%3-1)*7.6}" cy="${(Math.floor(i/3)-1)*7.6}" r="${n?2.8:5.4}" fill="${red?"#C8402A":"#2B4238"}"/>`).join(""); }); }
 function roll(){
   if(rolling) return; const p=pool(); if(!p.length){ renderFit(); toast("沒有符合的店，換個條件試試"); if(view!=="pick") go("pick"); return; }
   let left=p.filter(s=>!seen.includes(s.id)); if(!left.length){ const l=seen.at(-1); seen=[]; left=p.length>1?p.filter(s=>s.id!==l):p; if(p.length>1) toast("這些都抽過一輪了，重新開始"); }
-  const w=left[Math.floor(Math.random()*left.length)]; rolling=true; won=w; seen.push(w.id);
-  $("tk").innerHTML=""; $("roll").hidden=false; if(view!=="ticket") go("ticket");
-  let n=calm?0:11; clearTimeout(rollT); (function tick(){ if(n-->0){ $("rollN").textContent=split(p[Math.floor(Math.random()*p.length)].name)[0]; rollT=setTimeout(tick,75+(11-n)*9); return; }
-    rolling=false; $("roll").hidden=true; renderTicket(); $("tkH").focus({preventScroll:true}); })();
+  const w=left[Math.floor(Math.random()*left.length)]; rolling=true; rollAt=Date.now(); won=w; seen.push(w.id); clearTimeout(rollT);
+  const old=view==="ticket"&&$("tk").firstElementChild;
+  const start=()=>{ $("tk").innerHTML=""; $("rollN").textContent="叩隆叩隆…"; faces(); $("roll").hidden=false; if(view!=="ticket") go("ticket"); if(calm) return reveal(true);
+    let n=13; (function tick(){ if(n-->0){ faces(); rollT=setTimeout(tick,50+(13-n)*6); return; } $("rollN").textContent="有了！"; buzz(15); rollT=setTimeout(reveal,420); })(); };
+  if(old&&!calm){ old.classList.add("bye"); rollT=setTimeout(start,240); } else start();
 }
+function reveal(quick){ /* 出票；點一下畫面可以跳過動畫 */
+  clearTimeout(rollT); rolling=false; $("roll").hidden=true; renderTicket(quick===true); $("tkH").focus({preventScroll:true});
+  if(quick!==true) rollT=setTimeout(()=>{ if(view==="ticket") buzz(35); },800); }
+$("roll").onclick=()=>{ if(rolling&&Date.now()-rollAt>350) reveal(true); };
 function fitTicket(){ /* 放不下就整張等比縮小，不用捲動 */
   const box=$("tk"), a=box.firstElementChild; if(!a) return; a.style.zoom=1;
   const free=box.clientHeight-30, need=a.offsetHeight; if(need>free) a.style.zoom=Math.max(.6,free/need); }
 function fitName(){ const el=$("nm1"); if(!el) return; el.style.fontSize=""; let f=parseFloat(getComputedStyle(el).fontSize); while(el.scrollWidth>el.clientWidth&&f>30) el.style.fontSize=(f-=2)+"px"; fitTicket(); }
-function renderTicket(){
+function renderTicket(quick){
   const s=won, st=status(s), [n,sub]=split(s.name), t=tw(), d=dist(s), h=t.getUTCHours();
   $("tkH").textContent=st.open?"今晚就去這間":"下次去這間";
-  $("tk").innerHTML=`<article class="ticket"><div class="cap"><span class="art">三重埔晚餐券</span><span>當日有效</span></div>
+  $("tk").innerHTML=`<div class="out${quick?" now":""}"><i></i><article class="ticket"><div class="cap"><span class="art">三重埔晚餐券</span><span>當日有效</span></div>
   <div class="route"><span>${from==="me"?"我的位置":"家"}</span><svg height="14" viewBox="0 0 120 14" preserveAspectRatio="none" fill="none" stroke="#2B4238" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h112M107 2l8 5-8 5"/></svg><span>${d===Infinity?"三重區":"約 "+far(d)}</span></div>
   <h3 class="nm1" id="nm1">${esc(n)}</h3>${sub?`<p class="nm2">${esc(sub)}</p>`:""}<div class="cut"></div>
-  <div class="info"><dl class="facts"><dt>時間</dt><dd>${st.text}</dd>${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc((s.addr||"").replace("新北市三重區",""))||"待補"}<br><button class="lk" data-map style="padding-left:0">在地圖上看</button></dd></dl>
+  <div class="info"><dl class="facts"><dt>時間</dt><dd>${st.text}</dd>${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc((s.addr||"").replace("新北市三重區","").replace(/號1樓$/,"號"))||"待補"}<br><button class="lk" data-map style="padding-left:0">在地圖上看</button></dd></dl>
   <div class="stamp" aria-hidden="true">三重埔<b>${t.getUTCFullYear()-1911}.${t.getUTCMonth()+1}.${t.getUTCDate()}</b>${h<10?"早餐":h<15?"午餐":h<21?"晚餐":"宵夜"}</div></div>
-  <div class="memo">${ico(s)}<span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div></article>`;
+  <div class="memo">${ico(s)}<span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div></article></div>`;
   fitName();
   $("tk").querySelector("[data-map]").onclick=()=>go(s.id); $("tkGo").href=mapsUrl(s);
 }
