@@ -151,14 +151,11 @@ h2:focus,#done:focus{outline:0}
 .mini:hover{background-color:#fff}.mini:active{box-shadow:0 2px 0 var(--ink);translate:0 3px}
 .mini>i{display:grid;place-items:center;border-right:2.5px dashed var(--ink);border-radius:8px 0 0 8px;background:var(--c)}.mini>i svg{width:52px;height:52px}
 .mini>span{padding:10px 14px;align-self:center;min-width:0;font-size:14.5px;line-height:1.45}.mini b{display:block;font:400 28px/1.12 var(--art);letter-spacing:.03em;margin-bottom:4px;overflow-wrap:anywhere}
-.roll{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;cursor:pointer;background-color:#FBE0AE;background-image:conic-gradient(from 45deg,#F3CE8C 25%,transparent 0 50%,#F3CE8C 0 75%,transparent 0);background-size:56px 56px}
-.roll svg.d{position:relative;width:min(330px,78vw,52dvh);height:auto;overflow:visible;animation:jig .16s .25s 5 alternate}
-@keyframes jig{from{transform:translate(-2px,1px) rotate(-.7deg)}to{transform:translate(2px,-1px) rotate(.7deg)}}
-.roll .die{transform-box:view-box;transform-origin:0 0;animation:1.2s cubic-bezier(.3,.5,.4,1) both}
-.roll .a{animation-name:da}.roll .b{animation-name:db}.roll .c{animation-name:dc}
-@keyframes da{0%{transform:translate(20px,-130px) rotate(-620deg)}24%{transform:translate(58px,112px) rotate(-430deg)}44%{transform:translate(118px,104px) rotate(-250deg)}64%{transform:translate(104px,62px) rotate(-120deg)}82%{transform:translate(66px,68px) rotate(-40deg)}100%{transform:translate(71px,76px) rotate(-20deg)}}
-@keyframes db{0%,8%{transform:translate(170px,-150px) rotate(700deg)}30%{transform:translate(122px,72px) rotate(480deg)}50%{transform:translate(72px,60px) rotate(290deg)}70%{transform:translate(62px,104px) rotate(150deg)}86%{transform:translate(100px,78px) rotate(50deg)}100%{transform:translate(107px,72px) rotate(24deg)}}
-@keyframes dc{0%,14%{transform:translate(90px,-170px) rotate(-560deg)}36%{transform:translate(90px,60px) rotate(-360deg)}56%{transform:translate(66px,96px) rotate(-210deg)}74%{transform:translate(112px,112px) rotate(-80deg)}100%{transform:translate(92px,107px) rotate(8deg)}}
+.roll{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;cursor:pointer;background-color:#FBE0AE;background-image:conic-gradient(from 45deg,#F3CE8C 25%,transparent 0 50%,#F3CE8C 0 75%,transparent 0);background-size:56px 56px}
+.roll svg.d{position:relative;width:min(350px,84vw,52dvh);height:auto;overflow:visible}
+.roll canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.roll.off{pointer-events:none;animation:cloth .36s cubic-bezier(.55,0,.75,.3) both}@keyframes cloth{to{transform:translateY(104%)}}
+.roll.off{border-top:5px solid var(--ink)}
 .roll p{position:relative;font-size:38px;white-space:nowrap;background:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:12px 22px;min-width:250px;max-width:90vw;text-align:center;overflow:hidden}
 
 .shop{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + var(--sb));max-height:58dvh;overflow-y:auto;border:3px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 5px 0 var(--ink);animation:up .26s}
@@ -312,6 +309,7 @@ body[data-sky=night] .go::after{background-position:7px 0,7px 100%;animation-del
 @keyframes bulb{50%{opacity:.35}}
 body[data-sky=dusk] .sign{background-color:#FFF0D6;background-image:none}body[data-sky=dusk] .kind:not([aria-pressed=true]),body[data-sky=dusk] .ctl button{background:#FFF8E8}
 @media(prefers-reduced-motion:reduce){.go::before,.go::after{animation:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
 </style>
 </head>
 <body>
@@ -357,7 +355,7 @@ __DEFS__
   <div class="tk-h"><div><h2 id="tkH" tabindex="-1">今晚就去這間</h2><p id="tkN"></p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
   <div class="mid" id="tk" aria-live="polite"></div>
   <div class="foot two" id="tkF"><button class="btn" id="again"></button><a class="btn main" id="tkGo" target="_blank" rel="noopener">帶我去</a></div>
-  <div class="roll" id="roll" hidden><svg class="d" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="93" r="76" fill="#2B4238"/><circle cx="90" cy="89" r="75" fill="#FAFAF3" stroke="#2B4238" stroke-width="6"/><ellipse cx="71.2" cy="26.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(-10 71.2 26.0)"/><ellipse cx="108.8" cy="26.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(10 108.8 26.0)"/><circle cx="96.1" cy="26.0" r="5.2" fill="#C8402A"/><circle cx="91.9" cy="31.8" r="5.2" fill="#C8402A"/><circle cx="85.1" cy="29.6" r="5.2" fill="#C8402A"/><circle cx="85.1" cy="22.4" r="5.2" fill="#C8402A"/><circle cx="91.9" cy="20.2" r="5.2" fill="#C8402A"/><circle cx="90.0" cy="26.0" r="3.5" fill="#F6B73C"/><ellipse cx="144.1" cy="51.6" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(62 144.1 51.6)"/><ellipse cx="155.7" cy="87.5" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(82 155.7 87.5)"/><circle cx="156.0" cy="69.5" r="5.2" fill="#C8402A"/><circle cx="151.8" cy="75.3" r="5.2" fill="#C8402A"/><circle cx="145.0" cy="73.1" r="5.2" fill="#C8402A"/><circle cx="145.0" cy="66.0" r="5.2" fill="#C8402A"/><circle cx="151.8" cy="63.7" r="5.2" fill="#C8402A"/><circle cx="149.9" cy="69.5" r="3.5" fill="#F6B73C"/><ellipse cx="142.3" cy="128.9" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(134 142.3 128.9)"/><ellipse cx="111.8" cy="151.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(154 111.8 151.0)"/><circle cx="133.1" cy="140.0" r="5.2" fill="#C8402A"/><circle cx="128.9" cy="145.8" r="5.2" fill="#C8402A"/><circle cx="122.1" cy="143.5" r="5.2" fill="#C8402A"/><circle cx="122.1" cy="136.4" r="5.2" fill="#C8402A"/><circle cx="128.9" cy="134.2" r="5.2" fill="#C8402A"/><circle cx="127.0" cy="140.0" r="3.5" fill="#F6B73C"/><ellipse cx="68.2" cy="151.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(206 68.2 151.0)"/><ellipse cx="37.7" cy="128.9" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(226 37.7 128.9)"/><circle cx="59.1" cy="140.0" r="5.2" fill="#C8402A"/><circle cx="54.9" cy="145.8" r="5.2" fill="#C8402A"/><circle cx="48.0" cy="143.5" r="5.2" fill="#C8402A"/><circle cx="48.0" cy="136.4" r="5.2" fill="#C8402A"/><circle cx="54.9" cy="134.2" r="5.2" fill="#C8402A"/><circle cx="53.0" cy="140.0" r="3.5" fill="#F6B73C"/><ellipse cx="24.3" cy="87.5" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(278 24.3 87.5)"/><ellipse cx="35.9" cy="51.6" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(298 35.9 51.6)"/><circle cx="36.2" cy="69.5" r="5.2" fill="#C8402A"/><circle cx="32.0" cy="75.3" r="5.2" fill="#C8402A"/><circle cx="25.2" cy="73.1" r="5.2" fill="#C8402A"/><circle cx="25.2" cy="66.0" r="5.2" fill="#C8402A"/><circle cx="32.0" cy="63.7" r="5.2" fill="#C8402A"/><circle cx="30.1" cy="69.5" r="3.5" fill="#F6B73C"/><circle cx="90" cy="89" r="51.7" fill="#E4EEE0" stroke="#2B4238" stroke-width="3.500"/><g class="die a"></g><g class="die b"></g><g class="die c"></g></svg><p class="art" id="rollN"></p></div>
+  <div class="roll" id="roll" hidden><svg class="d" id="bowl" viewBox="-130 -124 260 240" aria-hidden="true"><ellipse cx="6" cy="92" rx="84" ry="16" fill="#2B4238" opacity=".22"/><path d="M-113-18C-110 52-62 98 0 98S110 52 113-18z" fill="#DCE6D6" stroke="#2B4238" stroke-width="7" stroke-linejoin="round"/><path d="M-84 52C-58 78-30 86 0 86" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><ellipse cy="-18" rx="113" ry="92" fill="#FAFAF3" stroke="#2B4238" stroke-width="7"/><g transform="translate(-135 -132.500) scale(1.500 1.230)"><ellipse cx="71.2" cy="26.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(-10 71.2 26.0)"/><ellipse cx="108.8" cy="26.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(10 108.8 26.0)"/><circle cx="96.1" cy="26.0" r="5.2" fill="#C8402A"/><circle cx="91.9" cy="31.8" r="5.2" fill="#C8402A"/><circle cx="85.1" cy="29.6" r="5.2" fill="#C8402A"/><circle cx="85.1" cy="22.4" r="5.2" fill="#C8402A"/><circle cx="91.9" cy="20.2" r="5.2" fill="#C8402A"/><circle cx="90.0" cy="26.0" r="3.5" fill="#F6B73C"/><ellipse cx="144.1" cy="51.6" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(62 144.1 51.6)"/><ellipse cx="155.7" cy="87.5" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(82 155.7 87.5)"/><circle cx="156.0" cy="69.5" r="5.2" fill="#C8402A"/><circle cx="151.8" cy="75.3" r="5.2" fill="#C8402A"/><circle cx="145.0" cy="73.1" r="5.2" fill="#C8402A"/><circle cx="145.0" cy="66.0" r="5.2" fill="#C8402A"/><circle cx="151.8" cy="63.7" r="5.2" fill="#C8402A"/><circle cx="149.9" cy="69.5" r="3.5" fill="#F6B73C"/><ellipse cx="142.3" cy="128.9" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(134 142.3 128.9)"/><ellipse cx="111.8" cy="151.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(154 111.8 151.0)"/><circle cx="133.1" cy="140.0" r="5.2" fill="#C8402A"/><circle cx="128.9" cy="145.8" r="5.2" fill="#C8402A"/><circle cx="122.1" cy="143.5" r="5.2" fill="#C8402A"/><circle cx="122.1" cy="136.4" r="5.2" fill="#C8402A"/><circle cx="128.9" cy="134.2" r="5.2" fill="#C8402A"/><circle cx="127.0" cy="140.0" r="3.5" fill="#F6B73C"/><ellipse cx="68.2" cy="151.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(206 68.2 151.0)"/><ellipse cx="37.7" cy="128.9" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(226 37.7 128.9)"/><circle cx="59.1" cy="140.0" r="5.2" fill="#C8402A"/><circle cx="54.9" cy="145.8" r="5.2" fill="#C8402A"/><circle cx="48.0" cy="143.5" r="5.2" fill="#C8402A"/><circle cx="48.0" cy="136.4" r="5.2" fill="#C8402A"/><circle cx="54.9" cy="134.2" r="5.2" fill="#C8402A"/><circle cx="53.0" cy="140.0" r="3.5" fill="#F6B73C"/><ellipse cx="24.3" cy="87.5" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(278 24.3 87.5)"/><ellipse cx="35.9" cy="51.6" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(298 35.9 51.6)"/><circle cx="36.2" cy="69.5" r="5.2" fill="#C8402A"/><circle cx="32.0" cy="75.3" r="5.2" fill="#C8402A"/><circle cx="25.2" cy="73.1" r="5.2" fill="#C8402A"/><circle cx="25.2" cy="66.0" r="5.2" fill="#C8402A"/><circle cx="32.0" cy="63.7" r="5.2" fill="#C8402A"/><circle cx="30.1" cy="69.5" r="3.5" fill="#F6B73C"/></g><ellipse cy="-1" rx="69" ry="56" fill="#E4EDDF" stroke="#2B4238" stroke-width="4"/></svg><canvas id="dice3" aria-hidden="true"></canvas><p class="art" id="rollN"></p></div>
 </section>
 
 <section class="view" id="v-list" hidden>
@@ -497,10 +495,11 @@ map.createPane("glow").style.zIndex=342; map.getPane("glow").style.pointerEvents
 const glows=L.layerGroup().addTo(map);
 const MOON={{moon}}; if(MOON) L.marker(MOON,{pane:"deco",interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<svg class="orb" viewBox="0 0 110 130" aria-hidden="true"><path d="M23 47a33 33 0 0 1 64 0z"/><path d="M20 53h70q3 0 3 3t-3 3H20q-3 0-3-3t3-3zM30 66h56q3 0 3 3t-3 3H30q-3 0-3-3t3-3zM24 79h48q3 0 3 3t-3 3H24q-3 0-3-3t3-3zM42 92h34q2.500 0 2.500 2.500T76 97H42q-2.500 0-2.500-2.500T42 92zM40 104h22q2 0 2 2t-2 2H40q-2 0-2-2t2-2z"/></svg>'})}).addTo(map);
 /* 車燈：幾條大路上慢慢開的車，只在天黑時動 */
-const lanes=geo.filter(g=>g.c===1||g.c===0).flatMap(g=>g.l).map(l=>{ const d=[0]; for(let i=1;i<l.length;i++) d.push(d[i-1]+Math.hypot((l[i][0]-l[i-1][0])*{{mLat}},(l[i][1]-l[i-1][1])*{{mLng}})); return {l,d,len:d[d.length-1]}; }).filter(x=>x.len>500&&inTown(...x.l[x.l.length>>1])).sort((a,b)=>b.len-a.len).slice(0,14);
+const lanes=geo.filter(g=>g.c===1||g.c===0).flatMap(g=>g.l).map(l=>{ const d=[0]; for(let i=1;i<l.length;i++) d.push(d[i-1]+Math.hypot((l[i][0]-l[i-1][0])*{{mLat}},(l[i][1]-l[i-1][1])*{{mLng}})); return {l,d,len:d[d.length-1]}; }).filter(x=>x.len>500&&inTown(...x.l[x.l.length>>1])).sort((a,b)=>b.len-a.len).slice(0,6);
 const cars=lanes.map((r,i)=>{ const e=document.createElement("div"); e.className="car"; e.hidden=true; map.getPane("glow").append(e); return {r,e,at:r.len*((i*.37)%1),v:38+i%4*9,rev:i%2}; });
+let carK=.6; const carSize=()=>{ carK=Math.max(.45,Math.min(1,(map.getZoom()-13.5)/3.5)); }; map.on("zoomend",carSize); carSize();
 function drive(dt){ for(const c of cars){ c.at=(c.at+c.v*dt)%c.r.len; const s=c.rev?c.r.len-c.at:c.at; let i=1; while(i<c.r.d.length-1&&c.r.d[i]<s) i++; const u=(s-c.r.d[i-1])/(c.r.d[i]-c.r.d[i-1]||1), A=map.latLngToLayerPoint(c.r.l[i-1]), B=map.latLngToLayerPoint(c.r.l[i]);
-  c.e.style.transform=`translate(${A.x+(B.x-A.x)*u}px,${A.y+(B.y-A.y)*u}px) rotate(${Math.atan2(B.y-A.y,B.x-A.x)+(c.rev?Math.PI:0)}rad)`; } }
+  c.e.style.transform=`translate(${A.x+(B.x-A.x)*u}px,${A.y+(B.y-A.y)*u}px) rotate(${Math.atan2(B.y-A.y,B.x-A.x)+(c.rev?Math.PI:0)}rad) scale(${carK})`; } }
 let zooming=false, tick=0, runs=0; map.on("zoomstart",()=>{ zooming=true; map.getPane("glow").style.opacity=0; }).on("zoomend",()=>{ zooming=false; map.getPane("glow").style.opacity=1; });
 function run(now,id=runs){ if(document.body.dataset.sky==="night"&&id===runs){ const dt=Math.min(.1,(now-tick)/1000); if(!zooming&&!(dt<.03)&&!document.body.matches(".busy,.picking")) { drive(dt); tick=now; } requestAnimationFrame(n=>run(n,id)); } }
 function setSky(s,rain){ document.querySelector('meta[name=theme-color]').content={night:'#17323F',dusk:'#FFF0D6'}[s]||'#E8F2E1'; document.body.dataset.sky=s; document.body.toggleAttribute("data-rain",!!rain);
@@ -602,8 +601,49 @@ $("v-pick").onclick=e=>{ if(e.target.closest("[data-reco]")) return go("recommen
 let rollT=0, rollAt=0;
 const buzz=t=>{ try{ navigator.vibrate?.(t); }catch{} };
 const PIPS=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
-function faces(){ document.querySelectorAll("#roll .die").forEach(g=>{ const n=Math.floor(Math.random()*6), red=n===0||n===3;
-  g.innerHTML=`<rect x="-15" y="-15" width="30" height="30" rx="6.500" fill="#fff" stroke="#2B4238" stroke-width="4"/>`+PIPS[n].map(i=>`<circle cx="${(i%3-1)*7.6}" cy="${(Math.floor(i/3)-1)*7.6}" r="${n?2.8:5.4}" fill="${red?"#C8402A":"#2B4238"}"/>`).join(""); }); }
+/* 立體骰子：先把整段滾動算完（真的重力、碰撞、摩擦），挑一段滾得漂亮的再播放 */
+const DICE=(()=>{
+  const S=40, SIN=.82, COS=.572, FLOOR=1.55, HZ=360, cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], rnd=(a,b)=>a+Math.random()*(b-a);
+  const mat=([w,x,y,z])=>[1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y),2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x),2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)], mul=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+  const CORNER=[...Array(8)].map((_,i)=>[i&1?.5:-.5,i&2?.5:-.5,i&4?.5:-.5]);
+  function toss(){
+    const side=Math.random()<.5?-1:1, d=[0,1,2].map(i=>{ const q=[rnd(-1,1),rnd(-1,1),rnd(-1,1),rnd(-1,1)], n=Math.hypot(...q); return {x:[side*rnd(1.2,2.4)+(i-1)*.5,rnd(-.8,.8),11.5+i*1.7],v:[-side*rnd(2.5,6),rnd(-2,2),-15],w:[rnd(-16,16),rnd(-16,16),rnd(-9,9)],q:q.map(k=>k/n)}; });
+    const frames=[], hits=[]; let calmFor=0;
+    for(let s=0;s<HZ*1.75;s++){ const dt=1/HZ; let quiet=true;
+      for(const b of d){ b.v[2]-=95*dt; for(let k=0;k<3;k++) b.x[k]+=b.v[k]*dt; const [a,x,y,z]=b.q,[p,q,r]=b.w,h=dt/2, n=[a-h*(p*x+q*y+r*z),x+h*(p*a+q*z-r*y),y+h*(q*a+r*x-p*z),z+h*(r*a+p*y-q*x)], l=Math.hypot(...n); b.q=n.map(k=>k/l); b.w=b.w.map(k=>k*(1-1.1*dt)); b.m=mat(b.q);
+        for(const c of CORNER){ const r=mul(b.m,c), px=b.x[0]+r[0], py=b.x[1]+r[1], pz=b.x[2]+r[2], R=Math.hypot(px,py)||1e-6, o=Math.max(0,R-FLOOR), H=.5*o*o; if(pz>=H) continue;
+          const g=o, l=Math.hypot(g,1), n=[-g*px/R/l,-g*py/R/l,1/l], wr=cross(b.w,r), vp=[b.v[0]+wr[0],b.v[1]+wr[1],b.v[2]+wr[2]], vn=dot(vp,n); b.x[2]+=(H-pz)*.35;
+          if(vn<0){ const rn=cross(r,n), j=-(1+(vn<-3?.42:0))*vn/(1+6*dot(rn,rn)); const push=(f,n)=>{ const t=cross(r,n); for(let k=0;k<3;k++){ b.v[k]+=f*n[k]; b.w[k]+=6*f*t[k]; } }; push(j,n); if(vn<-9) hits.push([s/HZ,Math.min(1,-vn/40),px,py]);
+            const t=[vp[0]-vn*n[0],vp[1]-vn*n[1],vp[2]-vn*n[2]], vt=Math.hypot(...t); if(vt>1e-4){ const u=t.map(k=>k/vt), ru=cross(r,u); push(-Math.min(.42*j,vt/(1+6*dot(ru,ru))),u); } } }
+        const R=Math.hypot(b.x[0],b.x[1]); if(R>1.75&&b.x[2]<3){ const n=[b.x[0]/R,b.x[1]/R], vr=b.v[0]*n[0]+b.v[1]*n[1]; if(vr>0){ b.v[0]-=1.5*vr*n[0]; b.v[1]-=1.5*vr*n[1]; } }
+        if(Math.hypot(...b.v)>.9||Math.hypot(...b.w)>1.1||Math.max(Math.abs(b.m[6]),Math.abs(b.m[7]),Math.abs(b.m[8]))<.997) quiet=false; }
+      for(let i=0;i<3;i++) for(let j=i+1;j<3;j++){ const a=d[i],b=d[j], e=[0,1,2].map(k=>b.x[k]-a.x[k]), l=Math.hypot(...e); if(l<1.36){ const n=e.map(k=>k/l), v=(b.v[0]-a.v[0])*n[0]+(b.v[1]-a.v[1])*n[1]+(b.v[2]-a.v[2])*n[2], f=(1.36-l)*.12; for(let k=0;k<3;k++){ a.x[k]-=f*n[k]; b.x[k]+=f*n[k]; if(v<0){ a.v[k]+=.75*v*n[k]; b.v[k]-=.75*v*n[k]; } } if(v<-7) hits.push([s/HZ,Math.min(1,-v/40),(a.x[0]+b.x[0])/2,(a.x[1]+b.x[1])/2]); } }
+      if(s%6===0) frames.push(d.map(b=>({x:[...b.x],m:[...b.m]})));
+      calmFor=quiet?calmFor+1:0; if(calmFor>18) break; }
+    const end=frames.length/60, good=calmFor>18&&d.every(b=>Math.hypot(b.x[0],b.x[1])<1.5&&b.x[2]<.62);
+    return {frames,hits,end,good,face:d.map(b=>{ const a=[b.m[6],b.m[7],b.m[8]], k=[0,1,2].sort((p,q)=>Math.abs(a[q])-Math.abs(a[p]))[0]; return [[1,6],[2,5],[3,4]][k][a[k]>0?0:1]; })}; }
+  function make(){ let best=null; for(let i=0;i<45;i++){ const t=toss(); if(t.good&&t.end>.95&&t.end<1.42) return t; if(t.good&&(!best||t.end<best.end)) best=t; if(i>=30&&best) break; } return best||toss(); }
+  const FACES=[]; for(let k=0;k<3;k++) for(const s of [1,-1]) FACES.push({k,s,u:(k+1)%3,v:(k+2)%3,n:[[1,6],[2,5],[3,4]][k][s>0?0:1]});
+  const P=.27, PIPS={1:[[0,0]],2:[[-P,-P],[P,P]],3:[[-P,-P],[0,0],[P,P]],4:[[-P,-P],[P,-P],[-P,P],[P,P]],5:[[-P,-P],[P,-P],[0,0],[-P,P],[P,P]],6:[[-P,-P],[P,-P],[-P,0],[P,0],[-P,P],[P,P]]};
+  function draw(g,b,ox,oy,z){ /* 粗黑線、三階平塗，和其他圖標同一種畫法 */
+    const k=S*z, X=v=>ox+v[0]*k, Y=v=>oy+(v[1]*SIN-v[2]*COS)*k, path=l=>{ g.beginPath(); l.forEach((p,i)=>i?g.lineTo(X(p),Y(p)):g.moveTo(X(p),Y(p))); g.closePath(); }, col=i=>[b.m[i],b.m[3+i],b.m[6+i]], seen=[];
+    for(const f of FACES){ const n=col(f.k).map(c=>c*f.s); if(n[1]*COS+n[2]*SIN<.02) continue; const u=col(f.u),v=col(f.v), at=(a,c,h=.5)=>[0,1,2].map(i=>b.x[i]+n[i]*h+u[i]*a+v[i]*c), e=.43; seen.push({f,n,u,v,at,q:[at(-e,-e),at(e,-e),at(e,e),at(-e,e)]}); }
+    g.lineJoin="round"; g.strokeStyle="#2B4238"; g.fillStyle="#2B4238"; g.lineWidth=k*.27; for(const a of seen){ path(a.q); g.stroke(); g.fill(); }
+    for(const a of seen){ const l=a.n[2]*.8-a.n[0]*.45+a.n[1]*.12; g.fillStyle=g.strokeStyle=l>.55?"#FFFFFF":l>.12?"#EAF0E3":"#C6D5C6"; g.lineWidth=k*.1; path(a.q); g.stroke(); g.fill(); }
+    for(const a of seen){ const o=a.at(0,0), m=[a.u[0]*k,(a.u[1]*SIN-a.u[2]*COS)*k,a.v[0]*k,(a.v[1]*SIN-a.v[2]*COS)*k]; g.save(); g.transform(m[0],m[1],m[2],m[3],X(o),Y(o)); g.fillStyle=a.f.n===1||a.f.n===4?"#C8402A":"#2B4238"; for(const [x,y] of PIPS[a.f.n]){ g.beginPath(); g.arc(x,y,a.f.n===1?.17:.098,0,7); g.fill(); } g.restore(); } }
+  function shadow(g,b,ox,oy,z){ const k=S*z, h=Math.max(0,b.x[2]-.5); if(h>5) return; g.fillStyle=`rgba(43,66,56,${.26*(1-h/5)})`; g.beginPath(); g.ellipse(ox+b.x[0]*k+k*.1,oy+b.x[1]*SIN*k+k*.14,k*(.66+h*.05),k*(.52+h*.04),0,0,7); g.fill(); }
+  return {make,draw,shadow,SIN,COS,S};
+})();
+let nextToss=null; const readyDice=()=>{ if(!calm&&!nextToss) setTimeout(()=>{ nextToss=nextToss||DICE.make(); },60); };
+function playDice(t){ /* 播放算好的滾動；碗會被撞得晃一下 */
+  const box=$("roll"), c=$("dice3"), bowl=$("bowl"), g=c.getContext("2d"), dpr=Math.min(2,devicePixelRatio||1), W=box.clientWidth, H=box.clientHeight, B=bowl.getBoundingClientRect(), O=box.getBoundingClientRect(), z=B.width/260, ox=B.left-O.left+130*z, oy=B.top-O.top+124*z, t0=performance.now(), id=rollId; c.width=W*dpr; c.height=H*dpr; let felt=0;
+  (function step(now){ if(id!==rollId||!box.isConnected||box.hidden) return; const s=Math.max(0,(now-t0)/1000), f=t.frames[Math.min(t.frames.length-1,Math.floor(s*60))]; let sy=0, sx=0;
+    for(const [h,p,x] of t.hits) if(h<=s&&s-h<.22){ const a=p*Math.exp(-(s-h)*20); sy+=a*Math.cos((s-h)*70)*9; sx+=a*x*Math.sin((s-h)*60)*3; } sy=Math.max(-7,Math.min(7,sy)); sx=Math.max(-5,Math.min(5,sx));
+    bowl.style.transform=`translate(${sx}px,${sy}px)`; g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H); const x=ox+sx, y=oy+sy, l=[...f].sort((a,b)=>(a.x[1]*DICE.COS+a.x[2]*DICE.SIN)-(b.x[1]*DICE.COS+b.x[2]*DICE.SIN));
+    for(const b of l) DICE.shadow(g,b,x,y,z); for(const b of l) DICE.draw(g,b,x,y,z);
+    for(const [h,p] of t.hits) if(p>.34&&h>felt+.09&&h<=s){ felt=h; buzz(Math.round(8+p*14)); }
+    if(s<t.end+.25) requestAnimationFrame(step); })(t0); }
+let rollId=0;
 function roll(){
   if(rolling) return; const p=pool(); if(!p.length){ renderFit(); toast("沒有符合的店，換個條件試試"); if(view!=="pick") go("pick"); return; }
   if(view!=="ticket"||round.length>=most){ round=[]; most=Math.min(3,p.length); }
@@ -611,12 +651,12 @@ function roll(){
   let left=q.filter(s=>!seen.includes(s.id)); if(!left.length){ seen=[...round]; left=q; }
   const w=left[Math.floor(Math.random()*left.length)]; rolling=true; rollAt=Date.now(); won=w; seen.push(w.id); round.push(w.id); clearTimeout(rollT);
   const old=view==="ticket"&&$("tk").firstElementChild;
-  const start=()=>{ $("tk").innerHTML=""; $("rollN").textContent="叩隆叩隆…"; faces(); $("roll").hidden=false; if(view!=="ticket") go("ticket"); if(calm) return reveal(true);
-    let n=13; (function tick(){ if(n-->0){ faces(); rollT=setTimeout(tick,50+(13-n)*6); return; } $("rollN").textContent="有了！"; buzz(15); rollT=setTimeout(reveal,420); })(); };
+  const start=()=>{ $("tk").innerHTML=""; $("rollN").textContent="叩隆叩隆…"; $("roll").classList.remove("off"); $("roll").hidden=false; if(view!=="ticket") go("ticket"); if(calm) return reveal(true);
+    const t=nextToss||DICE.make(); nextToss=null; rollId++; playDice(t); rollT=setTimeout(()=>{ $("rollN").textContent="有了！"; rollT=setTimeout(reveal,170); },t.end*1000-40); };
   if(old&&!calm){ old.classList.add("bye"); rollT=setTimeout(start,240); } else start();
 }
 function reveal(quick){ /* 出票；點一下畫面可以跳過動畫 */
-  clearTimeout(rollT); rolling=false; $("roll").hidden=true; mode=round.length<most?"more":most>1?"last":"only"; renderTicket(quick===true); $("tkH").focus({preventScroll:true});
+  clearTimeout(rollT); rolling=false; if(quick===true) $("roll").hidden=true; else { const id=rollId; $("roll").classList.add("off"); setTimeout(()=>{ if(id===rollId&&!rolling) $("roll").hidden=true; },370); } readyDice(); mode=round.length<most?"more":most>1?"last":"only"; renderTicket(quick===true); $("tkH").focus({preventScroll:true});
   if(quick!==true) rollT=setTimeout(()=>{ if(view==="ticket") buzz(35); },800); }
 $("roll").onclick=()=>{ if(rolling&&Date.now()-rollAt>350) reveal(true); };
 function fitTicket(){ /* 放不下就整張等比縮小，不用捲動 */
@@ -732,7 +772,7 @@ function route(){
   document.body.classList.toggle("busy",VIEWS.includes(view)); document.body.classList.toggle("shopping",view==="shop"); document.body.classList.toggle("modal",["pick","ticket","list"].includes(view));
   if(view==="shop"){ renderShop(current); fence(); flyTo(current); } else fence();
   if(rolling&&view!=="ticket"){ clearTimeout(rollT); rolling=false; $("roll").hidden=true; seen.pop(); round=[]; won=null; }  /* 擲到一半離開就不算 */
-  if(view==="pick") renderFit();
+  if(view==="pick"){ renderFit(); readyDice(); }
   if(view==="ticket"&&!rolling&&was!=="ticket") mode==="choose"?renderTrio():renderTicket(was==="shop");
   if(view!=="shop") backTk=false;
   if(view==="list") renderList();
@@ -772,7 +812,7 @@ const nextSky=s=>SKIES[(SKIES.indexOf(s)+1)%3];
 function drawSky(){ const now=Date.now(), rain=!!wet&&wet.on&&Math.abs(now-wet.at)<27e5; let s=mySky||skyAt(now); if(rain&&s==="dusk"&&!mySky) s=now<sunTimes(now)[1]?"day":"night";
   const r=rain&&s!=="dusk", k=s+r; if(k===sky) return; sky=k; setSky(s,r);
   $("cSky").innerHTML=`<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#2B4238" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SKYICO[s]}</svg>`; $("cSky").setAttribute("aria-label",`現在是${SKYNAME[s]}的地圖，換成${SKYNAME[nextSky(s)]}`); }
-$("cSky").onclick=()=>{ const n=nextSky(document.body.dataset.sky), real=skyAt(Date.now()); mySky=n===real?"":n; drawSky(); toast(mySky?SKYNAME[n]:`${SKYNAME[n]}，跟著現在的時間`); };
+$("cSky").onclick=()=>{ const n=nextSky(document.body.dataset.sky), real=skyAt(Date.now()); const turn=()=>{ mySky=n===real?"":n; drawSky(); toast(mySky?SKYNAME[n]:`${SKYNAME[n]}，跟著現在的時間`); }; if(!calm&&document.startViewTransition) document.startViewTransition(turn); else turn(); };
 function askRain(){ if(document.hidden||Date.now()-askedAt<9e5) return; askedAt=Date.now();
   fetch("https://api.open-meteo.com/v1/forecast?latitude={{wLat}}&longitude={{wLng}}&current=precipitation,weather_code").then(r=>r.json()).then(j=>{ const c=j.current; if(!c) return; const w=c.weather_code;
     wet={on:c.precipitation>=.1||w>=51&&w<=67||w>=80&&w<=82||w>=95,at:Date.now()}; store.set("wet",wet); drawSky(); }).catch(()=>{}); }
