@@ -16,8 +16,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="三重埔手帖">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%23fff' stroke='%232B4238' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23B4472A'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="三重埔">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23B4472A'/%3E%3Ccircle cx='16' cy='16' r='12.5' fill='%23FAFAF3' stroke='%232B4238' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F2B45C'/%3E%3Cg transform='rotate(-10 16 16)'%3E%3Crect x='10' y='10' width='12' height='12' rx='2.6' fill='%23fff' stroke='%232B4238' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23C8402A'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/wdxl-lubrifont-tc@5.3.2/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5.3.2/700.css">
@@ -1369,7 +1372,8 @@ syncCats(); drawFixed(); fence(); fitAll(false); drawBase(); drawDeco(); route()
 const openSig=()=>shops.map(s=>{ const st=status(s); return st.c==="soon"?"soon":st.text; }).join("|"); let lastSig=openSig();
 function tickMinute(){ if(document.hidden) return; const g=openSig(); if(g===lastSig) return; lastSig=g; drawPins(); if(view==="list") renderList(); if(view==="pick") renderFit(); }
 setInterval(tickMinute,60000); document.addEventListener("visibilitychange",tickMinute);
-if(CONFIG.API) fetch(CONFIG.API).then(r=>r.json()).then(j=>{
+let gotAt=0;
+function loadShops(){ gotAt=Date.now(); fetch(CONFIG.API).then(r=>r.json()).then(j=>{
   if(!Array.isArray(j.shops)||!j.shops.length) return;
   const key=()=>JSON.stringify(shops.map(s=>[s.id,s.name,s.cat,s.addr,+s.lat,+s.lng,+s.lo,+s.hi,s.week,s.note,s.tel,s.by,s.pid,+s.check])), old=key();
   store.set("shops",j.shops); useShops(j.shops);
@@ -1377,7 +1381,9 @@ if(CONFIG.API) fetch(CONFIG.API).then(r=>r.json()).then(j=>{
   drawBase(); syncCats(); const now=view==="shop"&&shops.find(s=>s.id===current.id);
   if(now){ current=now; renderShop(now); drawPins(); }
   else if(view==="reco"||view==="ticket"||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) drawPins(); else { route(); if(view==="home"&&!moved) fitAll(); }
-}).catch(()=>{});
+}).catch(()=>{}); }
+if(CONFIG.API){ loadShops();  /* 從桌面打開時不會重新載入，離開超過 5 分鐘再回來就自己更新名單 */
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&Date.now()-gotAt>3e5) loadShops(); }); }
 </script>
 </body>
 </html>
