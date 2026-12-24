@@ -1305,7 +1305,7 @@ function drawFixed(){
 const TOWN=L.latLngBounds(EDGE), shown=()=>shops.filter(s=>!pick.cats.size||pick.cats.has(s.cat));
 function fence(){ map.setMinZoom(0); map.setMaxBounds(null); const z=Math.floor(map.getBoundsZoom(TOWN.pad(.03),false)*4)/4; map.setMinZoom(z); if(map.getZoom()<z) map.setZoom(z,{animate:false}); if(!document.body.matches(".shopping,.picking")) { const b=TOWN.pad(.12); map._enforcingBounds=true; map.setMaxBounds(b); map._enforcingBounds=false; map.panInsideBounds(b,{animate:false}); }; }
 const pad=()=>wide.matches?{paddingTopLeft:[60,118],paddingBottomRight:[90,innerHeight<700?120:150]}:{paddingTopLeft:[28,184],paddingBottomRight:[40,112]};
-function fitAll(anim=true){ const l=shown().filter(s=>hasPos(s)&&inTown(s.lat,s.lng)); if(l.length) map.fitBounds(l.map(s=>[s.lat,s.lng]),{...pad(),maxZoom:17,animate:anim&&!calm}); }
+function fitAll(anim=true){ if(!shops.length) return map.setView(TOWN.getCenter(),map.getMinZoom(),{animate:false}); const l=shown().filter(s=>hasPos(s)&&inTown(s.lat,s.lng)); if(l.length) map.fitBounds(l.map(s=>[s.lat,s.lng]),{...pad(),maxZoom:17,animate:anim&&!calm}); }
 function flyTo(s){ if(!hasPos(s)) return; const z=Math.max(map.getZoom(),17), h=$("v-shop").offsetHeight;
   const off=wide.matches?[-223,0]:[0,(h-90)/2]; map.setView(map.unproject(map.project([s.lat,s.lng],z).add(off),z),z,{animate:!calm}); }
 const limits=()=>{ $("cIn").setAttribute("aria-disabled",map.getZoom()>=map.getMaxZoom()); $("cOut").setAttribute("aria-disabled",map.getZoom()<=map.getMinZoom()); };

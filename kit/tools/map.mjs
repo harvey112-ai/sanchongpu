@@ -26,7 +26,8 @@ export function townEdge(topo, city, district) {
 
 /** 新的一區的起始設定 */
 export function startConfig({ city, district, slug, title, nick }, edge, made) {
-  const area = district.length > 2 ? district.replace(/[區鄉鎮市]$/, "") : district, near = Object.values(made.stations).map(p => [+(p[0] + .0013).toFixed(5), p[1]]).filter(p => inside(p, edge));
+  const area = district.length > 2 ? district.replace(/[區鄉鎮市]$/, "") : district, off = p => Math.hypot(p[0] - made.center[0], (p[1] - made.center[1]) * .9),
+    near = Object.values(made.stations).map(p => [+(p[0] + .0013).toFixed(5), p[1]]).filter(p => inside(p, edge)).sort((a, b) => off(a) - off(b));
   return { title: title || `${area}美食手帖`, nick: nick || area, area, city: city.replace("臺", "台"), district, slug, url: "", api: "", home: near[0] || (inside(made.center, edge) ? made.center : made.temple), homeNote: "先放在車站附近，請改成你自己的出發點", ...made };
 }
 
@@ -52,7 +53,7 @@ export function makeMap(edge, osm) {
   const [s, w, n, e] = box(edge), pad = .012, F = [s - pad, w - pad, n + pad, e + pad];
   const center = [(s + n) / 2, (w + e) / 2].map(v => +v.toFixed(4)), origin = center.map(v => +v.toFixed(2)), K = [LAT, lngM(center[0])];
   const D = (a, b) => Math.hypot((a[0] - b[0]) * K[0], (a[1] - b[1]) * K[1]), len = l => l.reduce((t, p, i) => i ? t + D(p, l[i - 1]) : 0, 0);
-  const inTown = p => inside(p, edge), nearEdge = p => { for (let i = 0; i < edge.length; i++) if (segDist(p, edge[i], edge[(i + 1) % edge.length], K) < 150) return true; return false; };
+  const inTown = p => inside(p, edge), nearEdge = (p, m = 150) => { for (let i = 0; i < edge.length; i++) if (segDist(p, edge[i], edge[(i + 1) % edge.length], K) < m) return true; return false; };
   const ll = g => g.filter(Boolean).map(p => [p.lat, p.lon]), clean = t => String(t || "").replace(/[,;\n`\\$]/g, " ").trim();
   const out = [], els = osm.elements || [];
 
@@ -66,7 +67,8 @@ export function makeMap(edge, osm) {
   /* 道路：同名同級的路接起來；分隔島兩側只留一條；切到區內、水上和邊界旁 */
   const CLASS = { motorway: 0, trunk: 0, primary: 1, secondary: 2, tertiary: 2, residential: 3, unclassified: 3 }, by = new Map();
   for (const x of els) { const c = CLASS[x.tags?.highway]; if (c === undefined || !x.geometry || x.tags.tunnel === "yes") continue;
-    const nm = clean(x.tags.name || x.tags.ref), k = c + nm; if (!by.has(k)) by.set(k, { c, n: nm, ways: [] }); by.get(k).ways.push(ll(x.geometry)); }
+    const nm = clean(x.tags.name || x.tags.ref); if (/機車道|公車專用|自行車|匝道|便道/.test(nm)) continue;   // 不是給人認路用的
+    const k = c + nm; if (!by.has(k)) by.set(k, { c, n: nm, ways: [] }); by.get(k).ways.push(ll(x.geometry)); }
   const roads = [];
   for (const { c, n, ways } of by.values()) {
     const kept = [];
@@ -90,9 +92,9 @@ export function makeMap(edge, osm) {
 
   /* 自動找空曠的地方放河名、倒影、小船和廟，之後都能在設定檔改 */
   const spot = (ok, gap, avoid) => { let best = null, score = 0; for (let i = 1; i < 60; i++) for (let j = 1; j < 60; j++) { const p = [s - .004 + (n - s + .008) * i / 60, w - .004 + (e - w + .008) * j / 60]; if (!ok(p)) continue; const v = Math.min(gap(p), 260, ...avoid.map(q => D(p, q) / 5)); if (v > score) { score = v; best = p; } } return score > 70 ? best.map(v => +v.toFixed(5)) : null; };
-  const shore = p => Math.min(...water.map(r => lineDist(p, [...r.l, r.l[0]], K))), taken = [];
+  const open = p => wet(p) && (inTown(p) || nearEdge(p, 700)), shore = p => Math.min(...water.map(r => lineDist(p, [...r.l, r.l[0]], K))), taken = [];
   const put = (ok, gap) => { const p = spot(ok, gap, taken); if (p) taken.push(p); return p; };
-  const river = water.length ? put(wet, shore) : null, boat = river && put(wet, shore), moon = boat && put(wet, shore);
+  const river = water.length ? put(open, shore) : null, boat = river && put(open, shore), moon = boat && put(open, shore);
   const owner = river && water.find(r => inside(river, r.l));
   const lineName = () => { let b = "", d = 1e9; for (const x of els) if (x.tags?.waterway === "river" && x.geometry) { const v = lineDist(river, ll(x.geometry), K); if (v < d) { d = v; b = clean(x.tags.name); } } return d < 1500 ? b : ""; };
   const name = river && (owner.n || lineName());
