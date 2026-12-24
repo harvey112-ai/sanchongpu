@@ -1002,6 +1002,7 @@ body[data-sky=dusk] .sign{background-color:#FFF0D6;background-image:none}body[da
 </header>
 <svg class="rose" viewBox="0 0 54 66" aria-hidden="true"><g stroke="#2B4238" stroke-width="2" stroke-linejoin="round"><circle cx="27" cy="40" r="22" fill="#FAFAF3"/><circle cx="27" cy="40" r="17.500" fill="none" stroke-width="1" stroke-dasharray="1.500 3"/><path d="M27 20 33 40 27 60 21 40z" fill="#fff"/><path d="M7 40 27 34 47 40 27 46z" fill="#fff"/><path d="M27 20 33 40H27z M27 20 21 40H27z" fill="#B4472A"/><path d="M27 60 33 40H27z" fill="#B2D2A9"/><circle cx="27" cy="40" r="3" fill="#F6B73C"/></g><text x="27" y="14" text-anchor="middle" font-size="16" fill="#2B4238" style="font-family:var(--art)" stroke="#FAFAF3" stroke-width="4" paint-order="stroke">北</text></svg>
 <div class="ctl">
+  <button id="cSky"></button>
   <button id="cMe" aria-label="定位到我的位置"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#2B4238" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="7"/><circle cx="13" cy="13" r="2.500" fill="#B4472A" stroke="none"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4"/></svg></button>
   <button id="cHome" aria-label="回到家"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#2F6F8F" stroke="#2B4238" stroke-width="2.400"/><path d="M6 8h20v16H6z" fill="none" stroke="#fff" stroke-width="1.200"/><text x="16" y="21.300" text-anchor="middle" font-size="14.500" fill="#fff">家</text></svg></button>
   <div><button id="cIn" aria-label="放大"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#2B4238" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg></button><button id="cOut" aria-label="縮小"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#2B4238" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M3 11h16"/></svg></button></div>
@@ -1054,7 +1055,7 @@ body[data-sky=dusk] .sign{background-color:#FFF0D6;background-image:none}body[da
 
 <div class="pick" id="pick" hidden><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52C12 38 4 31 4 20a18 18 0 0 1 36 0c0 11-8 18-18 32Z" fill="#B4472A" stroke="#2B4238" stroke-width="3"/><circle cx="22" cy="20" r="6" fill="#fff"/></svg>
   <div class="b"><b>移動地圖，把圖釘尖端對準店家</b><div class="two"><button class="btn sm" id="pickNo">取消</button><button class="btn sm main" id="pickOk">標在這裡</button></div></div></div>
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="say" role="status"></div>
 
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1398,7 +1399,7 @@ async function copy(t,ok){ try{ await navigator.clipboard.writeText(t); toast(ok
   const a=document.createElement("textarea"); a.value=t; document.body.append(a); a.select(); const r=document.execCommand("copy"); a.remove(); toast(r?ok:"複製失敗，請手動選取文字"); return r; } }
 async function share(s){ const url=location.href.split("#")[0]+"#"+encodeURIComponent(s.id), text=`${s.name}（${status(s).text}）`;
   if(navigator.share&&!wide.matches){ try{ await navigator.share({title:s.name,text,url}); return; }catch(e){ if(e.name==="AbortError") return; } } copy(text+"\n"+url,"已複製連結，貼給朋友吧"); }
-let tt; function toast(t){ $("toast").textContent=t; clearTimeout(tt); tt=setTimeout(()=>$("toast").textContent="",2600); }
+let tt; function toast(t){ $("say").textContent=t; clearTimeout(tt); tt=setTimeout(()=>$("say").textContent="",2600); }
 
 /* ---------- 菜單：今晚，我想來點… ---------- */
 const ORDER=Object.keys(CATS), brief=st=>st.open?(st.c==="soon"?"快打烊":st.text.replace("營業到 ","到 ")):(st.text.match(/(?:\S\S )?\d\d:\d\d 開$/)||[st.text==="暫停營業"?"暫停":"時間未定"])[0];
@@ -1447,7 +1448,7 @@ $("pickOk").onclick=()=>{ const c=map.getCenter(); if(!inTown(c.lat,c.lng)){ toa
 $("cIn").onclick=()=>map.zoomIn(1); $("cOut").onclick=()=>map.zoomOut(1);
 $("cHome").onclick=()=>{ from="home"; map.setView(START,16.5,{animate:!calm}); };
 $("cMe").onclick=()=>{ if(!navigator.geolocation) return toast("這個瀏覽器不支援定位"); toast("定位中…");
-  navigator.geolocation.getCurrentPosition(p=>{ const q=[p.coords.latitude,p.coords.longitude]; if(!inTown(...q)) return toast("你現在不在三重區，先從家出發吧"); me=q; from="me"; $("toast").textContent=""; drawFixed(); map.setView(q,16.5,{animate:!calm}); },
+  navigator.geolocation.getCurrentPosition(p=>{ const q=[p.coords.latitude,p.coords.longitude]; if(!inTown(...q)) return toast("你現在不在三重區，先從家出發吧"); me=q; from="me"; $("say").textContent=""; drawFixed(); map.setView(q,16.5,{animate:!calm}); },
     ()=>toast("沒有取得位置，請允許瀏覽器使用定位"),{enableHighAccuracy:true,timeout:9000,maximumAge:60000}); };
 
 /* ---------- 換頁 ---------- */
@@ -1496,8 +1497,16 @@ function sunTimes(now){ const r=Math.PI/180, lw=-121.4965, lat=25.0645*r, n=Math
   const w=Math.acos((Math.sin(-.833*r)-Math.sin(lat)*Math.sin(d))/(Math.cos(lat)*Math.cos(d)))/r/360, ms=j=>(j-2440587.5)*864e5; return [ms(noon-w),ms(noon+w)]; }
 function skyAt(now){ const [up,down]=sunTimes(now), q=24e5; return now<up||now>=down+q?"night":now<down-q?"day":"dusk"; }
 let wet=store.get("wet",null), sky="", askedAt=0;
-function drawSky(){ const now=Date.now(), rain=!!wet&&wet.on&&Math.abs(now-wet.at)<27e5; let s=skyAt(now); if(rain&&s==="dusk") s=now<sunTimes(now)[1]?"day":"night";
-  const k=s+rain; if(k===sky) return; sky=k; setSky(s,rain); }
+/* 天色鈕：白天→傍晚→晚上輪流換；輪回現在真正的天色就恢復自動。只管這一次，重新打開一律自動 */
+let mySky=""; const SKIES=["day","dusk","night"], SKYNAME={day:"白天",dusk:"傍晚",night:"晚上"};
+const SKYICO={day:'<circle cx="14" cy="14" r="5.500" fill="#F6B73C"/><path d="M14 2.500v3M14 22.500v3M2.500 14h3M22.500 14h3M5.900 5.900 8 8M20 20l2.100 2.100M22.100 5.900 20 8M8 20l-2.100 2.100"/>',
+  dusk:'<path d="M7.500 18a6.500 6.500 0 0 1 13 0z" fill="#E77F3F"/><path d="M14 5v3M4.500 9.500l2.200 2M23.500 9.500l-2.200 2M2.500 18h23M7 22.500h14"/>',
+  night:'<path d="M22.500 17.200A9.500 9.500 0 1 1 11.800 4.500a7.500 7.500 0 0 0 10.700 12.700z" fill="#F9D77E"/>'};
+const nextSky=s=>SKIES[(SKIES.indexOf(s)+1)%3];
+function drawSky(){ const now=Date.now(), rain=!!wet&&wet.on&&Math.abs(now-wet.at)<27e5; let s=mySky||skyAt(now); if(rain&&s==="dusk"&&!mySky) s=now<sunTimes(now)[1]?"day":"night";
+  const r=rain&&s!=="dusk", k=s+r; if(k===sky) return; sky=k; setSky(s,r);
+  $("cSky").innerHTML=`<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#2B4238" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SKYICO[s]}</svg>`; $("cSky").setAttribute("aria-label",`現在是${SKYNAME[s]}的地圖，換成${SKYNAME[nextSky(s)]}`); }
+$("cSky").onclick=()=>{ const n=nextSky(document.body.dataset.sky), real=skyAt(Date.now()); mySky=n===real?"":n; drawSky(); toast(mySky?SKYNAME[n]:`${SKYNAME[n]}，跟著現在的時間`); };
 function askRain(){ if(document.hidden||Date.now()-askedAt<9e5) return; askedAt=Date.now();
   fetch("https://api.open-meteo.com/v1/forecast?latitude=25.06&longitude=121.50&current=precipitation,weather_code").then(r=>r.json()).then(j=>{ const c=j.current; if(!c) return; const w=c.weather_code;
     wet={on:c.precipitation>=.1||w>=51&&w<=67||w>=80&&w<=82||w>=95,at:Date.now()}; store.set("wet",wet); drawSky(); }).catch(()=>{}); }
