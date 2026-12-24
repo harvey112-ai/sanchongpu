@@ -633,7 +633,8 @@ const DICE=(()=>{
       calmFor=quiet?calmFor+1:0; if(calmFor>18) break; }
     const end=frames.length/60, good=calmFor>18&&d.every(b=>Math.hypot(b.x[0],b.x[1])<1.5&&b.x[2]<.62);
     return {frames,hits,end,good,face:d.map(b=>{ const a=[b.m[6],b.m[7],b.m[8]], k=[0,1,2].sort((p,q)=>Math.abs(a[q])-Math.abs(a[p]))[0]; return [[1,6],[2,5],[3,4]][k][a[k]>0?0:1]; })}; }
-  function make(){ let best=null; for(let i=0;i<45;i++){ const t=toss(); if(t.good&&t.end>.95&&t.end<1.42) return t; if(t.good&&(!best||t.end<best.end)) best=t; if(i>=30&&best) break; } return best||toss(); }
+  const nice=t=>t.good&&t.end>.95&&t.end<1.42;
+  function make(){ let best=null; for(let i=0;i<45;i++){ const t=toss(); if(nice(t)) return t; if(t.good&&(!best||t.end<best.end)) best=t; if(i>=12&&best) break; } return best||toss(); }
   const FACES=[]; for(let k=0;k<3;k++) for(const s of [1,-1]) FACES.push({k,s,u:(k+1)%3,v:(k+2)%3,n:[[1,6],[2,5],[3,4]][k][s>0?0:1]});
   const P=.27, PIPS={1:[[0,0]],2:[[-P,-P],[P,P]],3:[[-P,-P],[0,0],[P,P]],4:[[-P,-P],[P,-P],[-P,P],[P,P]],5:[[-P,-P],[P,-P],[0,0],[-P,P],[P,P]],6:[[-P,-P],[P,-P],[-P,0],[P,0],[-P,P],[P,P]]};
   function draw(g,b,ox,oy,z){ /* 粗黑線、三階平塗，和其他圖標同一種畫法 */
@@ -643,9 +644,9 @@ const DICE=(()=>{
     for(const a of seen){ const l=a.n[2]*.8-a.n[0]*.45+a.n[1]*.12; g.fillStyle=g.strokeStyle=l>.55?"#FFFFFF":l>.12?"#EAF0E3":"#C6D5C6"; g.lineWidth=k*.1; path(a.q); g.stroke(); g.fill(); }
     for(const a of seen){ const o=a.at(0,0), m=[a.u[0]*k,(a.u[1]*SIN-a.u[2]*COS)*k,a.v[0]*k,(a.v[1]*SIN-a.v[2]*COS)*k]; g.save(); g.transform(m[0],m[1],m[2],m[3],X(o),Y(o)); g.fillStyle=a.f.n===1||a.f.n===4?"#C8402A":"#2B4238"; for(const [x,y] of PIPS[a.f.n]){ g.beginPath(); g.arc(x,y,a.f.n===1?.17:.098,0,7); g.fill(); } g.restore(); } }
   function shadow(g,b,ox,oy,z){ const k=S*z, h=Math.max(0,b.x[2]-.5); if(h>5) return; g.fillStyle=`rgba(43,66,56,${.26*(1-h/5)})`; g.beginPath(); g.ellipse(ox+b.x[0]*k+k*.1,oy+b.x[1]*SIN*k+k*.14,k*(.66+h*.05),k*(.52+h*.04),0,0,7); g.fill(); }
-  return {make,draw,shadow,SIN,COS,S};
+  return {make,toss,nice,draw,shadow,SIN,COS,S};
 })();
-let nextToss=null; const readyDice=()=>{ if(!calm&&!nextToss) setTimeout(()=>{ nextToss=nextToss||DICE.make(); },60); };
+let nextToss=null, warming=0; const readyDice=()=>{ if(calm||nextToss||warming) return; warming=setTimeout(function go(){ const t=DICE.toss(); if(DICE.nice(t)){ nextToss=nextToss||t; warming=0; } else warming=setTimeout(go,16); },450); }; /* 趁空檔一次試一把，不卡畫面 */
 function playDice(t){ /* 播放算好的滾動；碗會被撞得晃一下 */
   const box=$("roll"), c=$("dice3"), bowl=$("bowl"), g=c.getContext("2d"), dpr=Math.min(2,devicePixelRatio||1), W=box.clientWidth, H=box.clientHeight, B=bowl.getBoundingClientRect(), O=box.getBoundingClientRect(), z=B.width/260, ox=B.left-O.left+130*z, oy=B.top-O.top+124*z, t0=performance.now(), id=rollId; c.width=W*dpr; c.height=H*dpr; let felt=0;
   (function step(now){ if(id!==rollId||!box.isConnected||box.hidden) return; const s=Math.max(0,(now-t0)/1000), f=t.frames[Math.min(t.frames.length-1,Math.floor(s*60))]; let sy=0, sx=0;
@@ -672,7 +673,7 @@ function reveal(quick){ /* 出票；點一下畫面可以跳過動畫 */
 $("roll").onclick=()=>{ if(rolling&&Date.now()-rollAt>350) reveal(true); };
 function fitTicket(){ /* 放不下就整張等比縮小，不用捲動 */
   const box=$("tk"), a=box.firstElementChild; if(!a) return; a.style.zoom=1;
-  const free=box.clientHeight-30, need=a.offsetHeight; if(need>free) a.style.zoom=Math.max(.6,free/need); }
+  const free=box.clientHeight-30, need=a.offsetHeight; if(need>free) a.style.zoom=Math.max(.6,free/need); box.style.overflowY=need*.6>free?"auto":"hidden"; }
 function fitName(){ const el=$("nm1"); if(!el) return; el.style.fontSize=""; let f=parseFloat(getComputedStyle(el).fontSize); while(el.scrollWidth>el.clientWidth&&f>30) el.style.fontSize=(f-=2)+"px"; fitTicket(); }
 const NUM=["","一","二","三"], DIE='<svg width="30" height="31" viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg>';
 function foot(){ const n=round.length, left=most-n;
