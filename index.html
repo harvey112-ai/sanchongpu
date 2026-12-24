@@ -803,6 +803,15 @@ h2:focus,#done:focus{outline:0}
 #v-ticket .foot{position:relative;background:var(--ink);padding-top:14px}
 #v-ticket .foot .btn{min-height:54px}
 #v-ticket .btn.main{border-color:#fff}
+.tk-h p{font-weight:700;font-size:15px;margin-top:3px}
+#tkF.one{grid-template-columns:1fr}#tkF.one .btn{min-height:48px;font-size:22px;background:none;color:#fff;border-color:#8FA294}
+.trio{display:grid;gap:14px}
+.mini{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);width:100%;min-height:104px;padding:0;text-align:left;border:3px solid var(--ink);border-radius:12px;background:var(--paper) var(--waves2);box-shadow:0 5px 0 var(--ink);animation:deal .32s cubic-bezier(.2,.8,.3,1.05) both}
+.mini:nth-child(1){transform:rotate(-1.2deg)}.mini:nth-child(2){animation-delay:.09s;transform:rotate(.9deg)}.mini:nth-child(3){animation-delay:.18s;transform:rotate(-.6deg)}
+@keyframes deal{from{transform:translateX(120%) rotate(12deg)}}
+.mini:hover{background-color:#fff}.mini:active{box-shadow:0 2px 0 var(--ink);translate:0 3px}
+.mini>i{display:grid;place-items:center;border-right:2.5px dashed var(--ink);border-radius:8px 0 0 8px;background:var(--c)}.mini>i svg{width:52px;height:52px}
+.mini>span{padding:10px 14px;align-self:center;min-width:0;font-size:14.5px;line-height:1.45}.mini b{display:block;font:400 28px/1.12 var(--art);letter-spacing:.03em;margin-bottom:4px;overflow-wrap:anywhere}
 .roll{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;cursor:pointer;background-color:#FBE0AE;background-image:conic-gradient(from 45deg,#F3CE8C 25%,transparent 0 50%,#F3CE8C 0 75%,transparent 0);background-size:56px 56px}
 .roll svg.d{position:relative;width:min(330px,78vw,52dvh);height:auto;overflow:visible;animation:jig .16s .25s 5 alternate}
 @keyframes jig{from{transform:translate(-2px,1px) rotate(-.7deg)}to{transform:translate(2px,-1px) rotate(.7deg)}}
@@ -955,7 +964,7 @@ body.modal .shade{display:block}
 
 <section class="view" id="v-pick" hidden>
   <div class="card pp">
-    <div class="hd"><div><h2 tabindex="-1">今晚吃什麼？</h2><p>選好再擲，都不選就是全部</p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
+    <div class="hd"><div><h2 tabindex="-1">今晚吃什麼？</h2><p>都不選就是全部正餐，甜點要自己點</p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
     <div class="in"><h3>想吃哪一類<span>可以選好幾個</span></h3><div class="cats" id="cats"></div>
     <h3>一個人的票價<span>單位：元</span></h3><div class="fares" id="fares"></div></div>
     <div class="foot"><p id="fit" aria-live="polite"></p><button class="btn main" id="rollBtn"><svg width="46" height="48" viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg>擲骰子</button></div>
@@ -964,9 +973,9 @@ body.modal .shade{display:block}
 
 <section class="view" id="v-ticket" hidden>
   <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M195 340 195-120M195 340 340-90M195 340 470 20M195 340 540 180M195 340 560 340M195 340 540 500M195 340 470 680M195 340 340 820M195 340 195 900M195 340 50 820M195 340-80 680M195 340-150 500M195 340-170 340M195 340-150 180M195 340-80 20M195 340 50-90" stroke="#fff" stroke-width="16" opacity=".3"/><circle cx="292" cy="652" r="74" fill="#FFF1C4"/><g fill="none" stroke="#2B4238" stroke-width="3" stroke-linejoin="round"><path d="M-400 710H800" stroke-width="7"/><path d="M-400 686H800" stroke-width="2"/><path d="M-160 686Q-95 570-30 686M-30 686Q35 570 100 686M100 686Q165 570 230 686M230 686Q295 570 360 686M360 686Q425 570 490 686" stroke-width="5"/><path d="M35 686V628M165 686V628M295 686V628M-5 686V650M75 686V650M125 686V650M205 686V650M255 686V650M335 686V650M-5 650 35 686 75 650M125 650 165 686 205 650M255 650 295 686 335 650"/><path d="M100 710v40M230 710v40M360 710v40" stroke-width="12"/></g><path d="M-240 748q24-12 48 0t48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0V900H-240z" fill="#2B4238"/></svg>
-  <div class="tk-h"><h2 id="tkH" tabindex="-1">今晚就去這間</h2><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
+  <div class="tk-h"><div><h2 id="tkH" tabindex="-1">今晚就去這間</h2><p id="tkN"></p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
   <div class="mid" id="tk" aria-live="polite"></div>
-  <div class="foot two"><button class="btn" id="again"><svg width="30" height="31" viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg>再擲一次</button><a class="btn main" id="tkGo" target="_blank" rel="noopener">帶我去</a></div>
+  <div class="foot two" id="tkF"><button class="btn" id="again"></button><a class="btn main" id="tkGo" target="_blank" rel="noopener">帶我去</a></div>
   <div class="roll" id="roll" hidden><svg class="d" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="93" r="76" fill="#2B4238"/><circle cx="90" cy="89" r="75" fill="#FAFAF3" stroke="#2B4238" stroke-width="6"/><ellipse cx="71.2" cy="26.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(-10 71.2 26.0)"/><ellipse cx="108.8" cy="26.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(10 108.8 26.0)"/><circle cx="96.1" cy="26.0" r="5.2" fill="#C8402A"/><circle cx="91.9" cy="31.8" r="5.2" fill="#C8402A"/><circle cx="85.1" cy="29.6" r="5.2" fill="#C8402A"/><circle cx="85.1" cy="22.4" r="5.2" fill="#C8402A"/><circle cx="91.9" cy="20.2" r="5.2" fill="#C8402A"/><circle cx="90.0" cy="26.0" r="3.5" fill="#F6B73C"/><ellipse cx="144.1" cy="51.6" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(62 144.1 51.6)"/><ellipse cx="155.7" cy="87.5" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(82 155.7 87.5)"/><circle cx="156.0" cy="69.5" r="5.2" fill="#C8402A"/><circle cx="151.8" cy="75.3" r="5.2" fill="#C8402A"/><circle cx="145.0" cy="73.1" r="5.2" fill="#C8402A"/><circle cx="145.0" cy="66.0" r="5.2" fill="#C8402A"/><circle cx="151.8" cy="63.7" r="5.2" fill="#C8402A"/><circle cx="149.9" cy="69.5" r="3.5" fill="#F6B73C"/><ellipse cx="142.3" cy="128.9" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(134 142.3 128.9)"/><ellipse cx="111.8" cy="151.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(154 111.8 151.0)"/><circle cx="133.1" cy="140.0" r="5.2" fill="#C8402A"/><circle cx="128.9" cy="145.8" r="5.2" fill="#C8402A"/><circle cx="122.1" cy="143.5" r="5.2" fill="#C8402A"/><circle cx="122.1" cy="136.4" r="5.2" fill="#C8402A"/><circle cx="128.9" cy="134.2" r="5.2" fill="#C8402A"/><circle cx="127.0" cy="140.0" r="3.5" fill="#F6B73C"/><ellipse cx="68.2" cy="151.0" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(206 68.2 151.0)"/><ellipse cx="37.7" cy="128.9" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(226 37.7 128.9)"/><circle cx="59.1" cy="140.0" r="5.2" fill="#C8402A"/><circle cx="54.9" cy="145.8" r="5.2" fill="#C8402A"/><circle cx="48.0" cy="143.5" r="5.2" fill="#C8402A"/><circle cx="48.0" cy="136.4" r="5.2" fill="#C8402A"/><circle cx="54.9" cy="134.2" r="5.2" fill="#C8402A"/><circle cx="53.0" cy="140.0" r="3.5" fill="#F6B73C"/><ellipse cx="24.3" cy="87.5" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(278 24.3 87.5)"/><ellipse cx="35.9" cy="51.6" rx="9.0" ry="4.2" fill="#4E9A55" transform="rotate(298 35.9 51.6)"/><circle cx="36.2" cy="69.5" r="5.2" fill="#C8402A"/><circle cx="32.0" cy="75.3" r="5.2" fill="#C8402A"/><circle cx="25.2" cy="73.1" r="5.2" fill="#C8402A"/><circle cx="25.2" cy="66.0" r="5.2" fill="#C8402A"/><circle cx="32.0" cy="63.7" r="5.2" fill="#C8402A"/><circle cx="30.1" cy="69.5" r="3.5" fill="#F6B73C"/><circle cx="90" cy="89" r="51.7" fill="#E4EEE0" stroke="#2B4238" stroke-width="3.500"/><g class="die a"></g><g class="die b"></g><g class="die c"></g></svg><p class="art" id="rollN"></p></div>
 </section>
 
@@ -1230,7 +1239,9 @@ addEventListener("resize",()=>{ map.invalidateSize(); fence(); if(view==="ticket
 
 /* ---------- 選擇卡 ---------- */
 const inFare=(s,f)=>{ if(!s.lo) return false; const v=(s.lo+(s.hi||s.lo))/2; return v>f[2]&&v<=f[3]; };
-const match=()=>shops.filter(s=>(!pick.cats.size||pick.cats.has(s.cat))&&(!pick.fares.size||[...pick.fares].some(i=>inFare(s,FARES[i]))));
+const SWEET="甜點冰品";  /* 沒選分類時當作在選正餐，不抽甜點 */
+const match=()=>shops.filter(s=>(pick.cats.size?pick.cats.has(s.cat):s.cat!==SWEET)&&(!pick.fares.size||[...pick.fares].some(i=>inFare(s,FARES[i]))));
+let backTk=false, round=[], most=3, mode="more";  /* 一輪最多擲三次，擲完三選一 */
 function pool(){ const m=match(), o=m.filter(s=>status(s).open); return o.length?o:m; }
 $("cats").innerHTML=Object.entries(CATS).map(([n,i])=>`<button class="cat" data-c="${n}" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#${i}"/></svg>${n}</button>`).join("");
 $("fares").innerHTML=FARES.map((f,i)=>`<button class="fare" data-f="${i}" aria-pressed="false"><b>${f[0]}</b>${f[1]}</button>`).join("");
@@ -1252,21 +1263,34 @@ function faces(){ document.querySelectorAll("#roll .die").forEach(g=>{ const n=M
   g.innerHTML=`<rect x="-15" y="-15" width="30" height="30" rx="6.500" fill="#fff" stroke="#2B4238" stroke-width="4"/>`+PIPS[n].map(i=>`<circle cx="${(i%3-1)*7.6}" cy="${(Math.floor(i/3)-1)*7.6}" r="${n?2.8:5.4}" fill="${red?"#C8402A":"#2B4238"}"/>`).join(""); }); }
 function roll(){
   if(rolling) return; const p=pool(); if(!p.length){ renderFit(); toast("沒有符合的店，換個條件試試"); if(view!=="pick") go("pick"); return; }
-  let left=p.filter(s=>!seen.includes(s.id)); if(!left.length){ const l=seen.at(-1); seen=[]; left=p.length>1?p.filter(s=>s.id!==l):p; if(p.length>1) toast("這些都抽過一輪了，重新開始"); }
-  const w=left[Math.floor(Math.random()*left.length)]; rolling=true; rollAt=Date.now(); won=w; seen.push(w.id); clearTimeout(rollT);
+  if(view!=="ticket"||round.length>=most){ round=[]; most=Math.min(3,p.length); }
+  let q=p.filter(s=>!round.includes(s.id)); if(!q.length) q=p;
+  let left=q.filter(s=>!seen.includes(s.id)); if(!left.length){ seen=[...round]; left=q; }
+  const w=left[Math.floor(Math.random()*left.length)]; rolling=true; rollAt=Date.now(); won=w; seen.push(w.id); round.push(w.id); clearTimeout(rollT);
   const old=view==="ticket"&&$("tk").firstElementChild;
   const start=()=>{ $("tk").innerHTML=""; $("rollN").textContent="叩隆叩隆…"; faces(); $("roll").hidden=false; if(view!=="ticket") go("ticket"); if(calm) return reveal(true);
     let n=13; (function tick(){ if(n-->0){ faces(); rollT=setTimeout(tick,50+(13-n)*6); return; } $("rollN").textContent="有了！"; buzz(15); rollT=setTimeout(reveal,420); })(); };
   if(old&&!calm){ old.classList.add("bye"); rollT=setTimeout(start,240); } else start();
 }
 function reveal(quick){ /* 出票；點一下畫面可以跳過動畫 */
-  clearTimeout(rollT); rolling=false; $("roll").hidden=true; renderTicket(quick===true); $("tkH").focus({preventScroll:true});
+  clearTimeout(rollT); rolling=false; $("roll").hidden=true; mode=round.length<most?"more":most>1?"last":"only"; renderTicket(quick===true); $("tkH").focus({preventScroll:true});
   if(quick!==true) rollT=setTimeout(()=>{ if(view==="ticket") buzz(35); },800); }
 $("roll").onclick=()=>{ if(rolling&&Date.now()-rollAt>350) reveal(true); };
 function fitTicket(){ /* 放不下就整張等比縮小，不用捲動 */
   const box=$("tk"), a=box.firstElementChild; if(!a) return; a.style.zoom=1;
   const free=box.clientHeight-30, need=a.offsetHeight; if(need>free) a.style.zoom=Math.max(.6,free/need); }
 function fitName(){ const el=$("nm1"); if(!el) return; el.style.fontSize=""; let f=parseFloat(getComputedStyle(el).fontSize); while(el.scrollWidth>el.clientWidth&&f>30) el.style.fontSize=(f-=2)+"px"; fitTicket(); }
+const NUM=["","一","二","三"], DIE='<svg width="30" height="31" viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg>';
+function foot(){ const n=round.length, left=most-n;
+  $("again").innerHTML={more:DIE+"再擲一次",last:NUM[most]+"張選一張",only:"換個條件",picked:"再看其他",choose:"都不要，重新來過"}[mode];
+  $("tkGo").hidden=mode==="choose"; $("tkF").classList.toggle("one",mode==="choose");
+  $("tkN").textContent={more:`第 ${n} 次，還能再擲 ${left} 次`,last:`第 ${n} 次，擲完了`,only:"符合條件的只有這一間",picked:"就決定是它了",choose:"不能再擲了，挑一張吧"}[mode]; }
+function renderTrio(){ mode="choose"; const l=round.map(id=>shops.find(s=>s.id===id)).filter(Boolean);
+  $("tkH").textContent=(NUM[l.length]||l.length)+"張選一張";
+  $("tk").innerHTML=`<div class="out trio">${l.map(s=>`<button class="mini" data-id="${esc(s.id)}" style="${tint(s.cat)}"><i>${ico(s)}</i><span><b>${esc(split(s.name)[0])}</b>${[status(s).text,price(s),hasPos(s)?"約 "+far(dist(s)):""].filter(Boolean).join("<br>")}</span></button>`).join("")}</div>`;
+  fitTicket(); foot(); }
+$("tk").addEventListener("click",e=>{ const b=e.target.closest(".mini"); if(!b) return; won=shops.find(s=>s.id===b.dataset.id); mode="picked"; renderTicket(); buzz(35); $("tkH").focus({preventScroll:true}); });
+$("again").onclick=()=>{ if(mode==="more") roll(); else if(mode==="last"||mode==="picked"){ clearTimeout(rollT); renderTrio(); $("tkH").focus({preventScroll:true}); } else { round=[]; mode="more"; won=null; go("pick"); } };
 function renderTicket(quick){
   const s=won, st=status(s), [n,sub]=split(s.name), t=tw(), d=dist(s), h=t.getUTCHours();
   $("tkH").textContent=st.open?"今晚就去這間":"下次去這間";
@@ -1277,10 +1301,10 @@ function renderTicket(quick){
   <div class="stamp" aria-hidden="true">三重埔<b>${t.getUTCFullYear()-1911}.${t.getUTCMonth()+1}.${t.getUTCDate()}</b>${h<10?"早餐":h<15?"午餐":h<21?"晚餐":"宵夜"}</div></div>
   <div class="memo">${ico(s)}<span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div></article></div>`;
   fitName();
-  $("tk").querySelector("[data-map]").onclick=()=>go(s.id); $("tkGo").href=mapsUrl(s);
+  $("tk").querySelector("[data-map]").onclick=()=>{ backTk=true; go(s.id); }; $("tkGo").href=mapsUrl(s); foot();
 }
 document.fonts?.ready.then(()=>{ if(view==="ticket"&&won&&!rolling) fitName(); });
-$("goPick").onclick=()=>go("pick"); $("rollBtn").onclick=$("again").onclick=roll;
+$("goPick").onclick=()=>go("pick"); $("rollBtn").onclick=roll;
 
 /* ---------- 店家小卡 ---------- */
 function renderShop(s){
@@ -1364,17 +1388,19 @@ function route(){
   for(const v of [...VIEWS,"shop"]) $("v-"+v).hidden=v!==view;
   document.body.classList.toggle("busy",VIEWS.includes(view)); document.body.classList.toggle("shopping",view==="shop"); document.body.classList.toggle("modal",["pick","ticket","list"].includes(view));
   if(view==="shop"){ renderShop(current); fence(); flyTo(current); } else fence();
-  if(rolling&&view!=="ticket"){ clearTimeout(rollT); rolling=false; $("roll").hidden=true; seen.pop(); won=null; }  /* 擲到一半離開就不算 */
+  if(rolling&&view!=="ticket"){ clearTimeout(rollT); rolling=false; $("roll").hidden=true; seen.pop(); round=[]; won=null; }  /* 擲到一半離開就不算 */
   if(view==="pick") renderFit();
-  if(view==="ticket"&&!rolling&&was!=="ticket") renderTicket();
+  if(view==="ticket"&&!rolling&&was!=="ticket") mode==="choose"?renderTrio():renderTicket(was==="shop");
+  if(view!=="shop") backTk=false;
   if(view==="list") renderList();
   if(view==="reco"&&!$("done").hidden) resetReco();
     drawPins();
   if(view!=="home"&&view!==was) $("v-"+view).querySelector("h2")?.focus({preventScroll:true});
 }
+function goBack(){ go(view==="shop"&&backTk&&won?"ticket":""); }
 addEventListener("hashchange",()=>{ if(location.hash!==routed) route(); });
-document.addEventListener("click",e=>{ if(e.target.closest("[data-back]")) go(""); });
-document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(!$("pick").hidden) picking(false); else if(view!=="home") go(""); });
+document.addEventListener("click",e=>{ if(e.target.closest("[data-back]")) goBack(); });
+document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(!$("pick").hidden) picking(false); else if(view!=="home") goBack(); });
 map.on("click",()=>{ if(view==="shop") go(""); });
 $("home").onclick=()=>{ go(""); fitAll(); };
 
