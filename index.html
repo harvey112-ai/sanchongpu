@@ -964,6 +964,8 @@ body[data-rain]:not([data-sky=night]){--s1:#86B4C2;--s2:#7DB0C0;--s3:#6FA3B5}bod
 .glow{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(#FFCB6A3d,#FFBE5220 40%,#FFB84500 70%)}
 body[data-rain] .glow{height:210px;margin-top:-80px}
 body[data-sky=night] .pin i{box-shadow:0 3px 0 #0E2230,0 0 0 2px #FFDF9A,0 0 9px 3px #FFC65A99}
+.boat svg{animation:bob 2.6s ease-in-out infinite alternate;transform-origin:50% 80%}@keyframes bob{from{transform:translateY(-1.5px) rotate(-3deg)}to{transform:translateY(2px) rotate(3deg)}}body:is(.busy,.picking) .boat svg{animation-play-state:paused}
+.orb path{animation:shim 3.4s ease-in-out infinite alternate}.orb path:nth-child(1){animation:none}@keyframes shim{from{transform:translateX(-3px)}to{transform:translateX(3px)}}body:is(.busy,.picking) .orb path{animation-play-state:paused}
 .orb{position:absolute;width:84px;margin:-42px 0 0 -42px;opacity:var(--orb)}.orb path,.orb circle{fill:var(--oc,#fff)}
 .car{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}.car::before{content:"";position:absolute;left:6px;top:-11px;width:36px;height:22px;background:linear-gradient(90deg,#FFF3C2e6,#FFF3C200);clip-path:polygon(0 38%,100% 0,100% 100%,0 62%)}
 .car::after{content:"";position:absolute;left:-9px;top:-5.5px;width:17px;height:11px;border:2px solid #0C1D29;border-radius:4px;background:linear-gradient(90deg,#FF5A3C 0 4px,#FFF6DA 4px)}
@@ -999,7 +1001,7 @@ body[data-sky=dusk] .sign{background-color:#FFF0D6;background-image:none}body[da
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset=".25"/><stop offset=".55"/><stop offset=".85"/></linearGradient><pattern id="p-win" width="132" height="118" patternUnits="userSpaceOnUse"><g style="opacity:var(--win)" fill="#FFD27A"><path d="M14 20h3v4h-3zM19 20h3v4h-3zM71 12h3v4h-3zM108 38h3v4h-3zM108 44h3v4h-3zM44 57h3v4h-3zM49 57h3v4h-3zM86 78h3v4h-3zM22 92h3v4h-3zM118 100h3v4h-3zM62 104h3v4h-3z"/></g></pattern><pattern id="p-rip" width="74" height="58" patternUnits="userSpaceOnUse"><g style="opacity:var(--rip)" fill="none" stroke="#E9F6F8" stroke-width="1.3"><ellipse cx="18" cy="15" rx="9" ry="4"/><ellipse cx="18" cy="15" rx="4" ry="1.6"/><ellipse cx="55" cy="41" rx="11" ry="5"/><ellipse cx="55" cy="41" rx="5" ry="2"/></g></pattern><pattern id="p-out" width="14" height="14" patternUnits="userSpaceOnUse"><path style="fill:var(--m-out)" d="M0 0h14v14H0z"/><circle cx="3.500" cy="3.500" r="1.500" style="fill:var(--m-out2)"/><circle cx="10.500" cy="10.500" r="1.500" style="fill:var(--m-out2)"/></pattern>
 <pattern id="p-land" width="9" height="9" patternUnits="userSpaceOnUse"><path style="fill:var(--m-lnd)" d="M0 0h9v9H0z"/><circle cx="2.250" cy="2.250" r=".9" style="fill:var(--m-lnd2)"/><circle cx="6.750" cy="6.750" r=".9" style="fill:var(--m-lnd2)"/></pattern>
-<pattern id="p-sea" width="36" height="22" patternUnits="userSpaceOnUse"><path style="fill:var(--m-sea)" d="M0 0h36v22H0z"/><path d="M2 7q4-5 8 0t8 0M20 18q4-5 8 0t8 0" fill="none" style="stroke:var(--m-w1)" stroke-width="1.800" stroke-linecap="round"/><path d="M20 7q4-5 8 0" fill="none" style="stroke:var(--m-w2)" stroke-width="1.500" stroke-linecap="round"/></pattern>
+<pattern id="p-sea" width="36" height="22" patternUnits="userSpaceOnUse"><path style="fill:var(--m-sea)" d="M0 0h36v22H0z"/><path d="M2 7q4-5 8 0t8 0M20 18q4-5 8 0t8 0" fill="none" style="stroke:var(--m-w1)" stroke-width="1.800" stroke-linecap="round"/></pattern><pattern id="p-sea2" width="36" height="22" patternUnits="userSpaceOnUse"><path d="M20 7q4-5 8 0M4 18q3.500-4 7 0" fill="none" style="stroke:var(--m-w2)" stroke-width="1.500" stroke-linecap="round"/></pattern>
 <pattern id="p-park" width="26" height="28" patternUnits="userSpaceOnUse"><path style="fill:var(--m-prk)" d="M0 0h26v28H0z"/><path d="M7 13V8M20 27v-5" style="stroke:var(--m-trk)" stroke-width="1.600"/><circle cx="7" cy="6" r="4" style="fill:var(--m-tree)"/><circle cx="20" cy="20" r="4" style="fill:var(--m-tree)"/></pattern>
 </defs></svg>
 <div id="map" aria-label="三重區美食地圖"></div>
@@ -1235,7 +1237,14 @@ const SKY={day:{0:["#E9C9A4","#8A7350"],1:["#F2A65E","#2B4238"],2:["#FFFFFF","#8
  rain:{0:["#D3C3AE","#7D7564"],1:["#E3A469","#2B4238"],2:["#FFFFFF","#8A9A97"],3:["#FFFFFF","#B9C4C1"],sea:"#3B7486",park:"#769B80",rim:"#2B4238",iron:"#2B4238"}};
 const rain=map.createPane('rain'); rain.style.zIndex=345; rain.style.pointerEvents='none'; rain.innerHTML='<div id="rain"></div>'; const stay=()=>{ const p=map._getMapPanePos(); rain.style.transform=`translate(${-p.x}px,${-p.y}px)`; }; map.on('move zoomend resize viewreset',stay); stay();
 const bulbs=[]; for(const b of truss) if(b.k===1){ const l=b.p.getLatLngs(); for(let i=0;i<l.length;i+=4) bulbs.push(L.circleMarker(l[i],{renderer:ink,interactive:false,radius:2.6,stroke:true,color:"#F9BE4A66",weight:5,fillColor:"#FFE9A8",fillOpacity:1,opacity:0}).addTo(map)); }
-for(const g of geo) if(g.c===6) for(const l of g.l) block(l,{fillColor:"url(#p-rip)"});
+const sea=[]; for(const g of geo) if(g.c===6) for(const l of g.l){ sea.push(block(l,{fillColor:"url(#p-sea2)"})); block(l,{fillColor:"url(#p-rip)"}); }
+/* 河水往下游流：兩層波紋一快一慢，再左右輕輕晃。一秒畫 12 格就夠，像老動畫，也省電；看不到河、拖地圖、開著卡片時都停 */
+const FLOW=[3,-11]; let dragging=false, seaSeen=true, flowAt=0;
+const inRing=([y,x],r)=>{ let c=false; for(let i=0,j=r.length-1;i<r.length;j=i++) if((r[i][0]>y)!==(r[j][0]>y)&&x<(r[j][1]-r[i][1])*(y-r[i][0])/(r[j][0]-r[i][0])+r[i][1]) c=!c; return c; }, rings=geo.filter(g=>g.c===6).flatMap(g=>g.l);
+const lookSea=()=>{ const {x:w,y:h}=map.getSize(); seaSeen=false; for(let a=0;a<=6&&!seaSeen;a++) for(let b=0;b<=8&&!seaSeen;b++){ const p=map.containerPointToLatLng([w*a/6,h*b/8]); seaSeen=rings.some(r=>inRing([p.lat,p.lng],r)); } };
+function flow(){ if(dragging||!seaSeen||document.hidden||document.body.matches(".busy,.picking")) return; flowAt+=.084*(document.body.hasAttribute("data-rain")?1.8:1);
+  for(const [id,v,a] of [["p-sea",1,2.6],["p-sea2",.55,-2]]) $(id).setAttribute("patternTransform",`translate(${(FLOW[0]*v*flowAt+a*Math.sin(flowAt*1.3)).toFixed(1)} ${(FLOW[1]*v*flowAt).toFixed(1)})`); }
+if(sea.length&&!matchMedia("(prefers-reduced-motion:reduce)").matches){ map.on("movestart zoomstart",()=>{ dragging=true; }).on("moveend zoomend resize",()=>{ dragging=false; lookSea(); }); setInterval(flow,84); }
 map.createPane("glow").style.zIndex=342; map.getPane("glow").style.pointerEvents="none";
 const glows=L.layerGroup().addTo(map);
 const MOON=[25.0563,121.5049]; if(MOON) L.marker(MOON,{pane:"deco",interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<svg class="orb" viewBox="0 0 110 130" aria-hidden="true"><path d="M23 47a33 33 0 0 1 64 0z"/><path d="M20 53h70q3 0 3 3t-3 3H20q-3 0-3-3t3-3zM30 66h56q3 0 3 3t-3 3H30q-3 0-3-3t3-3zM24 79h48q3 0 3 3t-3 3H24q-3 0-3-3t3-3zM42 92h34q2.500 0 2.500 2.500T76 97H42q-2.500 0-2.500-2.500T42 92zM40 104h22q2 0 2 2t-2 2H40q-2 0-2-2t2-2z"/></svg>'})}).addTo(map);
@@ -1274,11 +1283,11 @@ function drawBase(){
   if(z>=16) for(const g of geo) if(g.c===5){ const m=map.project(L.latLngBounds(g.l[0]).getCenter(),z), k=g.n.length*6.5+4, b=[m.x-k,m.y-9,m.x+k,m.y+9]; if(town(m)&&free(b)) put(m,b,"pk",g.n,0); }
 }
 const DECO=[
-  ["舢舨",[25.0549,121.5007],62,`<svg viewBox="0 0 62 56"><g stroke="#2B4238" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M29 38V5" fill="none"/><path d="M31 7c14 4 20 14 21 27H31z" fill="#FAFAF3"/><path d="M31 16h15M31 25h20" fill="none" stroke-width="1.600"/><path d="M27 12c-8 6-12 13-13 22h13z" fill="#F7C08E"/><path d="M5 39h52c-3 9-8 12-14 12H19C12 51 7 47 5 39z" fill="#B4472A"/><path d="M2 54q5-3 10 0t10 0 10 0 10 0 10 0 8 0" fill="none" stroke="#fff"/></g></svg>`],
+  ["船",[25.0549,121.5007],78,`<svg viewBox="0 0 84 74"><g stroke="#2B4238" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M34 50V4M62 48V16" fill="none" stroke-width="3"/><path d="M37 7c11 1 18 8 20 19l1 19H36z" fill="#E0693A"/><path d="M37 17c7-1 13 0 18 2M36.500 27c7-1 14 0 20.500 1M36 37c7-.5 15 0 21.500 1" fill="none" stroke-width="1.700"/><path d="M31 11C21 14 14 22 12 33l-1 11h20z" fill="#F6B73C"/><path d="M31 20c-6 0-11 1-15 3M31 30c-7 0-13 0-18 2" fill="none" stroke-width="1.700"/><path d="M65 19c7 3 10 8 11 15v8H64z" fill="#FAFAF3"/><path d="M65 27c4 0 7 0 10 1M64.500 35c4 0 8 0 11.500 0" fill="none" stroke-width="1.700"/><path d="M3 40c5 8 12 10 21 10h34c9 0 16-3 22-11 1 14-6 24-19 24H23C10 63 3 54 3 40z" fill="#8F3B2A"/><path d="M8 55c5 3 10 4 16 4h35c8 0 13-2 17-6" fill="none" stroke="#F6B73C" stroke-width="2.400"/><circle cx="69" cy="50.500" r="4.200" fill="#fff" stroke-width="2"/><circle cx="70" cy="50.500" r="1.300" fill="#2B4238" stroke-width="1"/><path d="M3 68q5-3.500 10 0t10 0 10 0 10 0 10 0 10 0 10 0 8 0" fill="none" stroke="#fff"/></g></svg>`],
   ["廟",[25.0493,121.4733],70,`<svg viewBox="0 0 70 58"><g stroke="#2B4238" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 32h46v21H12z" fill="#FAFAF3"/><path d="M4 33c9-1 12-7 14-13h34c2 6 5 12 14 13z" fill="#B4472A"/><path d="M18 20c5-1 7-5 8-9h18c1 4 3 8 8 9z" fill="#F6B73C"/><path d="M29 11c2-5 10-5 12 0M4 33c-2-1-3-3-3-5M66 33c2-1 3-3 3-5" fill="none"/><path d="M29 53V40h12v13" fill="#E0693A"/><path d="M19 33v20M51 33v20" fill="none"/></g></svg>`]].filter(d=>d[1]);
 map.createPane("lead").style.zIndex=590;
 const deco=L.layerGroup().addTo(map);
-function drawDeco(){ deco.clearLayers(); const k=Math.min(1.5,Math.max(.42,Math.pow(2,(map.getZoom()-15.2)*.7))); for(const [n,c,w,s] of DECO) L.marker(c,{pane:"deco",interactive:false,keyboard:false,icon:div(`<span class="deco" style="width:${Math.round(w*k)}px" aria-hidden="true">${s}</span>`)}).addTo(deco); }
+function drawDeco(){ deco.clearLayers(); const k=Math.min(1.5,Math.max(.42,Math.pow(2,(map.getZoom()-15.2)*.7))); for(const [n,c,w,s] of DECO) L.marker(c,{pane:"deco",interactive:false,keyboard:false,icon:div(`<span class="deco${n==="船"?" boat":""}" style="width:${Math.round(w*k)}px" aria-hidden="true">${s}</span>`)}).addTo(deco); }
 function spread(list){ /* 太近的圖標互相推開，用細線連回真正位置；也讓開站名和旗子 */
   const z=map.getZoom(), D=z<14.25?25:z<14.75?32:43, R=z<14.25?12:z<14.75?15:20;
   const p=list.map(s=>{ const q=map.latLngToLayerPoint([s.lat,s.lng]); return {s,x:q.x,y:q.y,ox:q.x,oy:q.y}; });
@@ -1378,7 +1387,11 @@ const DICE=(()=>{
     for(const a of seen){ const l=a.n[2]*.8-a.n[0]*.45+a.n[1]*.12; g.fillStyle=g.strokeStyle=l>.55?"#FFFFFF":l>.12?"#EAF0E3":"#C6D5C6"; g.lineWidth=k*.1; path(a.q); g.stroke(); g.fill(); }
     for(const a of seen){ const o=a.at(0,0), m=[a.u[0]*k,(a.u[1]*SIN-a.u[2]*COS)*k,a.v[0]*k,(a.v[1]*SIN-a.v[2]*COS)*k]; g.save(); g.transform(m[0],m[1],m[2],m[3],X(o),Y(o)); g.fillStyle=a.f.n===1||a.f.n===4?"#C8402A":"#2B4238"; for(const [x,y] of PIPS[a.f.n]){ g.beginPath(); g.arc(x,y,a.f.n===1?.17:.098,0,7); g.fill(); } g.restore(); } }
   function shadow(g,b,ox,oy,z){ const k=S*z, h=Math.max(0,b.x[2]-.5); if(h>5) return; g.fillStyle=`rgba(43,66,56,${.26*(1-h/5)})`; g.beginPath(); g.ellipse(ox+b.x[0]*k+k*.1,oy+b.x[1]*SIN*k+k*.14,k*(.66+h*.05),k*(.52+h*.04),0,0,7); g.fill(); }
-  return {make,toss,nice,draw,shadow,SIN,COS,S};
+  /* 指定停下來的點數：骰子每一面長得一樣大，換個面朝上丟，滾法完全不變 */
+  const AX=[[1,0,0],[0,1,0],[0,0,1]], ROT=[]; for(const a of AX) for(const b of AX) if(a!==b) for(const s of [1,-1]) for(const t of [1,-1]){ const x=a.map(k=>k*s), y=b.map(k=>k*t), z=cross(x,y); ROT.push([x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]]); }
+  const upOf=v=>{ const f=FACES.find(f=>f.n===v); return AX[f.k].map(k=>k*f.s); };
+  function show(t,want){ t.face.forEach((v,i)=>{ const from=upOf(want[i]), to=upOf(v), ok=ROT.filter(m=>dot(mul(m,from),to)>.9), Q=ok[Math.floor(Math.random()*ok.length)]; for(const f of t.frames){ const m=f[i].m; f[i].m=[0,3,6].flatMap(r=>[0,1,2].map(c=>m[r]*Q[c]+m[r+1]*Q[3+c]+m[r+2]*Q[6+c])); } }); t.face=[...want]; return t; }
+  return {make,toss,nice,show,draw,shadow,SIN,COS,S};
 })();
 let nextToss=null, warming=0; const readyDice=()=>{ if(calm||nextToss||warming) return; warming=setTimeout(function go(){ const t=DICE.toss(); if(DICE.nice(t)){ nextToss=nextToss||t; warming=0; } else warming=setTimeout(go,16); },450); }; /* 趁空檔一次試一把，不卡畫面 */
 function playDice(t){ /* 播放算好的滾動；碗會被撞得晃一下 */
@@ -1389,7 +1402,9 @@ function playDice(t){ /* 播放算好的滾動；碗會被撞得晃一下 */
     for(const b of l) DICE.shadow(g,b,x,y,z); for(const b of l) DICE.draw(g,b,x,y,z);
     for(const [h,p] of t.hits) if(p>.34&&h>felt+.09&&h<=s){ felt=h; buzz(Math.round(8+p*14)); }
     if(s<t.end+.25) requestAnimationFrame(step); })(t0); }
-let rollId=0; const luck=new Set(), punched=new Set(); /* 三顆同點＝大吉，平均 36 次一次 */
+let rollId=0; const luck=new Set(), punched=new Set(); /* 三顆同點＝大吉 */
+const LUCKY=1/15; /* 平均幾次出現一次大吉 */
+function points(){ const d=()=>1+Math.floor(Math.random()*6), a=d(); if(Math.random()<LUCKY) return [a,a,a]; let r; do r=[d(),d(),d()]; while(r[0]===r[1]&&r[1]===r[2]); return r; }
 function roll(){
   if(rolling) return; const p=pool(); if(!p.length){ renderFit(); toast("沒有符合的店，換個條件試試"); if(view!=="pick") go("pick"); return; }
   if(view!=="ticket"||round.length>=most){ round=[]; most=Math.min(3,p.length); luck.clear(); punched.clear(); }
@@ -1397,8 +1412,8 @@ function roll(){
   let left=q.filter(s=>!seen.includes(s.id)); if(!left.length){ seen=[...round]; left=q; }
   const w=left[Math.floor(Math.random()*left.length)]; rolling=true; rollAt=Date.now(); won=w; seen.push(w.id); round.push(w.id); clearTimeout(rollT);
   const old=view==="ticket"&&$("tk").firstElementChild;
-  const start=()=>{ $("tk").innerHTML=""; $("rollN").textContent="叩隆叩隆…"; $("roll").classList.remove("off","luck"); $("roll").hidden=false; if(view!=="ticket") go("ticket"); if(calm){ if(Math.random()<1/36) luck.add(w.id); return reveal(true); }
-    const t=nextToss||DICE.make(); nextToss=null; const same=t.face.every(n=>n===t.face[0]); if(same) luck.add(w.id); rollId++; playDice(t); rollT=setTimeout(()=>{ $("rollN").textContent=same?"大吉！":"有了！"; if(same){ $("roll").classList.add("luck"); buzz([30,50,30,50,60]); } rollT=setTimeout(reveal,same?750:170); },t.end*1000-40); };
+  const start=()=>{ $("tk").innerHTML=""; $("rollN").textContent="叩隆叩隆…"; $("roll").classList.remove("off","luck"); $("roll").hidden=false; if(view!=="ticket") go("ticket"); if(calm){ if(Math.random()<LUCKY) luck.add(w.id); return reveal(true); }
+    const t=DICE.show(nextToss||DICE.make(),points()); nextToss=null; const same=t.face.every(n=>n===t.face[0]); if(same) luck.add(w.id); rollId++; playDice(t); rollT=setTimeout(()=>{ $("rollN").textContent=same?"大吉！":"有了！"; if(same){ $("roll").classList.add("luck"); buzz([30,50,30,50,60]); } rollT=setTimeout(reveal,same?750:170); },t.end*1000-40); };
   if(old&&!calm){ old.classList.add("bye"); rollT=setTimeout(start,240); } else start();
 }
 function reveal(quick){ /* 出票；點一下畫面可以跳過動畫 */
