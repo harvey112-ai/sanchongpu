@@ -24,6 +24,16 @@ export function townEdge(topo, city, district) {
   return same(e[0], e[e.length - 1]) ? e.slice(0, -1) : e;
 }
 
+/** 不照行政區界時：用店家的位置圈出範圍，往外留 pad 公尺，邊角磨圓 */
+export function shopEdge(points, pad = 280) {
+  const lat0 = points[0][0], K = [LAT, lngM(lat0)], P = points.map(([a, b]) => [b * K[1], a * K[0]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = l => { const h = []; for (const p of l) { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (p[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (p[0] - h[h.length - 2][0]) <= 0) h.pop(); h.push(p); } return h.slice(0, -1); };
+  const hull = [...half(P), ...half([...P].reverse())], out = [];
+  hull.forEach((p, i) => { const a = hull[(i + hull.length - 1) % hull.length], b = hull[(i + 1) % hull.length]; let s = Math.atan2(-(p[0] - a[0]), p[1] - a[1]), e = Math.atan2(-(b[0] - p[0]), b[1] - p[1]); while (e < s) e += 2 * Math.PI;
+    for (let k = 0, n = Math.max(1, Math.ceil((e - s) / .3)); k <= n; k++) { const t = s + (e - s) * k / n; out.push([+((p[1] + pad * Math.sin(t)) / K[0]).toFixed(5), +((p[0] + pad * Math.cos(t)) / K[1]).toFixed(5)]); } });
+  return out;
+}
+
 /** 新的一區的起始設定 */
 export function startConfig({ city, district, slug, title, nick }, edge, made) {
   const area = district.length > 2 ? district.replace(/[區鄉鎮市]$/, "") : district, off = p => Math.hypot(p[0] - made.center[0], (p[1] - made.center[1]) * .9),
@@ -49,7 +59,8 @@ export async function fetchOSM(edge) {
 }
 
 /* ---------- 整理成底圖 ---------- */
-export function makeMap(edge, osm) {
+/** street：街道至少要多長（公尺）才畫。範圍小的時候調短，巷子才會出現 */
+export function makeMap(edge, osm, { street = 260, streets = 160 } = {}) {
   const [s, w, n, e] = box(edge), pad = .012, F = [s - pad, w - pad, n + pad, e + pad];
   const center = [(s + n) / 2, (w + e) / 2].map(v => +v.toFixed(4)), origin = center.map(v => +v.toFixed(2)), K = [LAT, lngM(center[0])];
   const D = (a, b) => Math.hypot((a[0] - b[0]) * K[0], (a[1] - b[1]) * K[1]), len = l => l.reduce((t, p, i) => i ? t + D(p, l[i - 1]) : 0, 0);
@@ -73,10 +84,10 @@ export function makeMap(edge, osm) {
   for (const { c, n, ways } of by.values()) {
     const kept = [];
     for (const chain of join(ways).sort((a, b) => len(b) - len(a))) for (const run of runs(dense(chain, 40, D), p => (inTown(p) || nearEdge(p) || wet(p)) && !(n && kept.some(l => lineDist(p, l, K) < 38)))) {
-      if (len(run) < (c === 3 ? 260 : 130)) continue; kept.push(simplify(run, c === 3 ? 7 : 5, K)); }
+      if (len(run) < (c === 3 ? street : Math.min(130, street))) continue; kept.push(simplify(run, c === 3 ? 7 : 5, K)); }
     if (kept.length) roads.push({ c, n, l: kept, m: kept.reduce((t, l) => t + len(l), 0) });
   }
-  const big = roads.filter(r => r.c < 3).sort((a, b) => a.c - b.c || b.m - a.m), small = roads.filter(r => r.c === 3).sort((a, b) => b.m - a.m).slice(0, 160);
+  const big = roads.filter(r => r.c < 3).sort((a, b) => a.c - b.c || b.m - a.m), small = roads.filter(r => r.c === 3).sort((a, b) => b.m - a.m).slice(0, streets);
   /* 公園 */
   const parks = [];
   for (const x of els) if (x.tags?.leisure === "park") for (const r of rings(x, ll)) if (r.length > 3 && Math.abs(area(r)) * K[0] * K[1] > 4000 && inTown(mid(r))) parks.push({ n: clean(x.tags.name), l: simplify([...r, r[0]], 5, K).slice(0, -1) });

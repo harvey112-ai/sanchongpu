@@ -6,7 +6,7 @@
  */
 const SHOP_HEAD = ['代號','店名','分類','地址','緯度','經度','最低價','最高價','週日','週一','週二','週三','週四','週五','週六','介紹','電話','推薦人','顯示','Google代號','待確認'];
 const RECO_HEAD = ['上架','時間','店名','分類','地址','緯度','經度','推薦理由','推薦人','處理結果'];
-const CATS = ['飯食','麵食','火鍋','異國味','小吃','甜點冰品','早午餐','其他'];
+const CATS = {{catList}};
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('美食手帖')
@@ -94,7 +94,7 @@ function fillCoords(quiet) {
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     if (!r[1] || (r[4] && r[5])) continue;
-    const addr = r[3] ? (r[3].indexOf('{{district}}') < 0 ? '{{city}}{{district}}' + r[3] : r[3]) : '';
+    const addr = r[3] ? (r[3].indexOf('{{city}}') < 0 ? '{{addrPre}}' + r[3] : r[3]) : '';
     const g = addr ? Maps.newGeocoder().setRegion('tw').setLanguage('zh-TW').geocode(addr) : { status: 'NONE' };
     if (g.status === 'OK') {
       const p = g.results[0].geometry.location;

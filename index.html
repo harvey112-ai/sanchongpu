@@ -977,6 +977,7 @@ body[data-sky=dusk] .sign{background-color:#FFF0D6;background-image:none}body[da
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="wok" stroke="#2B4238" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M13 46c-4-3 0-5-1-9M24 47c-4-3 0-5-1-9M35 46c-4-3 0-5-1-9" fill="none" stroke="#E0693A" stroke-width="3.4"/><path d="M38 24l7-7" fill="none" stroke-width="5.5"/><path d="M11 23c1-6 6-7 9-4 3-5 11-4 13 4z" fill="#F6B73C"/><path d="M5 23h35c0 8-7 14-17.500 14S5 31 5 23z" fill="#4C6157"/><path d="M11 28c2 3 5 5 9 5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="13" cy="11" r="3" fill="#E0693A"/><circle cx="31" cy="8" r="3" fill="#6FA765"/><path d="M20 10l3-5" fill="none"/></g>
 <g id="rice" stroke="#2B4238" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 25c0-9 7-15 15-15s15 6 15 15z" fill="#fff"/><path d="M18 18l2 1M26 15l2 1M29 21l-2 1" fill="none"/><path d="M6 25h36c0 9-6 15-12 16v2H18v-2C12 40 6 34 6 25z" fill="#E0693A"/><path d="M11 32h26" stroke="#fff" fill="none"/></g>
 <g id="noodle" stroke="#2B4238" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M27 20 39 4M33 20 45 8" fill="none"/><path d="M9 25c0-5 4-8 8-8 3 0 4 3 7 3s4-4 7-4 8 4 8 9z" fill="#F6B73C"/><path d="M16 25c0-3 1-4 1-8M24 25v-5M32 25c0-3-1-6-1-9" fill="none"/><path d="M6 25h36c0 9-6 15-12 16v2H18v-2C12 40 6 34 6 25z" fill="#fff"/><path d="M11 32h26" stroke="#2F8FA5" stroke-width="3.400" fill="none"/></g>
 <g id="pot" stroke="#2B4238" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M17 14c-2-3 2-4 0-8M24 14c-2-3 2-4 0-8M31 14c-2-3 2-4 0-8" fill="none"/><path d="M8 26H3M40 26h5" fill="none"/><path d="M8 22h32v8c0 7-5 12-11 12H19C13 42 8 37 8 30z" fill="#E0693A"/><ellipse cx="24" cy="22" rx="16" ry="5" fill="#F6B73C"/><circle cx="19" cy="21" r="2" fill="#fff"/><circle cx="29" cy="22" r="2" fill="#fff"/></g>
@@ -1126,8 +1127,8 @@ const BUILTIN = [
 ];
 
 /* 分類與圖標。日式照吃的東西分（拉麵＝麵食、丼飯＝飯食），越泰韓義放「異國味」 */
-const CATS = { "飯食":"rice", "麵食":"noodle", "火鍋":"pot", "異國味":"globe", "小吃":"bun", "甜點冰品":"ice", "早午餐":"toast" };
-const TINT = { "飯食":"#FFE08F", "麵食":"#BFE7F0", "火鍋":"#F9BFA9", "異國味":"#C8E2AB", "小吃":"#DCCFEA", "甜點冰品":"#FBCBD7", "早午餐":"#E6D3AE" };
+const CATS = {"飯食":"rice","麵食":"noodle","火鍋":"pot","異國味":"globe","小吃":"bun","甜點冰品":"ice","早午餐":"toast"};
+const TINT = {"飯食":"#FFE08F","麵食":"#BFE7F0","火鍋":"#F9BFA9","異國味":"#C8E2AB","小吃":"#DCCFEA","甜點冰品":"#FBCBD7","早午餐":"#E6D3AE"};
 const OLDCAT = { "異國料理":"異國味", "小吃點心":"小吃" };
 /* 票價：用每間店最低價和最高價的平均來分 */
 const FARES = [["150 以內","普通車",0,150],["150–300","對號快車",150,300],["300 以上","觀光號",300,1e9]];
@@ -1372,7 +1373,7 @@ function renderTicket(quick){
   $("tk").innerHTML=`<div class="out${quick?" now":""}"><i></i><article class="ticket"><div class="cap"><span class="art">三重埔晚餐券</span><span>當日有效</span></div>
   <div class="route"><span>${from==="me"?"我的位置":"家"}</span><svg height="14" viewBox="0 0 120 14" preserveAspectRatio="none" fill="none" stroke="#2B4238" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h112M107 2l8 5-8 5"/></svg><span>${d===Infinity?"三重區":"約 "+far(d)}</span></div>
   <h3 class="nm1" id="nm1">${esc(n)}</h3>${sub?`<p class="nm2">${esc(sub)}</p>`:""}<div class="cut"></div>
-  <div class="info"><dl class="facts"><dt>時間</dt><dd>${st.text}</dd>${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc((s.addr||"").replace("新北市三重區","").replace(/號1樓$/,"號"))||"待補"}<br><button class="lk" data-map style="padding-left:0">在地圖上看</button></dd></dl>
+  <div class="info"><dl class="facts"><dt>時間</dt><dd>${st.text}</dd>${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc((s.addr||"").replace(/^(?:新北市三重區)/,"").replace(/號1樓$/,"號"))||"待補"}<br><button class="lk" data-map style="padding-left:0">在地圖上看</button></dd></dl>
   <div class="stamp" aria-hidden="true">三重埔<b>${t.getUTCFullYear()-1911}.${t.getUTCMonth()+1}.${t.getUTCDate()}</b>${h<10?"早餐":h<15?"午餐":h<21?"晚餐":"宵夜"}</div></div>
   <div class="memo">${ico(s)}<span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div></article></div>`;
   fitName();

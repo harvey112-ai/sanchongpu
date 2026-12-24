@@ -332,7 +332,7 @@ __DEFS__
 <svg class="rose" viewBox="0 0 54 66" aria-hidden="true"><g stroke="#2B4238" stroke-width="2" stroke-linejoin="round"><circle cx="27" cy="40" r="22" fill="#FAFAF3"/><circle cx="27" cy="40" r="17.500" fill="none" stroke-width="1" stroke-dasharray="1.500 3"/><path d="M27 20 33 40 27 60 21 40z" fill="#fff"/><path d="M7 40 27 34 47 40 27 46z" fill="#fff"/><path d="M27 20 33 40H27z M27 20 21 40H27z" fill="#B4472A"/><path d="M27 60 33 40H27z" fill="#B2D2A9"/><circle cx="27" cy="40" r="3" fill="#F6B73C"/></g><text x="27" y="14" text-anchor="middle" font-size="16" fill="#2B4238" style="font-family:var(--art)" stroke="#FAFAF3" stroke-width="4" paint-order="stroke">北</text></svg>
 <div class="ctl">
   <button id="cMe" aria-label="定位到我的位置"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#2B4238" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="7"/><circle cx="13" cy="13" r="2.500" fill="#B4472A" stroke="none"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4"/></svg></button>
-  <button id="cHome" aria-label="回到家"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#2F6F8F" stroke="#2B4238" stroke-width="2.400"/><path d="M6 8h20v16H6z" fill="none" stroke="#fff" stroke-width="1.200"/><text x="16" y="21.300" text-anchor="middle" font-size="14.500" fill="#fff">家</text></svg></button>
+  <button id="cHome" aria-label="回到{{homeName}}"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#2F6F8F" stroke="#2B4238" stroke-width="2.400"/><path d="M6 8h20v16H6z" fill="none" stroke="#fff" stroke-width="1.200"/><text x="16" y="21.300" text-anchor="middle" font-size="{{homeSize2}}" fill="#fff">{{homeName}}</text></svg></button>
   <div><button id="cIn" aria-label="放大"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#2B4238" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg></button><button id="cOut" aria-label="縮小"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#2B4238" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M3 11h16"/></svg></button></div>
 </div>
 <div class="low"><button class="go" id="goPick"><svg viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg><span>今晚吃什麼？</span></button></div>
@@ -344,7 +344,7 @@ __DEFS__
 
 <section class="view" id="v-pick" hidden>
   <div class="card pp">
-    <div class="hd"><div><h2 tabindex="-1">今晚吃什麼？</h2><p>都不選就是全部正餐，甜點要自己點</p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
+    <div class="hd"><div><h2 tabindex="-1">今晚吃什麼？</h2><p>{{pickHint}}</p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
     <div class="in"><h3>想吃哪一類<span>可以選好幾個</span></h3><div class="cats" id="cats"></div>
     <h3>一個人的票價<span>單位：元</span></h3><div class="fares" id="fares"></div></div>
     <div class="foot"><p id="fit" aria-live="polite"></p><button class="btn main" id="rollBtn"><svg width="46" height="48" viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg>擲骰子</button></div>
@@ -401,8 +401,8 @@ const START = {{home}};
 const BUILTIN = __DATA__;
 
 /* 分類與圖標。日式照吃的東西分（拉麵＝麵食、丼飯＝飯食），越泰韓義放「異國味」 */
-const CATS = { "飯食":"rice", "麵食":"noodle", "火鍋":"pot", "異國味":"globe", "小吃":"bun", "甜點冰品":"ice", "早午餐":"toast" };
-const TINT = { "飯食":"#FFE08F", "麵食":"#BFE7F0", "火鍋":"#F9BFA9", "異國味":"#C8E2AB", "小吃":"#DCCFEA", "甜點冰品":"#FBCBD7", "早午餐":"#E6D3AE" };
+const CATS = {{cats}};
+const TINT = {{tints}};
 const OLDCAT = { "異國料理":"異國味", "小吃點心":"小吃" };
 /* 票價：用每間店最低價和最高價的平均來分 */
 const FARES = [["150 以內","普通車",0,150],["150–300","對號快車",150,300],["300 以上","觀光號",300,1e9]];
@@ -565,7 +565,7 @@ function drawPins(){
 function drawFixed(){
   extra.clearLayers();
   for(const [n,c] of Object.entries(STATIONS)) L.marker(c,{icon:div(`<div class="stn">${n}</div>`),interactive:false,keyboard:false,zIndexOffset:3000}).addTo(extra);
-  L.marker(START,{icon:div('<svg class="flag" viewBox="0 0 56 54" role="img" aria-label="家"><g stroke="#2B4238" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M28 40v12" stroke-width="4"/><path d="M28 5v5M20 5h16" fill="none"/><path d="M9 10h38a3 3 0 0 1 3 3v25a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" fill="#2F6F8F"/><path d="M10.500 14.500h35v22h-35z" fill="none" stroke="#fff" stroke-width="1.500"/></g><text x="28" y="32.500" text-anchor="middle" font-size="20" fill="#fff">家</text></svg>'),interactive:false,keyboard:false,zIndexOffset:2000}).addTo(extra);
+  L.marker(START,{icon:div('<svg class="flag" viewBox="0 0 56 54" role="img" aria-label="{{homeName}}"><g stroke="#2B4238" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M28 40v12" stroke-width="4"/><path d="M28 5v5M20 5h16" fill="none"/><path d="M9 10h38a3 3 0 0 1 3 3v25a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" fill="#2F6F8F"/><path d="M10.500 14.500h35v22h-35z" fill="none" stroke="#fff" stroke-width="1.500"/></g><text x="28" y="32.500" text-anchor="middle" font-size="{{homeSize}}" fill="#fff">{{homeName}}</text></svg>'),interactive:false,keyboard:false,zIndexOffset:2000}).addTo(extra);
   if(me) L.marker(me,{icon:div('<div class="me"></div>',{iconSize:[18,18]}),interactive:false,keyboard:false}).addTo(extra);
 }
 /* 範圍鎖定在{{district}}：拖不出去，也不能縮得更小 */
@@ -637,9 +637,9 @@ function renderTicket(quick){
   const s=won, st=status(s), [n,sub]=split(s.name), t=tw(), d=dist(s), h=t.getUTCHours();
   $("tkH").textContent=st.open?"今晚就去這間":"下次去這間";
   $("tk").innerHTML=`<div class="out${quick?" now":""}"><i></i><article class="ticket"><div class="cap"><span class="art">{{nick}}晚餐券</span><span>當日有效</span></div>
-  <div class="route"><span>${from==="me"?"我的位置":"家"}</span><svg height="14" viewBox="0 0 120 14" preserveAspectRatio="none" fill="none" stroke="#2B4238" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h112M107 2l8 5-8 5"/></svg><span>${d===Infinity?"{{district}}":"約 "+far(d)}</span></div>
+  <div class="route"><span>${from==="me"?"我的位置":"{{homeName}}"}</span><svg height="14" viewBox="0 0 120 14" preserveAspectRatio="none" fill="none" stroke="#2B4238" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h112M107 2l8 5-8 5"/></svg><span>${d===Infinity?"{{district}}":"約 "+far(d)}</span></div>
   <h3 class="nm1" id="nm1">${esc(n)}</h3>${sub?`<p class="nm2">${esc(sub)}</p>`:""}<div class="cut"></div>
-  <div class="info"><dl class="facts"><dt>時間</dt><dd>${st.text}</dd>${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc((s.addr||"").replace("{{city}}{{district}}","").replace(/號1樓$/,"號"))||"待補"}<br><button class="lk" data-map style="padding-left:0">在地圖上看</button></dd></dl>
+  <div class="info"><dl class="facts"><dt>時間</dt><dd>${st.text}</dd>${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc((s.addr||"").replace({{addrCut}},"").replace(/號1樓$/,"號"))||"待補"}<br><button class="lk" data-map style="padding-left:0">在地圖上看</button></dd></dl>
   <div class="stamp" aria-hidden="true">{{nick}}<b>${t.getUTCFullYear()-1911}.${t.getUTCMonth()+1}.${t.getUTCDate()}</b>${h<10?"早餐":h<15?"午餐":h<21?"晚餐":"宵夜"}</div></div>
   <div class="memo">${ico(s)}<span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div></article></div>`;
   fitName();
@@ -713,7 +713,7 @@ $("pickOk").onclick=()=>{ const c=map.getCenter(); if(!inTown(c.lat,c.lng)){ toa
 $("cIn").onclick=()=>map.zoomIn(1); $("cOut").onclick=()=>map.zoomOut(1);
 $("cHome").onclick=()=>{ from="home"; map.setView(START,16.5,{animate:!calm}); };
 $("cMe").onclick=()=>{ if(!navigator.geolocation) return toast("這個瀏覽器不支援定位"); toast("定位中…");
-  navigator.geolocation.getCurrentPosition(p=>{ const q=[p.coords.latitude,p.coords.longitude]; if(!inTown(...q)) return toast("你現在不在{{district}}，先從家出發吧"); me=q; from="me"; $("toast").textContent=""; drawFixed(); map.setView(q,16.5,{animate:!calm}); },
+  navigator.geolocation.getCurrentPosition(p=>{ const q=[p.coords.latitude,p.coords.longitude]; if(!inTown(...q)) return toast("你現在不在{{district}}，先從{{homeName}}出發吧"); me=q; from="me"; $("toast").textContent=""; drawFixed(); map.setView(q,16.5,{animate:!calm}); },
     ()=>toast("沒有取得位置，請允許瀏覽器使用定位"),{enableHighAccuracy:true,timeout:9000,maximumAge:60000}); };
 
 /* ---------- 換頁 ---------- */
