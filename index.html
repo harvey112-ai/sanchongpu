@@ -923,6 +923,56 @@ body.modal .shade{display:block}
 .roll p{max-width:380px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{--m-out:#B2D2A9;--m-out2:#9CC292;--m-lnd:#FAFAF3;--m-lnd2:#EFDCC8;--m-sea:#85D2DF;--m-w1:#fff;--m-w2:#4FAFC0;--m-prk:#CFE4C6;--m-tree:#6FA765;--m-trk:#5B4A33;--t:#53665B;--th:#fff;--t1:#6E3D10;--th1:var(--peach);--tp:#2F5A34;--thp:#CFE4C6;--tr:#14505E;--thr:#85D2DF;--pt:var(--ink);--ph:#fff}
+body[data-sky=dusk]{--m-out:#D9B27C;--m-out2:#C99A60;--m-lnd:#FFF0D6;--m-lnd2:#F6CF9E;--m-sea:#F08F5C;--m-w1:#FFDDA0;--m-w2:#C9603A;--m-prk:#D8CF93;--m-tree:#8C9148;--t:#6B5236;--th:#FFF3DC;--t1:#6B2B10;--th1:#FFB067;--tp:#4F5419;--thp:#E3DCA4;--tr:#5E1F10;--thr:#F59F6C;--ph:#FFF3DC}
+body[data-sky=night]{--m-out:#1B3A3C;--m-out2:#25494A;--m-lnd:#27465A;--m-lnd2:#315468;--m-sea:#122B45;--m-w1:#B79A5E;--m-w2:#2F5C80;--m-prk:#214C46;--m-tree:#3C7A62;--m-trk:#142E30;--t:#E3EEEE;--th:#1C3547;--t1:#4A2608;--th1:#F6C680;--tp:#B5DDBB;--thp:#1D423D;--tr:#A9CFE6;--thr:#122B45;--pt:#FFF6DF;--ph:#1A3142}
+body[data-rain]:not([data-sky=night]){--m-out:#9DB9A6;--m-out2:#88A893;--m-lnd:#E9EDEA;--m-lnd2:#D3DAD8;--m-sea:#7DB0C0;--m-w1:#E6F1F3;--m-w2:#4C8799;--m-prk:#B7D0BC;--m-tree:#5E8F6A;--th:#EEF2EF;--thp:#C0D6C4;--thr:#7DB0C0;--ph:#F2F5F2}
+body[data-sky=night] .leaflet-container,body[data-sky=night] #map{background:#1B3A3C}
+body[data-sky=night] .pin i{box-shadow:0 3px 0 #0E2230,0 0 0 3px #F9C95C66,0 0 18px 7px #F9BE4A8c}
+body[data-sky=night] .pin.off i{box-shadow:0 3px 0 #0E2230;filter:brightness(.62) saturate(.7)}
+body[data-sky=night] .pin em:not(.tip),body[data-sky=night] .pin.off em:not(.tip){color:var(--pt)}body[data-sky=night] .pin.off em:not(.tip){opacity:.72}
+body[data-sky=night] .pin s{background:#C9DCDD}body[data-sky=night] .pin u{background:#C9DCDD}
+body[data-sky=night] .rose{opacity:.8}
+body[data-sky=dusk] .pin i{box-shadow:0 3px 0 var(--ink),0 0 10px 3px #FFD98A80}
+.pin em{color:var(--pt);text-shadow:0 0 3px var(--ph),0 0 3px var(--ph),0 0 3px var(--ph),0 0 4px var(--ph)}
+.nm{color:var(--t);text-shadow:0 0 2px var(--th),0 0 2px var(--th),0 0 3px var(--th)}
+.nm.r1{color:var(--t1);text-shadow:0 0 2px var(--th1),0 0 2px var(--th1),0 0 3px var(--th1)}
+.nm.pk{color:var(--tp);text-shadow:0 0 3px var(--thp),0 0 3px var(--thp),0 0 3px var(--thp)}
+.nm.rv{color:var(--tr);text-shadow:0 0 4px var(--thr),0 0 4px var(--thr),0 0 4px var(--thr)}
+#rain{position:absolute;left:0;top:0;width:100vw;height:100vh;overflow:hidden;pointer-events:none;display:none}body[data-rain] #rain{display:block}
+body:is(.busy,.picking) #rain{display:none}#rain::before,#rain::after{will-change:transform;content:"";position:absolute;inset:-260px -60px 0 -120px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='200'%3E%3Cg stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M20 12l-8 30M88 40l-6 22M52 96l-9 34M118 120l-7 26M22 158l-6 22M80 168l-5 18'/%3E%3C/g%3E%3Cg stroke='%233C7488' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M60 20l-7 26M108 70l-6 22M14 84l-6 22M74 130l-6 22'/%3E%3C/g%3E%3C/svg%3E");animation:fall .9s linear infinite}
+#rain::after{background-size:91px 140px;opacity:.55;animation:fall2 .95s linear infinite}
+body[data-sky=night] #rain{opacity:.5}
+@keyframes fall{to{transform:translate(-54px,200px)}}@keyframes fall2{to{transform:translate(-38px,140px)}}
+@media(prefers-reduced-motion:reduce){#rain::before,#rain::after{animation:none}}
+
+body{--s1:#85D2DF;--s2:#85D2DF;--s3:#85D2DF;--win:0;--rip:0;--orb:0}
+body[data-sky=dusk]{--s1:#7C6FA0;--s2:#E77F6B;--s3:#FFC36B;--m-w1:#FFE3AE;--m-w2:#B8566066;--orb:1;--oc:#FFF0B8;--tr:#4A1F3A;--thr:#C97F86;--m-out:#C9A07E;--m-out2:#B98C6C}
+body[data-sky=night]{--s1:#0D2038;--s2:#15345A;--s3:#0F2742;--m-w1:#4C7BA0;--m-w2:#234A6C;--win:1;--orb:1;--oc:#FFF3C9}
+body[data-rain]:not([data-sky=night]){--s1:#86B4C2;--s2:#7DB0C0;--s3:#6FA3B5}body[data-rain]{--rip:.85;--orb:0}body[data-sky=night][data-rain]{--rip:.4}
+#p-sea>path:first-child{fill:transparent!important}
+#g-sea stop:nth-child(1){stop-color:var(--s1)}#g-sea stop:nth-child(2){stop-color:var(--s2)}#g-sea stop:nth-child(3){stop-color:var(--s3)}
+.glow{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(#FFCB6A3d,#FFBE5220 40%,#FFB84500 70%)}
+body[data-rain] .glow{height:210px;margin-top:-80px}
+body[data-sky=night] .pin i{box-shadow:0 3px 0 #0E2230,0 0 0 2px #FFDF9A,0 0 9px 3px #FFC65A99}
+.orb{position:absolute;width:84px;margin:-42px 0 0 -42px;opacity:var(--orb)}.orb path,.orb circle{fill:var(--oc,#fff)}
+.car{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}.car::before{content:"";position:absolute;left:6px;top:-11px;width:36px;height:22px;background:linear-gradient(90deg,#FFF3C2e6,#FFF3C200);clip-path:polygon(0 38%,100% 0,100% 100%,0 62%)}
+.car::after{content:"";position:absolute;left:-9px;top:-5.5px;width:17px;height:11px;border:2px solid #0C1D29;border-radius:4px;background:linear-gradient(90deg,#FF5A3C 0 4px,#FFF6DA 4px)}
+body[data-sky=night]{--ui:#17323F;--gold:#F0C062;--cream:#FFF1D0}
+body[data-sky=night] .sign{background:var(--ui);border-color:var(--gold);box-shadow:0 3px 0 #0C1D29,0 0 16px #F9BE4A55;color:var(--cream)}
+body[data-sky=night] .sign h1{color:#FFE9B0;text-shadow:0 0 9px #FFB54799}body[data-sky=night] .sign>button:hover{background:#ffffff1c}
+body[data-sky=night] .kind:not([aria-pressed=true]){background:var(--ui);color:var(--cream);border-color:#5F7F8C}
+body[data-sky=night] .kind[aria-pressed=true]{border-color:#0C1D29}
+body[data-sky=night] .ctl button{background:var(--ui);border-color:#5F7F8C;box-shadow:0 3px 0 #0C1D29}body[data-sky=night] .ctl div{box-shadow:0 3px 0 #0C1D29}body[data-sky=night] .ctl div button{box-shadow:none}
+body[data-sky=night] .ctl button:not(#cHome) svg{stroke:var(--cream)}body[data-sky=night] .ctl button:not(#cHome) circle:first-child,body[data-sky=night] .ctl button:not(#cHome) path{stroke:var(--cream)}
+body[data-sky=night] .leaflet-control-attribution{background:#17323Fcc;color:#C9DCDD}body[data-sky=night] .leaflet-control-attribution a{color:#C9DCDD}
+body[data-sky=night] .go{border-color:#0C1D29;box-shadow:0 5px 0 #0C1D29,0 0 24px 4px #F9A23C66}
+body[data-sky=night] .go::before,body[data-sky=night] .go::after{content:"";inset:2px;position:absolute;border:0;border-radius:5px;background:radial-gradient(circle,#FFEFB5 0 1.7px,#FFC24A88 2.2px,#0000 3.4px) 0 0/14px 10px repeat-x,radial-gradient(circle,#FFEFB5 0 1.7px,#FFC24A88 2.2px,#0000 3.4px) 0 100%/14px 10px repeat-x;animation:bulb 1.4s steps(1) infinite}
+body[data-sky=night] .go::after{background-position:7px 0,7px 100%;animation-delay:-.7s}
+@keyframes bulb{50%{opacity:.35}}
+body[data-sky=dusk] .sign{background-color:#FFF0D6;background-image:none}body[data-sky=dusk] .kind:not([aria-pressed=true]),body[data-sky=dusk] .ctl button{background:#FFF8E8}
+@media(prefers-reduced-motion:reduce){.go::before,.go::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -937,10 +987,10 @@ body.modal .shade{display:block}
 <g id="lantern" stroke="#2B4238" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M22 4v5M22 41v4" fill="none"/><ellipse cx="22" cy="25" rx="15" ry="13" fill="#E0693A"/><ellipse cx="22" cy="25" rx="6" ry="13" fill="none"/><path d="M15 9h14v4H15zM15 37h14v4H15z" fill="#F6B73C"/><path d="M39 4c-3 5 0 9 5 9-2 3-9 3-10-3 0-3 2-6 5-6z" fill="#F6B73C" stroke-width="2"/></g>
 <g id="dice"><g stroke="#2B4238" stroke-width="2.4" stroke-linejoin="round" transform="rotate(-8 32 33)"><path d="M32 5 57 18 32 31 7 18z" fill="#fff"/><path d="M7 18 32 31v29L7 47z" fill="#E8F2E1"/><path d="M57 18 32 31v29l25-13z" fill="#85D2DF"/><g stroke="none"><ellipse cx="32" cy="18" rx="7" ry="4" fill="#E0693A"/><g fill="#2B4238"><ellipse cx="14" cy="30" rx="2.500" ry="3.300"/><ellipse cx="25" cy="48" rx="2.500" ry="3.300"/><ellipse cx="39" cy="35" rx="2.500" ry="3.300"/><ellipse cx="44.500" cy="39" rx="2.500" ry="3.300"/><ellipse cx="50" cy="43" rx="2.500" ry="3.300"/></g></g></g></g></defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<pattern id="p-out" width="14" height="14" patternUnits="userSpaceOnUse"><path fill="#B2D2A9" d="M0 0h14v14H0z"/><circle cx="3.500" cy="3.500" r="1.500" fill="#9CC292"/><circle cx="10.500" cy="10.500" r="1.500" fill="#9CC292"/></pattern>
-<pattern id="p-land" width="9" height="9" patternUnits="userSpaceOnUse"><path fill="#FAFAF3" d="M0 0h9v9H0z"/><circle cx="2.250" cy="2.250" r=".9" fill="#EFDCC8"/><circle cx="6.750" cy="6.750" r=".9" fill="#EFDCC8"/></pattern>
-<pattern id="p-sea" width="36" height="22" patternUnits="userSpaceOnUse"><path fill="#85D2DF" d="M0 0h36v22H0z"/><path d="M2 7q4-5 8 0t8 0M20 18q4-5 8 0t8 0" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/><path d="M20 7q4-5 8 0" fill="none" stroke="#4FAFC0" stroke-width="1.500" stroke-linecap="round"/></pattern>
-<pattern id="p-park" width="26" height="28" patternUnits="userSpaceOnUse"><path fill="#CFE4C6" d="M0 0h26v28H0z"/><path d="M7 13V8M20 27v-5" stroke="#5B4A33" stroke-width="1.600"/><circle cx="7" cy="6" r="4" fill="#6FA765"/><circle cx="20" cy="20" r="4" fill="#6FA765"/></pattern>
+<linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset=".25"/><stop offset=".55"/><stop offset=".85"/></linearGradient><pattern id="p-win" width="132" height="118" patternUnits="userSpaceOnUse"><g style="opacity:var(--win)" fill="#FFD27A"><path d="M14 20h3v4h-3zM19 20h3v4h-3zM71 12h3v4h-3zM108 38h3v4h-3zM108 44h3v4h-3zM44 57h3v4h-3zM49 57h3v4h-3zM86 78h3v4h-3zM22 92h3v4h-3zM118 100h3v4h-3zM62 104h3v4h-3z"/></g></pattern><pattern id="p-rip" width="74" height="58" patternUnits="userSpaceOnUse"><g style="opacity:var(--rip)" fill="none" stroke="#E9F6F8" stroke-width="1.3"><ellipse cx="18" cy="15" rx="9" ry="4"/><ellipse cx="18" cy="15" rx="4" ry="1.6"/><ellipse cx="55" cy="41" rx="11" ry="5"/><ellipse cx="55" cy="41" rx="5" ry="2"/></g></pattern><pattern id="p-out" width="14" height="14" patternUnits="userSpaceOnUse"><path style="fill:var(--m-out)" d="M0 0h14v14H0z"/><circle cx="3.500" cy="3.500" r="1.500" style="fill:var(--m-out2)"/><circle cx="10.500" cy="10.500" r="1.500" style="fill:var(--m-out2)"/></pattern>
+<pattern id="p-land" width="9" height="9" patternUnits="userSpaceOnUse"><path style="fill:var(--m-lnd)" d="M0 0h9v9H0z"/><circle cx="2.250" cy="2.250" r=".9" style="fill:var(--m-lnd2)"/><circle cx="6.750" cy="6.750" r=".9" style="fill:var(--m-lnd2)"/></pattern>
+<pattern id="p-sea" width="36" height="22" patternUnits="userSpaceOnUse"><path style="fill:var(--m-sea)" d="M0 0h36v22H0z"/><path d="M2 7q4-5 8 0t8 0M20 18q4-5 8 0t8 0" fill="none" style="stroke:var(--m-w1)" stroke-width="1.800" stroke-linecap="round"/><path d="M20 7q4-5 8 0" fill="none" style="stroke:var(--m-w2)" stroke-width="1.500" stroke-linecap="round"/></pattern>
+<pattern id="p-park" width="26" height="28" patternUnits="userSpaceOnUse"><path style="fill:var(--m-prk)" d="M0 0h26v28H0z"/><path d="M7 13V8M20 27v-5" style="stroke:var(--m-trk)" stroke-width="1.600"/><circle cx="7" cy="6" r="4" style="fill:var(--m-tree)"/><circle cx="20" cy="20" r="4" style="fill:var(--m-tree)"/></pattern>
 </defs></svg>
 <div id="map" aria-label="三重區美食地圖"></div>
 
@@ -1126,7 +1176,7 @@ const mapsUrl=s=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURI
 
 /* ---------- 地圖 ---------- */
 const map=L.map("map",{zoomControl:false,maxZoom:18,zoomSnap:.25,maxBoundsViscosity:1}).setView([25.0645,121.4965],15);
-map.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者・區界：國土測繪中心');
+map.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者・國土測繪中心・<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>');
 
 /* 底圖：OpenStreetMap 資料過濾後直接畫，不載入外部圖片。
    0 快速道路 1 主要道路 2 次要道路 3 街 5 公園 6 河；座標為壓縮過的差值。區界來自內政部國土測繪中心開放資料 */
@@ -1152,8 +1202,8 @@ const WID={12:[2,2.5,1.5,0],13:[3,3.5,2,0],14:[4,5,3,0],15:[5,7,4.5,0],16:[7,10,
 /* 套色印刷：區外草綠網點、區內米白網點、公園小樹、河面水波 */
 const block=(l,o)=>L.polygon(l,{renderer:land,interactive:false,stroke:false,fillOpacity:1,...o}).addTo(map);
 block([[24.9,121.3],[25.25,121.3],[25.25,121.7],[24.9,121.7]],{fillColor:"url(#p-out)"});
-block(EDGE,{fillColor:"url(#p-land)",stroke:true,color:"#2B4238",weight:3});
-for(const c of [5,6]) for(const g of geo) if(g.c===c) for(const l of g.l) if(c===6||l.some(p=>inTown(...p))) block(l,{fillColor:c===6?"url(#p-sea)":"url(#p-park)",stroke:true,color:c===6?"#2F7F90":"#7FA873",weight:1.5});
+const rim=block(EDGE,{fillColor:"url(#p-land)",stroke:true,color:"#2B4238",weight:3});
+block(EDGE,{fillColor:"url(#p-win)"}); const shore=[]; for(const g of geo) if(g.c===6) for(const l of g.l) block(l,{fillColor:"url(#g-sea)"}); for(const c of [5,6]) for(const g of geo) if(g.c===c) for(const l of g.l) if(c===6||l.some(p=>inTown(...p))) shore[shore.length]=[c,block(l,{fillColor:c===6?"url(#p-sea)":"url(#p-park)",stroke:true,color:c===6?"#2F7F90":"#7FA873",weight:1.5})];
 /* 台北大橋：拱、橋墩和橋面都用經緯度畫，怎麼縮放都在同一個位置 */
 for(const g of geo) if(g.n==="台北大橋") g.l[0]=[...g.l[0].slice(0,2),[25.06350,121.50848]];
 const truss=[], deck=x=>25.06414-(x-121.50366)*.1452;
@@ -1166,6 +1216,28 @@ const truss=[], deck=x=>25.06414-(x-121.50366)*.1452;
 const roads=[];
 for(const e of [1,0]) for(const c of [3,2,0,1]) for(const g of geo) if(g.c===c) roads.push({c,e,p:L.polyline(g.l,{renderer:ink,interactive:false,color:INK[c][e],lineCap:"round",lineJoin:"round",weight:1}).addTo(map)});
 
+/* 天色：路、岸線、鐵橋是畫在畫布上的，換色要另外設 */
+const SKY={day:{0:["#E9C9A4","#8A7350"],1:["#F2A65E","#2B4238"],2:["#FFFFFF","#8FA394"],3:["#FFFFFF","#C2CFC0"],sea:"#2F7F90",park:"#7FA873",rim:"#2B4238",iron:"#2B4238"},
+ dusk:{0:["#E7B27A","#8A5A36"],1:["#F0813F","#5A2E1C"],2:["#FFFAEC","#BE946A"],3:["#FFFAEC","#E0BE95"],sea:"#A8482A",park:"#A59A55",rim:"#4A2A1E",iron:"#4A2A1E"},
+ night:{0:["#8C6B45","#10242F"],1:["#E2A24B","#10242F"],2:["#48687A","#1A3344"],3:["#3D5B6C","#213D4F"],sea:"#3A6E92",park:"#34695A",rim:"#0C1D29",iron:"#D9E6E6"},
+ rain:{0:["#D3C3AE","#7D7564"],1:["#E3A469","#2B4238"],2:["#FFFFFF","#8A9A97"],3:["#FFFFFF","#B9C4C1"],sea:"#3B7486",park:"#769B80",rim:"#2B4238",iron:"#2B4238"}};
+const rain=map.createPane('rain'); rain.style.zIndex=345; rain.style.pointerEvents='none'; rain.innerHTML='<div id="rain"></div>'; const stay=()=>{ const p=map._getMapPanePos(); rain.style.transform=`translate(${-p.x}px,${-p.y}px)`; }; map.on('move zoomend resize viewreset',stay); stay();
+const bulbs=[]; for(const b of truss) if(b.k===1){ const l=b.p.getLatLngs(); for(let i=0;i<l.length;i+=4) bulbs.push(L.circleMarker(l[i],{renderer:ink,interactive:false,radius:2.6,stroke:true,color:"#F9BE4A66",weight:5,fillColor:"#FFE9A8",fillOpacity:1,opacity:0}).addTo(map)); }
+for(const g of geo) if(g.c===6) for(const l of g.l) block(l,{fillColor:"url(#p-rip)"});
+map.createPane("glow").style.zIndex=342; map.getPane("glow").style.pointerEvents="none";
+const glows=L.layerGroup().addTo(map);
+L.marker([25.0563,121.5049],{pane:"deco",interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<svg class="orb" viewBox="0 0 110 130" aria-hidden="true"><path d="M23 47a33 33 0 0 1 64 0z"/><path d="M20 53h70q3 0 3 3t-3 3H20q-3 0-3-3t3-3zM30 66h56q3 0 3 3t-3 3H30q-3 0-3-3t3-3zM24 79h48q3 0 3 3t-3 3H24q-3 0-3-3t3-3zM42 92h34q2.500 0 2.500 2.500T76 97H42q-2.500 0-2.500-2.500T42 92zM40 104h22q2 0 2 2t-2 2H40q-2 0-2-2t2-2z"/></svg>'})}).addTo(map);
+/* 車燈：幾條大路上慢慢開的車，只在天黑時動 */
+const lanes=geo.filter(g=>g.c===1||g.c===0).flatMap(g=>g.l).map(l=>{ const d=[0]; for(let i=1;i<l.length;i++) d.push(d[i-1]+Math.hypot((l[i][0]-l[i-1][0])*110900,(l[i][1]-l[i-1][1])*100850)); return {l,d,len:d[d.length-1]}; }).filter(x=>x.len>500&&inTown(...x.l[x.l.length>>1])).sort((a,b)=>b.len-a.len).slice(0,14);
+const cars=lanes.map((r,i)=>{ const e=document.createElement("div"); e.className="car"; e.hidden=true; map.getPane("glow").append(e); return {r,e,at:r.len*((i*.37)%1),v:38+i%4*9,rev:i%2}; });
+function drive(dt){ for(const c of cars){ c.at=(c.at+c.v*dt)%c.r.len; const s=c.rev?c.r.len-c.at:c.at; let i=1; while(i<c.r.d.length-1&&c.r.d[i]<s) i++; const u=(s-c.r.d[i-1])/(c.r.d[i]-c.r.d[i-1]||1), A=map.latLngToLayerPoint(c.r.l[i-1]), B=map.latLngToLayerPoint(c.r.l[i]);
+  c.e.style.transform=`translate(${A.x+(B.x-A.x)*u}px,${A.y+(B.y-A.y)*u}px) rotate(${Math.atan2(B.y-A.y,B.x-A.x)+(c.rev?Math.PI:0)}rad)`; } }
+let zooming=false, tick=0, runs=0; map.on("zoomstart",()=>{ zooming=true; map.getPane("glow").style.opacity=0; }).on("zoomend",()=>{ zooming=false; map.getPane("glow").style.opacity=1; });
+function run(now,id=runs){ if(document.body.dataset.sky==="night"&&id===runs){ const dt=Math.min(.1,(now-tick)/1000); if(!zooming&&!(dt<.03)&&!document.body.matches(".busy,.picking")) { drive(dt); tick=now; } requestAnimationFrame(n=>run(n,id)); } }
+function setSky(s,rain){ document.querySelector('meta[name=theme-color]').content={night:'#17323F',dusk:'#FFF0D6'}[s]||'#E8F2E1'; document.body.dataset.sky=s; document.body.toggleAttribute("data-rain",!!rain);
+  const k=SKY[s!=="night"&&rain?"rain":s]; for(const r of roads) r.p.setStyle({color:k[r.c][r.e]}); for(const [c,p] of shore) p.setStyle({color:c===6?k.sea:k.park}); rim.setStyle({color:k.rim}); for(const b of truss) b.p.setStyle({color:k.iron});
+  for(const c of cars) c.e.hidden=s!=='night'; if(s==='night'){ drive(0); if(!matchMedia('(prefers-reduced-motion:reduce)').matches){ const id=++runs; requestAnimationFrame(n=>run(n,id)); } } drawPins();
+  for(const b of bulbs) b.setStyle({opacity:s==="night"?1:0,fillOpacity:s==="night"?1:0}); }
 const names=L.layerGroup().addTo(map), pins=L.layerGroup().addTo(map), extra=L.layerGroup().addTo(map);
 const div=(html,o={})=>L.divIcon({className:"",iconSize:[0,0],html,...o});
 function drawBase(){
@@ -1209,6 +1281,7 @@ function spread(list){ /* 太近的圖標互相推開，用細線連回真正位
   return p;
 }
 function drawPins(){
+  glows.clearLayers();
   pins.clearLayers();
   const sm=map.getZoom()<14.25?" sm xs":map.getZoom()<14.75?" sm":"", spots=spread(shops.filter(s=>hasPos(s)&&(s===current||shown().includes(s)))), used=spots.map(({s,x,y})=>{ const r=s===current?31:sm?(sm.includes("xs")?13:16):21; return [x-r,y-r,x+r,y+r]; });
   for(const [n,c] of Object.entries(STATIONS)){ const q=map.latLngToLayerPoint(c), w=n.length*8.5+8; used.push([q.x-w,q.y-15,q.x+w,q.y+22]); }
@@ -1217,8 +1290,9 @@ function drawPins(){
     used.push([ok[1],ok[2],ok[1]+w,ok[2]+h]); return `<em class="${ok[0]}">${esc(t)}</em>`; };
   const tags=new Map([...spots].sort((a,b)=>(b.s===current)-(a.s===current)||status(b.s).open-status(a.s).open).map(p=>[p.s,label(p)]));
   spots.forEach(({s,x,y,ox,oy})=>{ const st=status(s), on=s===current, dx=x-ox, dy=y-oy, len=Math.hypot(dx,dy);
+    if(st.open&&document.body.dataset.sky==="night") L.marker([s.lat,s.lng],{pane:"glow",interactive:false,keyboard:false,icon:div(`<b class="glow" style="left:${dx}px;top:${dy}px"></b>`)}).addTo(glows);
     if(len>9) L.marker([s.lat,s.lng],{pane:"lead",interactive:false,keyboard:false,icon:div(`<div class="pin" aria-hidden="true"><s style="width:${len}px;transform:rotate(${Math.atan2(dy,dx)}rad)"></s><u></u></div>`)}).addTo(pins);
-    L.marker([s.lat,s.lng],{icon:div(`<div class="pin${on?" at":sm}" style="${tint(s.cat)}"><div style="position:absolute;left:${dx}px;top:${dy}px"><i>${ico(s)}</i>${st.open||!s.week.some(Boolean)?"":"<q>休</q>"}${tags.get(s)}<span class="sr">${esc(s.name)}，${st.text}</span></div></div>`),riseOnHover:true,zIndexOffset:on?9000:st.open?500:0}).on("click",()=>go(s.id)).addTo(pins); });
+    L.marker([s.lat,s.lng],{icon:div(`<div class="pin${on?" at":sm}${st.open||!s.week.some(Boolean)?"":" off"}" style="${tint(s.cat)}"><div style="position:absolute;left:${dx}px;top:${dy}px"><i>${ico(s)}</i>${st.open||!s.week.some(Boolean)?"":"<q>休</q>"}${tags.get(s)}<span class="sr">${esc(s.name)}，${st.text}</span></div></div>`),riseOnHover:true,zIndexOffset:on?9000:st.open?500:0}).on("click",()=>go(s.id)).addTo(pins); });
 }
 function drawFixed(){
   extra.clearLayers();
@@ -1414,6 +1488,18 @@ function useShops(a){
 let moved=false; for(const e of ["pointerdown","wheel","keydown"]) document.addEventListener(e,()=>{ moved=true; },{once:true,passive:true,capture:true});
 const saved=CONFIG.API?store.get("shops",null):null; if(Array.isArray(saved)&&saved.length) try{ useShops(saved); }catch{ shops=BUILTIN; }
 syncCats(); drawFixed(); fence(); fitAll(false); drawBase(); drawDeco(); route(); limits();
+/* 天色自動換：日出日落用算的；下雨問 Open-Meteo（只送三重的座標），問不到就當沒下雨 */
+function sunTimes(now){ const r=Math.PI/180, lw=-121.4965, lat=25.0645*r, n=Math.round(now/864e5+2440587.5-2451545.0009-lw/360), js=2451545.0009+lw/360+n;
+  const m=(357.5291+.98560028*(js-2451545))*r, l=m+(1.9148*Math.sin(m)+.02*Math.sin(2*m)+282.9372)*r, noon=js+.0053*Math.sin(m)-.0069*Math.sin(2*l), d=Math.asin(Math.sin(l)*Math.sin(23.44*r));
+  const w=Math.acos((Math.sin(-.833*r)-Math.sin(lat)*Math.sin(d))/(Math.cos(lat)*Math.cos(d)))/r/360, ms=j=>(j-2440587.5)*864e5; return [ms(noon-w),ms(noon+w)]; }
+function skyAt(now){ const [up,down]=sunTimes(now), q=24e5; return now<up||now>=down+q?"night":now<down-q?"day":"dusk"; }
+let wet=store.get("wet",null), sky="", askedAt=0;
+function drawSky(){ const now=Date.now(), rain=!!wet&&wet.on&&Math.abs(now-wet.at)<27e5; let s=skyAt(now); if(rain&&s==="dusk") s=now<sunTimes(now)[1]?"day":"night";
+  const k=s+rain; if(k===sky) return; sky=k; setSky(s,rain); }
+function askRain(){ if(document.hidden||Date.now()-askedAt<9e5) return; askedAt=Date.now();
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=25.06&longitude=121.50&current=precipitation,weather_code").then(r=>r.json()).then(j=>{ const c=j.current; if(!c) return; const w=c.weather_code;
+    wet={on:c.precipitation>=.1||w>=51&&w<=67||w>=80&&w<=82||w>=95,at:Date.now()}; store.set("wet",wet); drawSky(); }).catch(()=>{}); }
+drawSky(); askRain(); setInterval(()=>{ if(!document.hidden) drawSky(); askRain(); },60000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) drawSky(); askRain(); });
 /* 每分鐘看一次，有店開門或打烊才重畫，不打斷正在看的人 */
 const openSig=()=>shops.map(s=>{ const st=status(s); return st.c==="soon"?"soon":st.text; }).join("|"); let lastSig=openSig();
 function tickMinute(){ if(document.hidden) return; const g=openSig(); if(g===lastSig) return; lastSig=g; drawPins(); if(view==="list") renderList(); if(view==="pick") renderFit(); }
