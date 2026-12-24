@@ -2,7 +2,7 @@
 
 把一個行政區做成復古手繪風的美食地圖，**主要用途是幫你決定今天晚餐吃什麼**：擲骰子、抽一張票券、按「帶我去」。
 
-- 範例成品：[三重埔美食手帖](https://harvey112-ai.github.io/sanchongpu/)
+- 範例成品：[三重埔美食手帖](https://harvey112-ai.github.io/sanchongpu/)（整個行政區）、[六張犁美食手帖](https://harvey112-ai.github.io/liuzhangli/)（跨兩區的生活圈）
 - 開新的一區（不用裝任何東西）：[產生器](https://harvey112-ai.github.io/sanchongpu/kit/)
 
 每個行政區都是一個獨立的網頁檔，不用主機、不用資料庫。店家名單放在 Google 試算表，改試算表，網站就跟著改。
@@ -38,6 +38,7 @@ kit/
 │     ├─ shops.json    店家備份名單
 │     ├─ map.txt       壓縮過的道路、公園、水面
 │     └─ edge.json     區界
+│  └─ liuzhangli/    六張犁（跨區、自訂分類）
 ├─ src/
 │  ├─ page.html      網頁樣板（畫面、樣式、程式都在裡面）
 │  ├─ backend.gs     Google 試算表後台

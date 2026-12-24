@@ -411,7 +411,7 @@ const DAYS = ["週日","週一","週二","週三","週四","週五","週六"];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const store = { get(k,d){ try{ return JSON.parse(localStorage.getItem("sc-"+k)) ?? d }catch{ return d } }, set(k,v){ try{ localStorage.setItem("sc-"+k, JSON.stringify(v)) }catch{} } };
+const store = { get(k,d){ try{ return JSON.parse(localStorage.getItem("{{storeKey}}-"+k)) ?? d }catch{ return d } }, set(k,v){ try{ localStorage.setItem("{{storeKey}}-"+k, JSON.stringify(v)) }catch{} } };
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 860px)");
 const tint = c => `--c:${TINT[c]||"#fff"}`;
 const ico = (s,cls="") => `<svg viewBox="0 0 48 48" aria-hidden="true"${cls}><use href="#${CATS[s.cat]||"rice"}"/></svg>`;
@@ -652,7 +652,7 @@ $("goPick").onclick=()=>go("pick"); $("rollBtn").onclick=roll;
 function renderShop(s){
   const st=status(s), dn=tw().getUTCDay(), known=s.week&&s.week.some(Boolean), [n,sub]=split(s.name), el=$("v-shop");
   el.innerHTML=`<div class="hd"><span class="ic" style="${tint(s.cat)}">${ico(s)}</span><h2 tabindex="-1" style="flex:1;min-width:0">${esc(n)}${sub?`<small>${esc(sub)}</small>`:""}</h2>${XB}</div>
-  <div class="bd"><p><span class="${st.c}">${st.text}</span>${hasPos(s)?`，離${from==="me"?"你":"家"}約 ${far(dist(s))}`:""}</p>
+  <div class="bd"><p><span class="${st.c}">${st.text}</span>${hasPos(s)?`，離${from==="me"?"你":"{{homeName}}"}約 ${far(dist(s))}`:""}</p>
   <div class="memo"><span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div>
   <div class="two"><button class="btn sm" id="share">分享給朋友</button><a class="btn sm main" target="_blank" rel="noopener" href="${esc(mapsUrl(s))}">帶我去</a></div>
   <dl class="facts">${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc(s.addr)||"待補"}</dd>${s.tel?`<dt>電話</dt><dd><a href="tel:${esc(String(s.tel).replace(/[^\d+]/g,""))}">${esc(s.tel)}</a></dd>`:""}

@@ -1,0 +1,74 @@
+{
+ "title": "六張犁美食手帖",
+ "nick": "六張犁",
+ "area": "六張犁",
+ "city": "台北市",
+ "district": "六張犁",
+ "areas": [
+  "台北市大安區",
+  "台北市信義區"
+ ],
+ "slug": "liuzhangli",
+ "url": "https://harvey112-ai.github.io/liuzhangli/",
+ "api": "",
+ "home": [
+  25.02198,
+  121.55437
+ ],
+ "homeName": "起點",
+ "homeNote": "佐藤咖哩和平總店",
+ "cats": {
+  "飯食": [
+   "rice",
+   "#FFE08F"
+  ],
+  "麵食": [
+   "noodle",
+   "#BFE7F0"
+  ],
+  "火鍋": [
+   "pot",
+   "#F9BFA9"
+  ],
+  "熱炒合菜": [
+   "wok",
+   "#FBCBD7"
+  ],
+  "異國味": [
+   "globe",
+   "#C8E2AB"
+  ],
+  "小吃": [
+   "bun",
+   "#DCCFEA"
+  ],
+  "早午餐": [
+   "toast",
+   "#E6D3AE"
+  ]
+ },
+ "center": [
+  25.0235,
+  121.5527
+ ],
+ "origin": [
+  25.02,
+  121.55
+ ],
+ "minRiverPoints": 0,
+ "stations": {
+  "麟光站": [
+   25.01844,
+   121.55891
+  ],
+  "六張犁站": [
+   25.02382,
+   121.55312
+  ]
+ },
+ "rivers": [],
+ "moon": null,
+ "boat": null,
+ "temple": null,
+ "bridge": null
+}

@@ -5,6 +5,7 @@
  "city": "新北市",
  "district": "三重區",
  "slug": "sanchongpu",
+ "storeKey": "sc",
  "url": "https://harvey112-ai.github.io/sanchongpu/",
  "api": "https://script.google.com/macros/s/AKfycbxdLS0FeXsogDCICN1Fs_OKBbmKXuwZ1j6iE7ft4Rw2_eQTCe9adj5p1U_bpnX8jDqP/exec",
  "home": [
