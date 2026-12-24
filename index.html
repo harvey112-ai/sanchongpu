@@ -989,7 +989,7 @@ body.modal .shade{display:block}
 /* ===== 設定 =====
    API：Google 試算表部署後的網址（.../exec）。
    留空：店家用下面的內建名單，推薦用 LINE 傳。填入：店家從試算表讀取，推薦直接寫進試算表。 */
-const CONFIG = { API: "" };
+const CONFIG = { API: "https://script.google.com/macros/s/AKfycbxdLS0FeXsogDCICN1Fs_OKBbmKXuwZ1j6iE7ft4Rw2_eQTCe9adj5p1U_bpnX8jDqP/exec" };
 
 /* 家：用正義北路上的中國信託當定位點 */
 const START = [25.06746, 121.49615];
@@ -1331,12 +1331,23 @@ map.on("click",()=>{ if(view==="shop") go(""); });
 $("home").onclick=()=>{ go(""); fitAll(); };
 
 /* ---------- 開始 ---------- */
+/* 試算表裡的時間寫得隨意一點也看得懂：全形、～、頓號、公休、9:00 */
+const cleanWeek=x=>{ const w=String(x??"").normalize("NFKC").replace(/\s/g,"").replace(/[~～–—―至到]/g,"-").replace(/[、;\/]/g,","); return /休/.test(w)?"休":w.replace(/(^|[-,])(\d:)/g,"$10$2"); };
+function useShops(a){
+  const num=v=>v===""||v==null?NaN:+v;
+  shops=a.filter(s=>s&&s.id&&s.name).map(s=>({...s,id:String(s.id),name:String(s.name).trim(),lat:num(s.lat),lng:num(s.lng),lo:+s.lo||0,hi:+s.hi||0,week:Array.isArray(s.week)?s.week.map(cleanWeek):[]}));
+}
+const saved=CONFIG.API?store.get("shops",null):null; if(Array.isArray(saved)&&saved.length) try{ useShops(saved); }catch{ shops=BUILTIN; }
 syncCats(); drawFixed(); fence(); fitAll(); drawBase(); drawDeco(); route(); limits();
 setInterval(()=>{ if(document.hidden) return; drawPins(); if(view==="list") renderList(); if(view==="pick") renderFit(); },60000);
 if(CONFIG.API) fetch(CONFIG.API).then(r=>r.json()).then(j=>{
-  if(!Array.isArray(j.shops)||!j.shops.length) return; const num=v=>v===""||v==null?NaN:+v;
-  shops=j.shops.filter(s=>s&&s.id&&s.name).map(s=>({...s,id:String(s.id),name:String(s.name),lat:num(s.lat),lng:num(s.lng),lo:+s.lo||0,hi:+s.hi||0,week:Array.isArray(s.week)?s.week.map(String):[]}));
-  drawBase(); if(view==="home"){ drawPins(); fitAll(); } else if(view!=="reco"&&view!=="ticket") route();
+  if(!Array.isArray(j.shops)||!j.shops.length) return;
+  const key=()=>JSON.stringify(shops.map(s=>[s.id,s.name,s.cat,s.addr,+s.lat,+s.lng,+s.lo,+s.hi,s.week,s.note,s.tel,s.by,s.pid,+s.check])), old=key();
+  store.set("shops",j.shops); useShops(j.shops);
+  if(key()===old) return;                     /* 沒有變動就不打擾正在看地圖的人 */
+  drawBase(); syncCats(); const now=view==="shop"&&shops.find(s=>s.id===current.id);
+  if(now){ current=now; renderShop(now); drawPins(); }
+  else if(view==="reco"||view==="ticket"||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) drawPins(); else route();
 }).catch(()=>{});
 </script>
 </body>
