@@ -866,7 +866,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;margin:-10px 0}
 .stn{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--ink);border-bottom-width:0;box-shadow:inset 0 -5px 0 var(--btn),0 2px 0 var(--ink);font:400 17px/20px var(--art);letter-spacing:.06em;padding:1px 7px 6px;border-radius:3px 3px 0 0;white-space:nowrap}
 .stn::before,.stn::after{content:"";position:absolute;top:100%;width:2.5px;height:8px;background:var(--ink)}.stn::before{left:7px}.stn::after{right:7px}
 .deco{position:absolute;transform:translate(-50%,-50%);display:block}
-.flag{position:absolute;left:-23px;top:-25px;width:46px;height:50px}
+.flag{position:absolute;left:-29px;top:-26px;width:58px;height:56px;filter:drop-shadow(0 2px 0 #2b423855)}.flag text,#cHome text{font-family:"Noto Sans TC","PingFang TC",sans-serif;font-weight:700}
 .me{width:18px;height:18px;border-radius:50%;background:#1F7A8C;border:3px solid #fff;box-shadow:0 0 0 2px #1F7A8C}
 .nm{position:absolute;white-space:nowrap;font:700 14px/1 var(--hand);color:#53665B;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
 .nm.r1{font-size:16px;color:#6E3D10;text-shadow:0 0 2px var(--peach),0 0 2px var(--peach),0 0 3px var(--peach)}
@@ -929,7 +929,7 @@ body.modal .shade{display:block}
 <svg class="rose" viewBox="0 0 54 66" aria-hidden="true"><g stroke="#2B4238" stroke-width="2" stroke-linejoin="round"><circle cx="27" cy="40" r="22" fill="#FAFAF3"/><circle cx="27" cy="40" r="17.500" fill="none" stroke-width="1" stroke-dasharray="1.500 3"/><path d="M27 20 33 40 27 60 21 40z" fill="#fff"/><path d="M7 40 27 34 47 40 27 46z" fill="#fff"/><path d="M27 20 33 40H27z M27 20 21 40H27z" fill="#B4472A"/><path d="M27 60 33 40H27z" fill="#B2D2A9"/><circle cx="27" cy="40" r="3" fill="#F6B73C"/></g><text x="27" y="14" text-anchor="middle" font-size="16" fill="#2B4238" style="font-family:var(--art)" stroke="#FAFAF3" stroke-width="4" paint-order="stroke">北</text></svg>
 <div class="ctl">
   <button id="cMe" aria-label="定位到我的位置"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#2B4238" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="7"/><circle cx="13" cy="13" r="2.500" fill="#B4472A" stroke="none"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4"/></svg></button>
-  <button id="cHome" aria-label="回到家"><svg width="28" height="28" viewBox="0 0 28 28" stroke="#2B4238" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 13v11h18V13" fill="#FBE0AE"/><path d="M2.500 14 14 4l11.500 10z" fill="#B4472A"/><path d="M11.500 24v-6.500h5V24" fill="#fff"/></svg></button>
+  <button id="cHome" aria-label="回到家"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#2F6F8F" stroke="#2B4238" stroke-width="2.400"/><path d="M6 8h20v16H6z" fill="none" stroke="#fff" stroke-width="1.200"/><text x="16" y="21.300" text-anchor="middle" font-size="14.500" fill="#fff">家</text></svg></button>
   <div><button id="cIn" aria-label="放大"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#2B4238" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg></button><button id="cOut" aria-label="縮小"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#2B4238" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M3 11h16"/></svg></button></div>
 </div>
 <div class="low"><button class="go" id="goPick"><svg viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg><span>今晚吃什麼？</span></button></div>
@@ -1174,7 +1174,7 @@ function drawDeco(){ deco.clearLayers(); const k=Math.min(1.5,Math.max(.42,Math.
 function spread(list){ /* 太近的圖標互相推開，用細線連回真正位置；也讓開站名和旗子 */
   const z=map.getZoom(), D=z<14.25?25:z<14.75?32:43, R=z<14.25?12:z<14.75?15:20;
   const p=list.map(s=>{ const q=map.latLngToLayerPoint([s.lat,s.lng]); return {s,x:q.x,y:q.y,ox:q.x,oy:q.y}; });
-  const f=map.latLngToLayerPoint(START), box=[{x:f.x,y:f.y,w:27,h:28,side:true}];
+  const f=map.latLngToLayerPoint(START), box=[{x:f.x,y:f.y+1,w:28,h:28,side:true}];
   for(const [n,c] of Object.entries(STATIONS)){ const q=map.latLngToLayerPoint(c); box.push({x:q.x,y:q.y+4,w:n.length*8.5+8,h:18}); }
   for(let n=0;n<400;n++){ let hit=false;
     for(let i=0;i<p.length;i++) for(let j=i+1;j<p.length;j++){
@@ -1200,7 +1200,7 @@ function drawPins(){
 function drawFixed(){
   extra.clearLayers();
   for(const [n,c] of Object.entries(STATIONS)) L.marker(c,{icon:div(`<div class="stn">${n}</div>`),interactive:false,keyboard:false,zIndexOffset:3000}).addTo(extra);
-  L.marker(START,{icon:div('<svg class="flag" viewBox="0 0 46 50" role="img" aria-label="家"><g stroke="#2B4238" stroke-width="2.6" stroke-linejoin="round"><path d="M8 22v24h30V22" fill="#FBE0AE"/><path d="M3 24 23 5l20 19z" fill="#B4472A"/><path d="M19 46V33h9v13" fill="#fff"/><path d="M33 13V6h5v12" fill="#fff"/></g></svg>'),interactive:false,keyboard:false,zIndexOffset:2000}).addTo(extra);
+  L.marker(START,{icon:div('<svg class="flag" viewBox="0 0 56 54" role="img" aria-label="家"><g stroke="#2B4238" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M28 40v12" stroke-width="4"/><path d="M28 5v5M20 5h16" fill="none"/><path d="M9 10h38a3 3 0 0 1 3 3v25a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" fill="#2F6F8F"/><path d="M10.500 14.500h35v22h-35z" fill="none" stroke="#fff" stroke-width="1.500"/></g><text x="28" y="32.500" text-anchor="middle" font-size="20" fill="#fff">家</text></svg>'),interactive:false,keyboard:false,zIndexOffset:2000}).addTo(extra);
   if(me) L.marker(me,{icon:div('<div class="me"></div>',{iconSize:[18,18]}),interactive:false,keyboard:false}).addTo(extra);
 }
 /* 範圍鎖定在三重區：拖不出去，也不能縮得更小 */
