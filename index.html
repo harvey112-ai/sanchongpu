@@ -814,27 +814,25 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;margin:-10px 0}
 
 .field{width:100%;min-height:50px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;padding:10px 12px;font-size:16px}
 .field::placeholder{color:var(--ink2);opacity:1}
-.tools{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:center;margin:8px 0 2px;font-size:15px}
-.tools label{display:flex;align-items:center;gap:7px;min-height:44px;font-weight:700}.tools input{width:22px;height:22px;accent-color:var(--btn)}
-.tools select{height:44px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:4px;max-width:9em}
 .err{display:block;color:#9C2F16;font-size:14px;font-weight:700}.err:empty{display:none}
-.row{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;border:0;border-top:2px dashed var(--line);background:none;padding:11px 0;text-align:left;line-height:1.35}
-.row .ic{width:50px;height:50px}.row .ic svg{width:35px;height:35px}
-.row b{display:block;font-size:17px}.row small{font-size:14px}.row .d{font-size:14px;text-align:right;white-space:nowrap;color:var(--ink2)}
-.row:hover b{text-decoration:underline;text-underline-offset:4px}
 .none{text-align:center;padding:30px 0}
 
-#v-book .scroll{background:linear-gradient(#DFE8D8 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#DFE8D8 1px,transparent 1px) 0 0/22px 22px var(--paper);padding-top:26px}
-.stub{position:relative;max-width:300px;margin:0 0 30px}.stub:nth-child(even){margin-left:auto}
-.stub>button{position:relative;width:100%;min-height:92px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 10px;text-align:left}
-.stub>button::after{content:"";position:absolute;right:-13px;top:calc(50% - 12px);width:24px;height:24px;border-radius:50%;background:var(--paper);border:2.5px solid var(--ink);clip-path:inset(-3px 50% -3px -3px)}
-.stub i{align-self:stretch;border-left:2px dashed var(--ink)}.stub svg{flex:none;width:46px;height:46px}
-.stub h3{font-size:27px;line-height:1.12;overflow-wrap:anywhere;padding-bottom:20px}
-.stub em{position:absolute;right:20px;bottom:7px;border:2.5px solid var(--btn);border-radius:4px;color:var(--red);font:400 18px/1.2 var(--art);letter-spacing:.05em;padding:1px 7px;transform:rotate(-8deg)}
-.stub u{position:absolute;top:-10px;left:38%;width:70px;height:21px;opacity:.88}
-.stub textarea{display:block;width:100%;border:0;border-bottom:2px dashed var(--line);background:none;resize:none;font:700 18px/1.5 var(--hand);padding:9px 4px 4px;margin-top:2px;min-height:44px;field-sizing:content}
-.stub textarea::placeholder{color:var(--ink2);opacity:1}
-.next{width:100%;min-height:92px;border:2.5px dashed var(--ink);border-radius:8px;background:none;font:700 19px/1.4 var(--hand);display:flex;align-items:center;justify-content:center;gap:10px}
+/* 菜單：今晚，我想來點… */
+.sign>#goMenu{width:auto;display:flex;align-items:center;gap:5px;padding:0 9px 0 7px;font:400 21px/1 var(--art);letter-spacing:.06em}
+#v-list .bar{padding-bottom:12px}#v-list .bar h2{font-size:clamp(27px,8.2vw,40px);white-space:nowrap}
+.find{flex:none;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 18px 10px;border-bottom:2px solid var(--ink);background:var(--paper)}
+.find .field{flex:1 1 180px;min-width:0;margin:0}
+.find label{display:flex;align-items:center;gap:7px;min-height:44px;font-size:15px;font-weight:700;white-space:nowrap}.find input[type=checkbox]{width:22px;height:22px;accent-color:var(--btn)}
+.jump{flex:1 0 100%;display:flex;gap:4px;justify-content:space-between}
+.jump button{flex:1;min-width:0;height:44px;border:0;border-radius:8px;background:none;padding:0;display:grid;place-items:center}.jump button:hover{background:var(--yel2)}.jump svg{width:34px;height:34px}
+#v-list .scroll{padding:0 18px 20px;background:linear-gradient(#E3EBDD 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#E3EBDD 1px,transparent 1px) 0 0/22px 22px var(--paper)}
+#list h3{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;margin:0 -18px;padding:12px 18px 7px;font-size:27px;color:var(--red);background:var(--paper);border-bottom:2.5px solid var(--red)}
+#list h3 svg{width:34px;height:34px}#list h3 small{margin-left:auto;font:500 14px/1 "Noto Sans TC",sans-serif;letter-spacing:0;color:var(--ink2)}
+#list ul{padding-bottom:14px}
+.row{width:100%;min-height:46px;display:flex;align-items:baseline;gap:7px;border:0;background:none;padding:10px 0;text-align:left;line-height:1.4}
+.row b{font-size:17px;min-width:0}.row s{flex:1;min-width:10px;border-bottom:2px dotted #8FA294;transform:translateY(-4px)}
+.row span{white-space:nowrap;font-size:15px}.row small{flex:none;width:6.2em;text-align:right;font-size:14px;white-space:nowrap}
+.row.no b,.row.no span{color:var(--ink2)}.row:hover b{text-decoration:underline;text-underline-offset:4px}
 .fine{font-size:14px;color:var(--ink2);margin-top:18px;text-align:center}
 
 .form label,.form fieldset{display:block;margin:0 0 16px;font-weight:700;border:0;padding:0}.form legend{padding:0}
@@ -887,6 +885,15 @@ body.busy .rose,body.shopping .rose{visibility:hidden}
 #v-pick,#v-ticket{inset:0;margin:auto;width:440px;height:min(740px,100dvh - 32px);border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 10px 0 #1b2b24}
 body.modal .top,body.modal .low,body.modal .ctl,body.modal .rose{visibility:visible!important}
 body.modal .shade{display:block}
+#v-list{inset:0;margin:auto;width:min(1180px,100vw - 48px);height:min(860px,100dvh - 32px);border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 10px 0 #1b2b24}
+#v-list .bar{padding:12px 16px 10px 26px}#v-list .bar>div{display:flex;align-items:baseline;gap:18px}#v-list .bar h2{font-size:36px}
+.find{padding:10px 26px}.find .field{flex:0 1 320px}.jump{display:none}
+#v-list .scroll{padding:6px 26px 14px}
+#list{columns:3 290px;column-gap:38px;column-rule:2px dashed var(--line)}
+#list h3{position:static;margin:0;padding:9px 0 5px;font-size:24px;break-after:avoid;background:none}#list h3 svg{width:30px;height:30px}
+#list section{break-inside:auto}#list li{break-inside:avoid}#list ul{padding-bottom:6px}
+.row{min-height:0;padding:5px 0}.row b{font-size:16px}
+#v-list .foot{padding:0;position:absolute;right:26px;top:83px}#v-list .foot .btn{min-height:44px;width:auto!important;font-size:19px;border-width:2.5px}
 .shop{right:auto;left:16px;width:calc(var(--col) - 32px);max-height:calc(100dvh - 150px)}
 .roll p{max-width:380px}
 }
@@ -914,8 +921,7 @@ body.modal .shade{display:block}
 
 <header class="top">
   <div class="sign w"><h1><button id="home">三重埔美食手帖</button></h1>
-  <button id="goList" aria-label="找店家"><svg width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="#2B4238" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="9.500" cy="9.500" r="6.500" fill="#fff"/><path d="m14.500 14.500 5 5"/></svg></button>
-  <button id="goBook" aria-label="我的票根手札"><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="#2B4238" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h17v20H5z" fill="#F7C08E"/><path d="M9 4v20M3 9h4M3 14h4M3 19h4M13 10h6M13 14h6" stroke-linecap="round"/></svg></button></div>
+  <button id="goMenu" aria-label="菜單：看全部店家"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="#2B4238" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h18v22H5z" fill="#FAFAF3"/><path d="M5 3h18v6H5z" fill="#F6B73C"/><path d="M9 14h6M19 14h.1M9 19h6M19 19h.1"/></svg>菜單</button></div>
   <div class="kinds" id="kinds" role="group" aria-label="分類，可複選"></div>
 </header>
 <svg class="rose" viewBox="0 0 54 66" aria-hidden="true"><g stroke="#2B4238" stroke-width="2" stroke-linejoin="round"><circle cx="27" cy="40" r="22" fill="#FAFAF3"/><circle cx="27" cy="40" r="17.500" fill="none" stroke-width="1" stroke-dasharray="1.500 3"/><path d="M27 20 33 40 27 60 21 40z" fill="#fff"/><path d="M7 40 27 34 47 40 27 46z" fill="#fff"/><path d="M27 20 33 40H27z M27 20 21 40H27z" fill="#B4472A"/><path d="M27 60 33 40H27z" fill="#B2D2A9"/><circle cx="27" cy="40" r="3" fill="#F6B73C"/></g><text x="27" y="14" text-anchor="middle" font-size="16" fill="#2B4238" style="font-family:var(--art)" stroke="#FAFAF3" stroke-width="4" paint-order="stroke">北</text></svg>
@@ -949,16 +955,10 @@ body.modal .shade{display:block}
 </section>
 
 <section class="view" id="v-list" hidden>
-  <div class="bar"><div><h2 tabindex="-1">找店家</h2><p id="count" aria-live="polite"></p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
-  <div class="scroll"><input class="field" id="q" type="search" placeholder="店名、路名、想吃的都行" aria-label="搜尋店家" autocomplete="off">
-    <div class="tools"><label><input type="checkbox" id="openOnly">只看現在有開</label><label>距離從<select id="from"><option value="home">家</option><option value="me">我的位置</option></select></label></div>
-    <span class="err" id="geo" role="status"></span><ul id="list"></ul></div>
-  <div class="foot"><button class="btn" id="goReco" style="width:100%">推薦一間給我</button></div>
-</section>
-
-<section class="view" id="v-book" hidden>
-  <div class="bar"><div><h2 tabindex="-1">我的票根</h2><p id="bookN"></p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
-  <div class="scroll"><div id="book"></div><button class="next" id="nextT"><svg width="40" height="41" viewBox="0 0 64 66" aria-hidden="true"><use href="#dice"/></svg>下一張貼這裡</button><p class="fine">票根和心得只存在這台裝置的瀏覽器裡。</p></div>
+  <div class="bar"><div><h2 tabindex="-1">今晚，我想來點…</h2><p id="count" aria-live="polite"></p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
+  <div class="find"><input class="field" id="q" type="search" placeholder="店名、路名、想吃的都行" aria-label="搜尋店家" autocomplete="off"><label><input type="checkbox" id="openOnly">只看有開</label><div class="jump" id="jump" role="group" aria-label="跳到分類"></div></div>
+  <div class="scroll" id="menuBox"><div id="list"></div></div>
+  <div class="foot"><button class="btn" id="goReco" style="width:100%">推薦一間店</button></div>
 </section>
 
 <section class="view" id="v-reco" hidden>
@@ -1074,7 +1074,7 @@ const isLate = s => ranges(s.week?.[tw().getUTCDay()]).some(r=>r[1]>=1380);
 
 /* ---------- 狀態 ---------- */
 let shops=BUILTIN, view="home", current=null, me=null, from="home", won=null, seen=[], rolling=false, pinAt=null;
-const pick={cats:new Set(),fares:new Set()}, marks=store.get("marks",{}), notes=store.get("notes",{});
+const pick={cats:new Set(),fares:new Set()};
 const hasPos=s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng);
 function dist(s){ if(!hasPos(s)) return Infinity; const [a,b]=from==="me"&&me?me:START; return Math.hypot((s.lat-a)*110900,(s.lng-b)*100850); }
 const far=d=>d===Infinity?"":d<1000?`${Math.round(d/10)*10} 公尺`:`${(d/1000).toFixed(1)} 公里`;
@@ -1241,19 +1241,16 @@ document.fonts?.ready.then(()=>{ if(view==="ticket"&&won&&!rolling) renderTicket
 $("goPick").onclick=()=>go("pick"); $("rollBtn").onclick=$("again").onclick=roll;
 
 /* ---------- 店家小卡 ---------- */
-function setMark(s,k){ if(marks[s.id]===k) delete marks[s.id]; else marks[s.id]=k; store.set("marks",marks); }
 function renderShop(s){
   const st=status(s), dn=tw().getUTCDay(), known=s.week&&s.week.some(Boolean), [n,sub]=split(s.name), el=$("v-shop");
   el.innerHTML=`<div class="hd"><span class="ic${st.open?"":" off"}">${ico(s)}</span><h2 tabindex="-1" style="flex:1;min-width:0">${esc(n)}${sub?`<small>${esc(sub)}</small>`:""}</h2>${XB}</div>
   <div class="bd"><p><span class="${st.c}">${st.text}</span>${hasPos(s)?`，離${from==="me"?"你":"家"}約 ${far(dist(s))}`:""}</p>
   <div class="memo"><span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div>
   <div class="two"><button class="btn sm" id="share">分享給朋友</button><a class="btn sm main" target="_blank" rel="noopener" href="${esc(mapsUrl(s))}">帶我去</a></div>
-  <div class="two"><button class="btn sm" data-m="want" aria-pressed="${marks[s.id]==="want"}">想吃</button><button class="btn sm" data-m="ate" aria-pressed="${marks[s.id]==="ate"}">吃過，貼進手札</button></div>
   <dl class="facts">${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc(s.addr)||"待補"}</dd>${s.tel?`<dt>電話</dt><dd><a href="tel:${esc(String(s.tel).replace(/[^\d+]/g,""))}">${esc(s.tel)}</a></dd>`:""}
   <dt>時間</dt><dd>${known?`<details><summary>看整週</summary><ul class="wk">${[1,2,3,4,5,6,0].map(i=>`<li${i===dn?' class="now"':""}><span>${DAYS[i]}</span>${ranges(s.week[i]).map(r=>hm(r[0])+"–"+hm(r[1])).join("、")||"公休"}</li>`).join("")}</ul></details>`:"未確認，去之前先問一下"}</dd></dl>
   ${s.check?'<p class="warn">這間的店家資訊還在確認，去之前先看一下 Google 地圖。</p>':""}</div>`;
   el.scrollTop=0; $("share").onclick=()=>share(s);
-  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ setMark(s,b.dataset.m); el.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",marks[s.id]===x.dataset.m)); if(marks[s.id]==="ate") toast("已經貼進手札"); });
 }
 async function copy(t,ok){ try{ await navigator.clipboard.writeText(t); toast(ok); return true; }catch{
   const a=document.createElement("textarea"); a.value=t; document.body.append(a); a.select(); const r=document.execCommand("copy"); a.remove(); toast(r?ok:"複製失敗，請手動選取文字"); return r; } }
@@ -1261,29 +1258,18 @@ async function share(s){ const url=location.href.split("#")[0]+"#"+encodeURIComp
   if(navigator.share&&!wide.matches){ try{ await navigator.share({title:s.name,text,url}); return; }catch(e){ if(e.name==="AbortError") return; } } copy(text+"\n"+url,"已複製連結，貼給朋友吧"); }
 let tt; function toast(t){ $("toast").textContent=t; clearTimeout(tt); tt=setTimeout(()=>$("toast").textContent="",2600); }
 
-/* ---------- 找店家 ---------- */
+/* ---------- 菜單：今晚，我想來點… ---------- */
+const ORDER=Object.keys(CATS), brief=st=>st.open?(st.c==="soon"?"快打烊":st.text.replace("營業到 ","到 ")):(st.text.match(/(?:\S\S )?\d\d:\d\d 開$/)||[st.text==="暫停營業"?"暫停":"時間未定"])[0];
 function renderList(){
   const q=$("q").value.trim().toLowerCase(), l=byBest(shops.filter(s=>(!$("openOnly").checked||status(s).open)&&(!q||[s.name,s.cat,s.note,s.addr,s.by].join(" ").toLowerCase().includes(q))));
-  $("count").textContent=`${l.length} 間，${l.filter(s=>status(s).open).length} 間有開`;
-  $("list").innerHTML=l.length?l.map(s=>{ const st=status(s), m=marks[s.id]; return `<li><button class="row" data-id="${esc(s.id)}"><span class="ic${st.open?"":" off"}">${ico(s)}</span><span><b>${esc(s.name)}</b><small class="${st.c}">${st.text}</small></span><span class="d">${far(dist(s))||"位置待補"}<br>${m==="want"?"想吃":m==="ate"?"吃過":price(s)}</span></button></li>`; }).join(""):'<li class="none">找不到符合的店家。換個字，或推薦一間進來。</li>';
+  const cats=[...ORDER,"其他"].map(c=>[c,l.filter(s=>c==="其他"?!ORDER.includes(s.cat):s.cat===c)]).filter(x=>x[1].length);
+  $("count").textContent=`${l.length} 間，現在 ${l.filter(s=>status(s).open).length} 間有開`;
+  $("jump").innerHTML=cats.map(([c])=>`<button data-j="${c}" aria-label="${c}">${ico({cat:c})}</button>`).join("");
+  $("list").innerHTML=cats.map(([c,a])=>`<section data-c="${c}"><h3>${ico({cat:c})}${c}<small>${a.length} 間</small></h3><ul>${a.map(s=>{ const st=status(s); return `<li><button class="row${st.open?"":" no"}" data-id="${esc(s.id)}" title="${esc(s.name)}"><b>${esc(split(s.name)[0])}</b><s></s><span>${price(s).replace(" 元","")}</span><small class="${st.c}">${brief(st)}</small></button></li>`; }).join("")}</ul></section>`).join("")||'<p class="none">菜單上沒有這一味。換個字，或推薦一間進來。</p>';
 }
 $("list").onclick=e=>{ const b=e.target.closest(".row"); if(b) go(b.dataset.id); };
-$("q").oninput=$("openOnly").onchange=renderList; $("goList").onclick=()=>go("list");
-$("from").onchange=e=>{ const err=t=>{ from="home"; $("from").value="home"; $("geo").textContent=t; renderList(); }; $("geo").textContent="";
-  if(e.target.value==="home"){ from="home"; renderList(); return; }
-  if(!navigator.geolocation) return err("這個瀏覽器不支援定位，先從家計算。");
-  $("geo").textContent="定位中…"; navigator.geolocation.getCurrentPosition(p=>{ me=[p.coords.latitude,p.coords.longitude]; from="me"; $("geo").textContent=""; drawFixed(); renderList(); },()=>err("沒有取得位置，請允許瀏覽器使用定位。先從家計算。"),{enableHighAccuracy:true,timeout:9000,maximumAge:60000}); };
-
-/* ---------- 手札 ---------- */
-const STOCK=["#FBE0AE","#E8F2E1","#FAD7B6"], TAPE=["#F7C08E","#F6B73C","#B2D2A9"];
-function renderBook(){
-  const ate=shops.filter(s=>marks[s.id]==="ate"), want=shops.filter(s=>marks[s.id]==="want");
-  $("bookN").textContent=ate.length?`吃過 ${ate.length} 間，還有 ${shops.length-ate.length} 張沒撕`:"還沒有票根，先去吃一間吧";
-  $("book").innerHTML=[...ate,...want].map((s,i)=>{ const a=marks[s.id]==="ate"; return `<div class="stub"><button data-id="${esc(s.id)}" style="background:${STOCK[i%3]};transform:rotate(${[-1.6,1.8,-1][i%3]}deg)">${ico(s)}<i></i><h3>${esc(split(s.name)[0])}</h3><em>${a?"吃過":"想吃"}</em></button><u style="background:${TAPE[i%3]};transform:rotate(${[-5,6,-7][i%3]}deg)"></u>${a?`<textarea data-n="${esc(s.id)}" rows="1" maxlength="120" aria-label="${esc(s.name)}的心得" placeholder="寫一句心得…">${esc(notes[s.id]||"")}</textarea>`:""}</div>`; }).join("");
-}
-$("book").onclick=e=>{ const b=e.target.closest("[data-id]"); if(b) go(b.dataset.id); };
-$("book").oninput=e=>{ const k=e.target.dataset.n; if(!k) return; notes[k]=e.target.value; if(!notes[k]) delete notes[k]; store.set("notes",notes); };
-$("goBook").onclick=()=>go("book"); $("nextT").onclick=()=>go("pick");
+$("jump").onclick=e=>{ const b=e.target.closest("[data-j]"); if(b) $("menuBox").scrollTo({top:document.querySelector(`#list [data-c="${b.dataset.j}"]`).offsetTop-$("list").offsetTop,behavior:calm?"auto":"smooth"}); };
+$("q").oninput=$("openOnly").onchange=renderList; $("goMenu").onclick=()=>go("menu");
 
 /* ---------- 推薦 ---------- */
 $("f-cat").innerHTML=Object.keys(CATS).map(c=>`<option>${c}</option>`).join("")+"<option>其他</option>";
@@ -1317,13 +1303,13 @@ $("pickOk").onclick=()=>{ const c=map.getCenter(); if(!inTown(c.lat,c.lng)){ toa
 
 /* ---------- 右下角：定位、家、放大、縮小 ---------- */
 $("cIn").onclick=()=>map.zoomIn(1); $("cOut").onclick=()=>map.zoomOut(1);
-$("cHome").onclick=()=>{ from="home"; $("from").value="home"; map.setView(START,16.5,{animate:!calm}); };
+$("cHome").onclick=()=>{ from="home"; map.setView(START,16.5,{animate:!calm}); };
 $("cMe").onclick=()=>{ if(!navigator.geolocation) return toast("這個瀏覽器不支援定位"); toast("定位中…");
-  navigator.geolocation.getCurrentPosition(p=>{ const q=[p.coords.latitude,p.coords.longitude]; if(!inTown(...q)) return toast("你現在不在三重區，先從家出發吧"); me=q; from="me"; $("from").value="me"; $("toast").textContent=""; drawFixed(); map.setView(q,16.5,{animate:!calm}); },
+  navigator.geolocation.getCurrentPosition(p=>{ const q=[p.coords.latitude,p.coords.longitude]; if(!inTown(...q)) return toast("你現在不在三重區，先從家出發吧"); me=q; from="me"; $("toast").textContent=""; drawFixed(); map.setView(q,16.5,{animate:!calm}); },
     ()=>toast("沒有取得位置，請允許瀏覽器使用定位"),{enableHighAccuracy:true,timeout:9000,maximumAge:60000}); };
 
 /* ---------- 換頁 ---------- */
-const XB=document.querySelector("button[data-back]").outerHTML, VIEWS=["pick","ticket","list","book","reco"], HASH={pick:"pick",ticket:"ticket",list:"list",book:"book",recommend:"reco"};
+const XB=document.querySelector("button[data-back]").outerHTML, VIEWS=["pick","ticket","list","reco"], HASH={pick:"pick",ticket:"ticket",menu:"list",list:"list",book:"list",recommend:"reco"};
 let before="";
 function go(h){ if(decodeURIComponent(location.hash.slice(1))===h) return route(); if(h){ location.hash=encodeURIComponent(h); route(); } else { history.pushState(null,"",location.pathname+location.search); route(); } }
 let routed=null;
@@ -1334,11 +1320,11 @@ function route(){
   const was=view; current=shops.find(s=>s.id===h)||null; view=current?"shop":HASH[h]||"home";
   if(!$("pick").hidden) picking(false);
   for(const v of [...VIEWS,"shop"]) $("v-"+v).hidden=v!==view;
-  document.body.classList.toggle("busy",VIEWS.includes(view)); document.body.classList.toggle("shopping",view==="shop"); document.body.classList.toggle("modal",view==="pick"||view==="ticket");
+  document.body.classList.toggle("busy",VIEWS.includes(view)); document.body.classList.toggle("shopping",view==="shop"); document.body.classList.toggle("modal",["pick","ticket","list"].includes(view));
   if(view==="shop"){ renderShop(current); fence(); flyTo(current); } else fence();
   if(view==="pick") renderFit();
   if(view==="ticket"&&!rolling&&was!=="ticket") renderTicket();
-  if(view==="list") renderList(); if(view==="book") renderBook();
+  if(view==="list") renderList();
   if(view==="reco"&&!$("done").hidden) resetReco();
     drawPins();
   if(view!=="home"&&view!==was) $("v-"+view).querySelector("h2")?.focus({preventScroll:true});
