@@ -1122,8 +1122,8 @@ function unpack(s){ let i=0,y=0,x=0; const out=[], v=()=>{ let n=0,k=0,c; do{ c=
   while(i<s.length){ y+=v(); x+=v(); out.push([25.06+y*2e-5,121.495+x*2e-5]); } return out; }
 const geo=BASE.split(/[;\n]/).filter(Boolean).map(r=>{ const [h,...l]=r.split(","); return {c:+h[0],n:h.slice(1),l:l.map(unpack)}; }).filter(g=>g.c!==6||g.l[0].length>60);
 const inTown=(la,lo)=>{ let c=false; for(let i=0,j=EDGE.length-1;i<EDGE.length;j=i++) if((EDGE[i][0]>la)!==(EDGE[j][0]>la)&&lo<(EDGE[j][1]-EDGE[i][1])*(la-EDGE[i][0])/(EDGE[j][0]-EDGE[i][0])+EDGE[i][1]) c=!c; return c; };
-for(const [n,z] of [["land",190],["base",200],["veil",250],["deco",340],["names",350]]){ map.createPane(n).style.zIndex=z; map.getPane(n).style.pointerEvents="none"; }
-const ink=L.canvas({pane:"base",padding:.6}), veil=L.svg({pane:"veil",padding:1}), land=L.svg({pane:"land",padding:1});
+for(const [n,z] of [["land",190],["base",200],["deco",340],["names",350]]){ map.createPane(n).style.zIndex=z; map.getPane(n).style.pointerEvents="none"; }
+const ink=L.canvas({pane:"base",padding:.6}), land=L.svg({pane:"land",padding:1});
 const INK={0:["#E9C9A4","#8A7350"],1:["#F2A65E","#2B4238"],2:["#FFFFFF","#8FA394"],3:["#FFFFFF","#C2CFC0"]};
 const WID={12:[2,2.5,1.5,0],13:[3,3.5,2,0],14:[4,5,3,0],15:[5,7,4.5,0],16:[7,10,7,3.5],17:[10,15,11,7],18:[14,22,16,11]};
 /* 套色印刷：區外草綠網點、區內米白網點、公園小樹、河面水波 */
@@ -1231,17 +1231,19 @@ $("v-pick").onclick=e=>{ if(e.target.closest("[data-reco]")) return go("recommen
   const [set,v]=b.dataset.c?[pick.cats,b.dataset.c]:[pick.fares,+b.dataset.f]; set.has(v)?set.delete(v):set.add(v); b.setAttribute("aria-pressed",set.has(v)); syncCats(); drawPins(); renderFit(); };
 
 /* ---------- 擲骰子、開獎 ---------- */
+let rollT=0;
 function roll(){
   if(rolling) return; const p=pool(); if(!p.length){ renderFit(); toast("沒有符合的店，換個條件試試"); if(view!=="pick") go("pick"); return; }
   let left=p.filter(s=>!seen.includes(s.id)); if(!left.length){ const l=seen.at(-1); seen=[]; left=p.length>1?p.filter(s=>s.id!==l):p; if(p.length>1) toast("這些都抽過一輪了，重新開始"); }
   const w=left[Math.floor(Math.random()*left.length)]; rolling=true; won=w; seen.push(w.id);
   $("tk").innerHTML=""; $("roll").hidden=false; if(view!=="ticket") go("ticket");
-  let n=calm?0:11; (function tick(){ if(n-->0){ $("rollN").textContent=split(p[Math.floor(Math.random()*p.length)].name)[0]; setTimeout(tick,75+(11-n)*9); return; }
+  let n=calm?0:11; clearTimeout(rollT); (function tick(){ if(n-->0){ $("rollN").textContent=split(p[Math.floor(Math.random()*p.length)].name)[0]; rollT=setTimeout(tick,75+(11-n)*9); return; }
     rolling=false; $("roll").hidden=true; renderTicket(); $("tkH").focus({preventScroll:true}); })();
 }
 function fitTicket(){ /* 放不下就整張等比縮小，不用捲動 */
   const box=$("tk"), a=box.firstElementChild; if(!a) return; a.style.zoom=1;
   const free=box.clientHeight-30, need=a.offsetHeight; if(need>free) a.style.zoom=Math.max(.6,free/need); }
+function fitName(){ const el=$("nm1"); if(!el) return; el.style.fontSize=""; let f=parseFloat(getComputedStyle(el).fontSize); while(el.scrollWidth>el.clientWidth&&f>30) el.style.fontSize=(f-=2)+"px"; fitTicket(); }
 function renderTicket(){
   const s=won, st=status(s), [n,sub]=split(s.name), t=tw(), d=dist(s), h=t.getUTCHours();
   $("tkH").textContent=st.open?"今晚就去這間":"下次去這間";
@@ -1251,11 +1253,10 @@ function renderTicket(){
   <div class="info"><dl class="facts"><dt>時間</dt><dd>${st.text}</dd>${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc((s.addr||"").replace("新北市三重區",""))||"待補"}<br><button class="lk" data-map style="padding-left:0">在地圖上看</button></dd></dl>
   <div class="stamp" aria-hidden="true">三重埔<b>${t.getUTCFullYear()-1911}.${t.getUTCMonth()+1}.${t.getUTCDate()}</b>${h<10?"早餐":h<15?"午餐":h<21?"晚餐":"宵夜"}</div></div>
   <div class="memo">${ico(s)}<span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div></article>`;
-  const el=$("nm1"); let f=parseFloat(getComputedStyle(el).fontSize); while(el.scrollWidth>el.clientWidth&&f>30) el.style.fontSize=(f-=2)+"px";
-  fitTicket();
+  fitName();
   $("tk").querySelector("[data-map]").onclick=()=>go(s.id); $("tkGo").href=mapsUrl(s);
 }
-document.fonts?.ready.then(()=>{ if(view==="ticket"&&won&&!rolling) renderTicket(); });
+document.fonts?.ready.then(()=>{ if(view==="ticket"&&won&&!rolling) fitName(); });
 $("goPick").onclick=()=>go("pick"); $("rollBtn").onclick=$("again").onclick=roll;
 
 /* ---------- 店家小卡 ---------- */
@@ -1328,18 +1329,19 @@ $("cMe").onclick=()=>{ if(!navigator.geolocation) return toast("這個瀏覽器�
 
 /* ---------- 換頁 ---------- */
 const XB=document.querySelector("button[data-back]").outerHTML, VIEWS=["pick","ticket","list","reco"], HASH={pick:"pick",ticket:"ticket",menu:"list",list:"list",book:"list",recommend:"reco"};
-let before="";
-function go(h){ if(decodeURIComponent(location.hash.slice(1))===h) return route(); if(h){ location.hash=encodeURIComponent(h); route(); } else { history.pushState(null,"",location.pathname+location.search); route(); } }
+const hashNow=()=>{ try{ return decodeURIComponent(location.hash.slice(1)); }catch{ return ""; } };  /* 網址壞掉時當成首頁 */
+function go(h){ if(h&&hashNow()===h) return route(); if(h){ location.hash=encodeURIComponent(h); route(); } else { history.pushState(null,"",location.pathname+location.search); route(); } }
 let routed=null;
 function route(){
   routed=location.hash;
-  let h=""; try{ h=decodeURIComponent(location.hash.slice(1)); }catch{}
+  let h=hashNow();
   if(h==="ticket"&&!won) h="pick";
   const was=view; current=shops.find(s=>s.id===h)||null; view=current?"shop":HASH[h]||"home";
   if(!$("pick").hidden) picking(false);
   for(const v of [...VIEWS,"shop"]) $("v-"+v).hidden=v!==view;
   document.body.classList.toggle("busy",VIEWS.includes(view)); document.body.classList.toggle("shopping",view==="shop"); document.body.classList.toggle("modal",["pick","ticket","list"].includes(view));
   if(view==="shop"){ renderShop(current); fence(); flyTo(current); } else fence();
+  if(rolling&&view!=="ticket"){ clearTimeout(rollT); rolling=false; $("roll").hidden=true; seen.pop(); won=null; }  /* 擲到一半離開就不算 */
   if(view==="pick") renderFit();
   if(view==="ticket"&&!rolling&&was!=="ticket") renderTicket();
   if(view==="list") renderList();
@@ -1363,7 +1365,10 @@ function useShops(a){
 let moved=false; for(const e of ["pointerdown","wheel","keydown"]) document.addEventListener(e,()=>{ moved=true; },{once:true,passive:true,capture:true});
 const saved=CONFIG.API?store.get("shops",null):null; if(Array.isArray(saved)&&saved.length) try{ useShops(saved); }catch{ shops=BUILTIN; }
 syncCats(); drawFixed(); fence(); fitAll(false); drawBase(); drawDeco(); route(); limits();
-setInterval(()=>{ if(document.hidden) return; drawPins(); if(view==="list") renderList(); if(view==="pick") renderFit(); },60000);
+/* 每分鐘看一次，有店開門或打烊才重畫，不打斷正在看的人 */
+const openSig=()=>shops.map(s=>{ const st=status(s); return st.c==="soon"?"soon":st.text; }).join("|"); let lastSig=openSig();
+function tickMinute(){ if(document.hidden) return; const g=openSig(); if(g===lastSig) return; lastSig=g; drawPins(); if(view==="list") renderList(); if(view==="pick") renderFit(); }
+setInterval(tickMinute,60000); document.addEventListener("visibilitychange",tickMinute);
 if(CONFIG.API) fetch(CONFIG.API).then(r=>r.json()).then(j=>{
   if(!Array.isArray(j.shops)||!j.shops.length) return;
   const key=()=>JSON.stringify(shops.map(s=>[s.id,s.name,s.cat,s.addr,+s.lat,+s.lng,+s.lo,+s.hi,s.week,s.note,s.tel,s.by,s.pid,+s.check])), old=key();
