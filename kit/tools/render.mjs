@@ -12,7 +12,7 @@ export function check(c, edge, shops) {
   if (!inside(c.home, edge)) bad.push("「家」的位置不在行政區裡");
   for (const s of shops) { const n = s.name || s.id || "（沒有店名）";
     if (!s.id || ids.has(s.id)) bad.push(`${n}：代號空白或重複`); ids.add(s.id);
-    if (["pick", "ticket", "menu", "list", "book", "recommend"].includes(s.id)) bad.push(`${n}：代號 ${s.id} 是網站保留字`);
+    if (["pick", "ticket", "menu", "list", "book", "recommend", "add", "edit"].includes(s.id)) bad.push(`${n}：代號 ${s.id} 是網站保留字`);
     if (!catsOf(c)[s.cat]) bad.push(`${n}：沒有「${s.cat}」這個分類`);
     if (!inside([+s.lat, +s.lng], edge)) bad.push(`${n}：座標不在${c.district}裡`);
     if (!Array.isArray(s.week) || s.week.length !== 7) bad.push(`${n}：營業時間要有七天，從星期日開始`);
@@ -35,5 +35,5 @@ export function renderPage(c, { page, icons, leafletJs, leafletCss, map, edge, s
     ["__LCSS__", leafletCss], ["__DEFS__", icons], ["__BASE__", map.trim()], ["__EDGE__", js(edge)], ["__DATA__", rows], ["__LJS__", leafletJs]]);
 }
 export const renderBackend = (c, src, shops) => swap(src, [["{{title}}", c.title], ["{{city}}", c.city], ["{{district}}", c.district], ["{{addrPre}}", areas(c)[0]], ["{{catList}}", JSON.stringify([...Object.keys(catsOf(c)), "其他"]).replace(/"/g, "'")], ["{{shops}}", JSON.stringify(shops, null, 1)]]);
-export const renderManifest = c => JSON.stringify({ name: c.title, short_name: c.nick, description: `選不出來就擲骰子，抽一張${c.nick}晚餐券。`, lang: "zh-Hant-TW", id: `/${c.slug}/`, start_url: "./", scope: "./", display: "standalone", background_color: "#FAFAF3", theme_color: "#E8F2E1",
+export const renderManifest = c => JSON.stringify({ name: c.title, short_name: c.nick, description: `選不出來就擲骰子，抽一張${c.nick}晚餐券。`, lang: "zh-Hant-TW", id: `/${c.slug}/`, start_url: "./", scope: "./", display: "standalone", background_color: "#FAFAF3", theme_color: "#E8F2E1", ...(c.api ? { share_target: { action: "./", method: "GET", params: { title: "title", text: "text", url: "url" } } } : {}),
   icons: [{ src: "icon-192.png", sizes: "192x192", type: "image/png" }, { src: "icon-512.png", sizes: "512x512", type: "image/png" }, { src: "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }, null, 1);

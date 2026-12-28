@@ -210,6 +210,15 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;margin:-10px 0}
 .form .field{margin-top:6px;font-weight:500}.form textarea{min-height:88px;resize:vertical}
 .form small{font-weight:500;font-size:14px;color:var(--ink2)}
 .hp{position:absolute;left:-9999px}
+/* 加店、改店 */
+.form [hidden]{display:none!important}.pst{display:flex;gap:8px;margin-top:6px}.pst .field{margin:0;min-width:0}.pst .btn{flex:none;min-height:50px;font-size:16px;padding:0 16px}
+.got{background:var(--pale);border:2px solid #7FAE7A;border-radius:8px;padding:8px 12px;margin:8px 0 0;font-size:15px;font-weight:700;white-space:pre-line;line-height:1.55}.got.bad{background:#FBE9DF;border-color:#D08A6C}
+.ks{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:4px}.ks button{border:0;background:none;padding:4px 0;border-radius:9px;display:grid;justify-items:center;gap:2px;font-weight:700;font-size:13px;min-height:62px}.ks svg{width:38px;height:38px;border-radius:50%;background:var(--c)}.ks [aria-pressed=true]{background:var(--ink);color:#fff}
+.pr{display:flex;gap:6px;margin-top:6px}.pr button{flex:1;min-width:0;min-height:46px;border:2px solid #A9B8A4;border-radius:8px;background:#fff;font-weight:700;font-size:15px;padding:0}.pr [aria-pressed=true],.dy [aria-pressed=true]{background:var(--yel);border-color:var(--ink)}
+.dy{display:flex;gap:5px;align-items:center;margin-top:8px;font-size:14px;font-weight:700}.dy span{flex:none;margin-right:2px}.dy button{flex:1;min-width:0;min-height:44px;border:2px solid #A9B8A4;border-radius:8px;background:#fff;font-weight:700;padding:0}
+.qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.qk button{border:2.5px solid var(--ink);border-radius:10px;background:#fff;min-height:62px;font-weight:700;font-size:16px;line-height:1.3;padding:4px}.qk small{display:block;font-size:13px!important}.qk .red{color:var(--red)}.qk .sure{background:var(--btn);color:#fff}.qk .sure small{color:#fff}
+.lk{display:block;margin:0 auto;min-height:44px;border:0;background:none;color:var(--ink2);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.form details{border-top:2px dashed #A9B8A4;padding-top:6px}.form details>summary{min-height:44px;margin:0 0 4px}.form #f-week{min-height:66px}.shop .lk{margin-top:2px}
 
 .pick{position:fixed;inset:0;z-index:50;pointer-events:none}
 .pick svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%)}
@@ -375,22 +384,29 @@ __DEFS__
   <div class="bar"><div><h2 tabindex="-1">今晚，我想來點…</h2><p id="count" aria-live="polite"></p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
   <div class="find"><input class="field" id="q" type="search" placeholder="店名、路名、想吃的都行" aria-label="搜尋店家" autocomplete="off"><label><input type="checkbox" id="openOnly">只看有開</label><div class="jump" id="jump" role="group" aria-label="跳到分類"></div></div>
   <div class="scroll" id="menuBox"><div id="list"></div></div>
-  <div class="foot"><button class="btn" id="goReco" style="width:100%">推薦一間店</button></div>
+  <div class="foot"><button class="btn" id="goReco" style="width:100%">加一間店</button></div>
 </section>
 
 <section class="view" id="v-reco" hidden>
-  <div class="bar"><h2 tabindex="-1">推薦一間給我</h2><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
+  <div class="bar"><div><h2 tabindex="-1" id="rH">加一間店</h2><p id="rP"></p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
   <form class="scroll form" id="form" novalidate>
+    <fieldset id="quick" hidden><legend>最常用的</legend><div class="qk"><button type="button" data-st="today">今天沒開<small>明天自動恢復</small></button><button type="button" data-st="pause">先暫停<small>等你再打開</small></button><button type="button" data-st="gone" class="red">已歇業<small>從地圖拿掉</small></button></div></fieldset>
+    <fieldset id="linkBox"><legend>Google 地圖連結 <small>貼上就好，沒有也可以自己填</small></legend><div class="pst"><input class="field" type="text" inputmode="url" id="f-link" autocomplete="off" aria-label="Google 地圖連結" placeholder="地圖按分享，複製連結"><button type="button" class="btn sm main" id="paste">貼上</button></div><p class="got" id="g-link" role="status" hidden></p></fieldset>
     <label>店名<input class="field" type="text" id="f-name" maxlength="40" autocomplete="off" aria-describedby="e-name"><span class="err" id="e-name" aria-live="polite"></span></label>
-    <fieldset><legend>在哪裡 <small>地址、路口，或在地圖上標出來</small></legend><input class="field" type="text" id="f-addr" maxlength="80" aria-label="地址或路口" placeholder="例：正義北路和信義街口" autocomplete="off" aria-describedby="e-addr"><button type="button" class="btn sm" id="pickBtn" style="width:100%;margin-top:8px">在地圖上標位置</button><span class="err" id="e-addr" aria-live="polite"></span></fieldset>
-    <label>哪一類<select class="field" id="f-cat"></select></label>
-    <label>推薦什麼？<textarea class="field" id="f-note" maxlength="200" placeholder="必點、口味、什麼時候去比較好" aria-describedby="e-note"></textarea><span class="err" id="e-note" aria-live="polite"></span></label>
-    <label>你是誰 <small>會顯示在店家介紹</small><input class="field" type="text" id="f-by" maxlength="20" autocomplete="nickname" placeholder="暱稱就好"></label>
+    <fieldset><legend>在哪裡</legend><button type="button" class="btn sm" id="pickBtn" style="width:100%;margin-top:6px">在地圖上標位置</button><span class="err" id="e-pin" aria-live="polite"></span></fieldset>
+    <fieldset><legend>哪一類</legend><div class="ks" id="ks" role="group" aria-label="哪一類"></div><span class="err" id="e-cat" aria-live="polite"></span></fieldset>
+    <fieldset><legend>營業時間 <small>整段貼上就好，沒填就抽不到它</small></legend><textarea class="field" id="f-week" maxlength="600" rows="2" aria-label="營業時間" placeholder="例：週二到週日 11:30-14:00、17:00-20:30，週一公休" aria-describedby="e-week"></textarea><p class="got" id="g-week" role="status" hidden></p><div class="dy" id="dy" role="group" aria-label="哪幾天休息" hidden></div><span class="err" id="e-week" aria-live="polite"></span></fieldset>
+    <details id="extra"><summary>想多寫一點（可以不填）</summary>
+      <label>一句話介紹<input class="field" type="text" id="f-note" maxlength="60" autocomplete="off" placeholder="例：賣完就收工，別太晚來！"></label>
+      <fieldset><legend>一個人大約多少 <small id="fareNow"></small></legend><div class="pr" id="pr" role="group" aria-label="一個人大約多少"></div></fieldset>
+      <label>地址<input class="field" type="text" id="f-addr" maxlength="80" autocomplete="off"></label>
+      <label>電話<input class="field" type="tel" id="f-tel" maxlength="30" autocomplete="off"></label>
+    </details>
     <label class="hp" aria-hidden="true">網站<input type="text" id="f-web" tabindex="-1" autocomplete="off"></label>
     <p class="err" id="e-send" role="alert"></p>
   </form>
   <div class="scroll" id="done" tabindex="-1" hidden></div>
-  <div class="foot two" id="recoFoot"><button class="btn" id="copyReco" type="button">複製文字</button><button class="btn main" id="sendReco" type="button"></button></div>
+  <div class="foot" id="recoFoot"><button class="btn main" id="sendReco" type="button" style="width:100%"></button></div>
 </section>
 
 <div class="pick" id="pick" hidden><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52C12 38 4 31 4 20a18 18 0 0 1 36 0c0 11-8 18-18 32Z" fill="#B4472A" stroke="#2B4238" stroke-width="3"/><circle cx="22" cy="20" r="6" fill="#fff"/></svg>
@@ -439,14 +455,15 @@ function ranges(t){
 }
 function status(s, at=Date.now()){
   const t=tw(at), d=t.getUTCDay(), m=t.getUTCHours()*60+t.getUTCMinutes();
+  if(s.off==="暫停") return {c:"off2",open:false,text:"暫停營業"};
   if(!s.week || s.week.every(x=>!x)) return {c:"off2",open:false,text:"營業時間未確認"};
-  const today=ranges(s.week[d]), late=ranges(s.week[(d+6)%7]).map(r=>[r[0]-1440,r[1]-1440]);
+  const shut=s.off&&s.off===t.toISOString().slice(0,10), today=shut?[]:ranges(s.week[d]), late=ranges(s.week[(d+6)%7]).map(r=>[r[0]-1440,r[1]-1440]);
   const on=[...late,...today].find(r=>m>=r[0]&&m<r[1]);
   if(on){ const left=on[1]-m; return left<=30 ? {c:"soon",open:true,text:`快打烊，剩 ${left} 分鐘`} : {c:"on",open:true,text:`營業到 ${hm(on[1])}`}; }
   const next=today.find(r=>r[0]>m);
   if(next) return {c:"off2",open:false,text:`${today[0][0]<m?"休息中，":""}${hm(next[0])} 開`};
   for(let i=1;i<8;i++){ const r=ranges(s.week[(d+i)%7])[0];
-    if(r) return {c:"off2",open:false,text:`${today.length?"今天打烊了":"今天公休"}，${i===1?"明天":DAYS[(d+i)%7]} ${hm(r[0])} 開`}; }
+    if(r) return {c:"off2",open:false,text:`${shut?"今天臨時休息":today.length?"今天打烊了":"今天公休"}，${i===1?"明天":DAYS[(d+i)%7]} ${hm(r[0])} 開`}; }
   return {c:"off2",open:false,text:"暫停營業"};
 }
 
@@ -727,12 +744,14 @@ function renderShop(s){
   const st=status(s), dn=tw().getUTCDay(), known=s.week&&s.week.some(Boolean), [n,sub]=split(s.name), el=$("v-shop");
   el.innerHTML=`<div class="hd"><span class="ic" style="${tint(s.cat)}">${ico(s)}</span><h2 tabindex="-1" style="flex:1;min-width:0">${esc(n)}${sub?`<small>${esc(sub)}</small>`:""}</h2>${XB}</div>
   <div class="bd"><p><span class="${st.c}">${st.text}</span>${hasPos(s)?`，離${from==="me"?"你":"{{homeName}}"}約 ${far(dist(s))}`:""}</p>
-  <div class="memo"><span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div>
+  ${s.note||s.by?`<div class="memo"><span>${esc(s.note)}${s.by?`<br>${esc(s.by)} 推薦`:""}</span></div>`:""}
   <div class="two"><button class="btn sm" id="share">分享給朋友</button><a class="btn sm main" target="_blank" rel="noopener" href="${esc(mapsUrl(s))}">帶我去</a></div>
   <dl class="facts">${price(s)?`<dt>票價</dt><dd>${price(s)}</dd>`:""}<dt>地址</dt><dd>${esc(s.addr)||"待補"}</dd>${s.tel?`<dt>電話</dt><dd><a href="tel:${esc(String(s.tel).replace(/[^\d+]/g,""))}">${esc(s.tel)}</a></dd>`:""}
   <dt>時間</dt><dd>${known?`<details><summary>看整週</summary><ul class="wk">${[1,2,3,4,5,6,0].map(i=>`<li${i===dn?' class="now"':""}><span>${DAYS[i]}</span>${ranges(s.week[i]).map(r=>hm(r[0])+"–"+hm(r[1])).join("、")||"公休"}</li>`).join("")}</ul></details>`:"未確認，去之前先問一下"}</dd></dl>
-  ${s.check?'<p class="warn">這間的店家資訊還在確認，去之前先看一下 Google 地圖。</p>':""}</div>`;
-  el.scrollTop=0; $("share").onclick=()=>share(s);
+  ${s.check?'<p class="warn">這間的店家資訊還在確認，去之前先看一下 Google 地圖。</p>':""}
+  ${CONFIG.API?'<button class="lk" id="edit">資料不對？改一下</button>':""}</div>`;
+  el.scrollTop=0;
+  $("share").onclick=()=>share(s); if($("edit")) $("edit").onclick=()=>{ openForm("edit",s); go("edit"); };
 }
 async function copy(t,ok){ try{ await navigator.clipboard.writeText(t); toast(ok); return true; }catch{
   const a=document.createElement("textarea"); a.value=t; document.body.append(a); a.select(); const r=document.execCommand("copy"); a.remove(); toast(r?ok:"複製失敗，請手動選取文字"); return r; } }
@@ -754,34 +773,110 @@ $("jump").onclick=e=>{ const b=e.target.closest("[data-j]"); if(b) $("menuBox").
 $("q").oninput=$("openOnly").onchange=renderList; $("goMenu").onclick=()=>go("menu");
 
 /* ---------- 推薦 ---------- */
-$("f-cat").innerHTML=Object.keys(CATS).map(c=>`<option>${c}</option>`).join("")+"<option>其他</option>";
-$("f-by").value=store.get("by",""); $("sendReco").textContent=CONFIG.API?"送出推薦":"用 LINE 傳"; $("goReco").onclick=()=>go("recommend");
+$("goReco").onclick=()=>go("add");
 const norm=t=>t.toLowerCase().replace(/[\s（）()・．.\-]/g,"");
-function reading(){
-  const v=k=>$("f-"+k).value.trim(), r={name:v("name"),addr:v("addr"),cat:v("cat"),note:v("note"),by:v("by"),web:v("web"),lat:pinAt?+pinAt.lat.toFixed(5):"",lng:pinAt?+pinAt.lng.toFixed(5):""};
-  const n=norm(r.name), dup=n.length>1&&shops.find(s=>norm(s.name)===n||norm(split(s.name)[0])===n), e={name:!r.name?"請填店名":dup?`「${dup.name}」已經在名單裡了`:"",addr:!r.addr&&!pinAt?"請填地址，或在地圖上標位置":"",note:!r.note?"寫一句推薦原因就好":""};
-  for(const k in e){ $("e-"+k).textContent=e[k]; e[k]?$("f-"+k).setAttribute("aria-invalid","true"):$("f-"+k).removeAttribute("aria-invalid"); }
-  const bad=Object.keys(e).find(k=>e[k]); if(bad){ $("f-"+bad).focus(); return null; } store.set("by",r.by); return r;
+
+/* 營業時間：貼一段話，整理成星期日到星期六；看不懂就回傳 null */
+const WD="日一二三四五六";
+/*HOURS*/
+function readHours(text){
+  let t=String(text||"").normalize("NFKC").replace(/[〜~–—―−‐‑]/g,"-").replace(/[\u200b-\u200d\ufe0f]/g,"").replace(/周|星期|禮拜|礼拜/g,"週").replace(/週天/g,"週日").replace(/公告|時段/g," ");
+  [["sun","日"],["mon","一"],["tue","二"],["wed","三"],["thu","四"],["fri","五"],["sat","六"]].forEach(([e,c])=>{ t=t.replace(new RegExp(`\\b${e}[a-z]*\\.?`,"gi"),"週"+c); });
+  t=t.replace(/[(\[]\s*([日一二三四五六])\s*[)\]]/g,"週$1 ").replace(/全年無休|年中無休|無公休|無休|不休息/g,"每日").replace(/不定(?:期|時)?(?:公|店)?休(?:息)?/g," ").replace(/(\d{1,2})\s*-\s*(\d{1,2})\s*([點時])(?!\d)/g,"$1$3-$2$3").replace(/(^|[^\d:])([01]\d|2[0-6])([0-5]\d)\s*-\s*([01]\d|2[0-6])([0-5]\d)(?![\d:])/g,"$1$2:$3-$4:$5").replace(/24\s*(?:小時|hr?s?\b|hours)(?:營業)?/gi," 00:00-24:00 ");
+  /* 時刻先統一成 <分鐘,有沒有說上下午> */
+  const at=(m,pre,h,mi,ap)=>{ h=+h; mi=mi==="半"?30:+mi||0; if(h>26||mi>59) return m; const pm=/下午|傍晚|晚|夜/.test(pre||"")||/^p/i.test(ap||""), am=/凌晨|半夜|早|上午|清晨/.test(pre||"")||/^a/i.test(ap||""); if(pm&&h<12) h+=12; if((am||/半夜|凌晨/.test(pre||""))&&h===12) h=0; return `<${h*60+mi},${pre||ap?1:0}>`; }, P="(上午|早上|清晨|凌晨|半夜|中午|下午|傍晚|晚上|晚間|夜間)?\\s*";
+  t=t.replace(new RegExp(P+"(\\d{1,2})\\s*:\\s*(\\d{2})\\s*([ap]\\.?m\\.?)?","gi"),at).replace(new RegExp(P+"(\\d{1,2})\\s*[點時]\\s*(半|\\d{1,2}(?=\\s*分))?\\s*分?()","g"),at).replace(/()(\d{1,2})()\s*([ap]\.?m\.?)/gi,at).replace(/>\s*(?:開始)?\s*(?:-|到|至)\s*</g,">-<");
+  const D="[日一二三四五六]", E="(?=[日一二三四五六]|週|公|店|休|定|固|不|[^\\u4e00-\\u9fff]|$)", tok=new RegExp(["<(\\d+),(\\d)>-<(\\d+),(\\d)>",`週(${D})\\s*(?:-|到|至)\\s*週?(${D})${E}`,`週(${D}(?:\\s*[、,.及和與跟/&]?\\s*週?${D}${E})*)`,"(每日|每天|天天)","(平日)","(週末|假日|例假日|六\\s*[、,/]?\\s*日(?=[^\\u4e00-\\u9fff]|公|休|$))","(午休|空班|休息時間|中場休息)","(公休|店休|定休|休息|休假|不營業|未營業|沒開|休|closed)"].join("|"),"gi");
+  const W=Array(7).fill(null), rest=[]; let grp=[], open=false, wait=false, gid=0, skip=false, seen=false, m, last=0;
+  const add=(a,b,p)=>{ if(b<=a&&p&&b<720&&b+720>a) b+=720; b%=1440; a%=1440; if(b===0) b=1440; return [a,b]; }, hit=(x,y)=>x[0]<(y[1]<=y[0]?y[1]+1440:y[1])&&y[0]<(x[1]<=x[0]?x[1]+1440:x[1]);
+  const day=l=>{ seen=true; if(wait){ l.forEach(d=>W[d]="休"); return; } if(!open){ grp=[]; open=true; gid++; } grp.push(...l); };
+  while((m=tok.exec(t))){ const gap=t.slice(last,m.index); last=tok.lastIndex; if(/\n/.test(gap)) wait=false;
+    if(m[1]!==undefined){ if(skip||/(不定時|不定期|偶爾|加開|預約|訂位|電話|客服|外送)[^\n。;；]{0,12}$/.test(t.slice(0,m.index))){ if(skip){ const x=add(+m[1],+m[3],+m[2]&&!+m[4]), cut=r=>r.flatMap(y=>y[0]<x[0]&&x[1]<y[1]?[[y[0],x[0]],[x[1],y[1]]]:[y]); if(grp.length) for(const d of new Set(grp)){ if(W[d]&&W[d].r) W[d].r=cut(W[d].r); } else rest.splice(0,9,...cut(rest)); } skip=false; continue; }
+      const x=add(+m[1],+m[3],+m[2]&&!+m[4]); open=false; wait=false;
+      if(!grp.length){ rest.push(x); continue; }
+      for(const d of new Set(grp)){ const o=W[d]; if(o==="休") continue; if(o&&o.g!==gid&&o.k!==[...new Set(grp)].sort().join()&&!(/午餐|晚餐|午間|晚間|中午場|晚場|午場/.test(t)&&!o.r.some(y=>hit(x,y)))) W[d]=null; (W[d]=W[d]||{g:gid,k:[...new Set(grp)].sort().join(),r:[]}).r.push(x); W[d].g=gid; } }
+    else if(m[5]){ const a=WD.indexOf(m[5]), b=WD.indexOf(m[6]), l=[]; for(let i=a;;i=(i+1)%7){ l.push(i); if(i===b) break; } day(l); }
+    else if(m[7]) day([...m[7]].filter(c=>WD.includes(c)).map(c=>WD.indexOf(c)));
+    else if(m[8]) day([0,1,2,3,4,5,6]); else if(m[9]) day([1,2,3,4,5]); else if(m[10]) day([6,0]);
+    else if(m[11]) skip=true;
+    else { if(open&&grp.length){ grp.forEach(d=>W[d]="休"); grp=[]; open=false; seen=true; } else wait=true; } }
+  if(!rest.length&&!W.some(x=>x&&x!=="休")) return null;
+  return W.map(x=>x==="休"?"休":x?x.r:rest.length?rest:"休").map(x=>x==="休"?"休":[...new Map(x.map(r=>[r.join(),r])).values()].sort((a,b)=>a[0]-b[0]).map(r=>r.map(v=>v===1440?(r[0]?"00:00":"24:00"):hm(v)).join("-")).join(","));
 }
-["name","addr","note"].forEach(k=>$("f-"+k).addEventListener("input",()=>{ $("e-"+k).textContent=""; $("f-"+k).removeAttribute("aria-invalid"); }));
-const asText=r=>["推薦你一間{{area}}美食","店名："+r.name,r.addr&&"位置："+r.addr,r.lat&&`地圖：https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`,"分類："+r.cat,"推薦："+r.note,r.by&&"推薦人："+r.by].filter(Boolean).join("\n");
-$("copyReco").onclick=()=>{ const r=reading(); if(r) copy(asText(r),"已複製，貼到聊天室就好"); };
+/* 整週收成幾行：相鄰又一樣的合在一起 */
+function weekText(w){ if(!w||!w.some(Boolean)) return ""; const o=[1,2,3,4,5,6,0], g=[]; for(const d of o){ const v=w[d]||"休", p=g[g.length-1]; if(p&&p.v===v) p.d.push(d); else g.push({v,d:[d]}); } const f=v=>v==="休"?"公休":v.replace(/-/g,"–").replace(/,/g,"、"), n=d=>d.length===7?"每天":d.length===1?"週"+WD[d[0]]:d.length===2?"週"+WD[d[0]]+"、週"+WD[d[1]]:`週${WD[d[0]]}到週${WD[d[d.length-1]]}`; return g.map(x=>n(x.d)+" "+f(x.v)).join("\n"); }
+/*/HOURS*/
+
+/* 一份表單兩種用法：add 加店、edit 改資料。誰都可以用，按下去就生效；每次修改試算表的「紀錄」都有留底 */
+const FARE=[["50",30,80],["100",80,150],["200",150,250],["300",250,400],["400+",400,600]];
+let fm={mode:"add"}, fcat="", fweek=null, fare=null;
+$("ks").innerHTML=Object.keys(CATS).map(c=>`<button type="button" data-c="${c}" aria-pressed="false" style="${tint(c)}">${ico({cat:c})}${c.length>3?c.slice(0,2):c}</button>`).join("");
+$("pr").innerHTML=FARE.map((f,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${f[0]}</button>`).join("");
+$("dy").innerHTML="<span>休</span>"+[1,2,3,4,5,6,0].map(d=>`<button type="button" data-d="${d}" aria-pressed="false">${WD[d]}</button>`).join("");
+const setCat=c=>{ fcat=c; for(const b of $("ks").children) b.setAttribute("aria-pressed",b.dataset.c===c); $("e-cat").textContent=""; };
+const setFare=f=>{ fare=f; [...$("pr").children].forEach((b,i)=>b.setAttribute("aria-pressed",!!f&&f[0]===FARE[i][1]&&f[1]===FARE[i][2])); $("fareNow").textContent=f&&!FARE.some(x=>x[1]===f[0]&&x[2]===f[1])?`現在是 ${f[0]}–${f[1]} 元`:""; };
+function setWeek(w,bad){ fweek=w; $("g-week").hidden=!w&&!bad; $("g-week").className="got"+(w?"":" bad"); $("g-week").textContent=w?"✓ "+weekText(w):"看不出是幾點到幾點。寫成「每天 11:00-20:00」這樣就可以"; $("dy").hidden=!w; if(w) for(const b of $("dy").querySelectorAll("button")) b.setAttribute("aria-pressed",w[b.dataset.d]==="休"); $("e-week").textContent=""; }
+const setPin=q=>{ pinAt=q; $("pickBtn").textContent=q?"✓ 位置標好了，要改就點這裡":"在地圖上標位置"; $("pickBtn").setAttribute("aria-pressed",!!q); $("e-pin").textContent=""; };
+$("ks").onclick=e=>{ const b=e.target.closest("button"); if(b) setCat(b.dataset.c); };
+$("pr").onclick=e=>{ const b=e.target.closest("button"); if(b){ const f=FARE[b.dataset.i]; setFare([f[1],f[2]]); } };
+let wt; $("f-week").addEventListener("input",()=>{ clearTimeout(wt); wt=setTimeout(()=>{ const t=$("f-week").value.trim(), w=t?readHours(t):null; setWeek(w,!!t&&!w); },250); });
+$("dy").onclick=e=>{ const b=e.target.closest("button"); if(!b||!fweek) return; const d=+b.dataset.d, w=[...fweek]; if(w[d]==="休"){ const n={}; w.forEach(x=>{ if(x&&x!=="休") n[x]=(n[x]||0)+1; }); w[d]=Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||"休"; } else if(w.filter(x=>x&&x!=="休").length>1) w[d]="休"; else return toast("至少要有一天開門"); $("f-week").value=weekText(w).replace(/–/g,"-"); setWeek(w); };
+function openForm(mode,s={}){ const ed=mode==="edit"; fm={mode,id:s.id};
+  $("form").hidden=$("recoFoot").hidden=false; $("done").hidden=true; $("form").scrollTop=0; $("rH").textContent=ed?"改資料":"加一間店"; $("rP").textContent=s.name||""; $("rP").hidden=!ed; document.querySelectorAll("#form .err").forEach(e=>e.textContent=""); $("f-name").removeAttribute("aria-invalid");
+  $("f-link").value=$("f-web").value=""; $("g-link").hidden=true; for(const k of ["name","addr","note","tel"]) $("f-"+k).value=s[k]||"";
+  setPin(+s.lat?{lat:+s.lat,lng:+s.lng}:null); setCat(CATS[s.cat]?s.cat:""); setFare(+s.lo||+s.hi?[+s.lo||0,+s.hi||+s.lo]:null); const w=Array.isArray(s.week)&&s.week.length===7&&s.week.some(Boolean)?s.week.map(x=>x||"休"):null; $("f-week").value=w?weekText(w).replace(/–/g,"-"):""; setWeek(w);
+  $("quick").hidden=!ed; $("linkBox").hidden=ed||!CONFIG.API; $("extra").open=ed; $("sendReco").textContent=ed?"存起來":CONFIG.API?"加進地圖":"用 LINE 傳";
+  for(const b of $("quick").querySelectorAll("button")){ b.classList.remove("sure"); const st=b.dataset.st, on=st==="today"?s.off&&s.off===tw().toISOString().slice(0,10):st==="pause"&&s.off==="暫停"; b.dataset.to=on?"open":st; b.firstChild.data=on?"恢復營業":{today:"今天沒開",pause:"先暫停",gone:"已歇業"}[st]; b.querySelector("small").textContent=on?(st==="today"?"現在標成今天沒開":"現在是暫停"):{today:"明天自動恢復",pause:"等你再打開",gone:"從地圖拿掉"}[st]; }
+}
+openForm("add");
+
+/* 貼連結 */
+let linking=0;
+async function readLink(t){ const u=(t.match(/https:\/\/\S+/)||[])[0]; if(!u) return; const id=++linking, g=$("g-link"); g.hidden=false; g.className="got"; g.textContent="讀取中…";
+  try{ const j=await post({act:"link",url:u}); if(id!==linking) return; if(!j.ok) throw 0;
+    const name=j.name||t.replace(u,"").trim().split("\n")[0].slice(0,40); if(name) $("f-name").value=name; if(j.addr) $("f-addr").value=j.addr; let where="還差位置，在下面標一下";
+    if(j.lat){ if(inTown(+j.lat,+j.lng)){ setPin({lat:+j.lat,lng:+j.lng}); where=j.near?"位置是大概的，點下面確認一下":"位置標好了"; } else where="這個位置不在{{district}}，地圖上會看不到"; }
+    g.textContent=`✓ ${name||"讀到位置了"}\n${where}`; $("e-name").textContent="";
+  }catch{ if(id!==linking) return; g.className="got bad"; g.textContent="讀不到這個連結，自己填店名、標位置就好"; } }
+$("f-link").addEventListener("input",()=>{ if(/https:\/\/\S{8,}/.test($("f-link").value)) readLink($("f-link").value); });
+$("paste").onclick=async()=>{ try{ const t=(await navigator.clipboard.readText()).trim(); if(!/https:\/\//.test(t)) return toast("剪貼簿裡沒有連結，先到地圖按分享、複製"); $("f-link").value=t.slice(0,600); readLink(t); }catch{ $("f-link").focus(); toast("長按這一格，選「貼上」"); } };
+
+const post=async o=>(await fetch(CONFIG.API,{method:"POST",body:JSON.stringify(o)})).json();
+const WHY={dup:"地圖上已經有同名的店了",bad:"有一格的內容不對，檢查一下再送",gone:"這間已經不在試算表裡了",busy:"剛剛太多人在加了，等一下再試"};
+async function ask(o){ const j=await post(o); if(!j.ok) throw new Error(WHY[j.why]||""); return j; }
+/* 一定要有的只有三樣：店名、位置、哪一類 */
+function reading(){
+  const v=k=>$("f-"+k).value.trim(), r={name:v("name"),addr:v("addr"),cat:fcat,note:v("note"),tel:v("tel"),lat:pinAt?+(+pinAt.lat).toFixed(5):"",lng:pinAt?+(+pinAt.lng).toFixed(5):"",lo:fare?fare[0]:"",hi:fare?fare[1]:"",week:fweek||Array(7).fill("")};
+  const n=norm(r.name), dup=n.length>1&&shops.find(s=>s.id!==fm.id&&(norm(s.name)===n||norm(split(s.name)[0])===n)), e={name:!r.name?"請填店名":dup?`「${dup.name}」已經在地圖上了`:"",pin:!pinAt?"標一下位置":inTown(+pinAt.lat,+pinAt.lng)?"":"這個位置在{{district}}外面",cat:fcat?"":"選一類",week:$("f-week").value.trim()&&!fweek?"時間看不懂，改一下寫法，或先清空":""};
+  for(const k in e) $("e-"+k).textContent=e[k]; e.name?$("f-name").setAttribute("aria-invalid","true"):$("f-name").removeAttribute("aria-invalid");
+  const bad=Object.keys(e).find(k=>e[k]); if(bad){ $("e-"+bad).scrollIntoView({block:"center"}); $("f-"+bad)?.focus({preventScroll:true}); return null; } return r;
+}
+$("f-name").addEventListener("input",()=>{ $("e-name").textContent=""; $("f-name").removeAttribute("aria-invalid"); });
+const asText=r=>["推薦你一間{{area}}美食","店名："+r.name,r.addr&&"地址："+r.addr,`地圖：https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`,"分類："+r.cat,r.week.some(Boolean)&&"時間："+weekText(r.week).replace(/\n/g,"，"),r.note].filter(Boolean).join("\n");
 $("form").onsubmit=e=>{ e.preventDefault(); $("sendReco").click(); };
 let sending=false;
+const oops=e=>{ $("e-send").textContent=e.message&&!(e instanceof TypeError)&&!(e instanceof SyntaxError)?e.message:"沒有存成功，你填的都還在，再按一次試試"; $("e-send").scrollIntoView({block:"nearest"}); };
 $("sendReco").onclick=async()=>{
   if(sending) return; $("e-send").textContent=""; const r=reading(); if(!r) return;
   if(!CONFIG.API){ window.open("https://line.me/R/share?text="+encodeURIComponent(asText(r)),"_blank","noopener"); return; }
-  sending=true; $("sendReco").textContent="送出中…";
-  try{ const res=await fetch(CONFIG.API,{method:"POST",body:JSON.stringify(r)}), j=await res.json(); if(!j.ok) throw 0;
-    $("form").hidden=$("recoFoot").hidden=true; $("done").hidden=false;
-    $("done").innerHTML=`<h3 style="font-size:28px;margin:10px 0">收到「${esc(r.name)}」了，謝謝${esc(r.by)}！</h3><p>確認過位置和營業時間後，就會出現在地圖上。</p><button class="btn" id="more" style="margin-top:20px">再推薦一間</button>`; $("done").focus(); $("more").onclick=()=>{ resetReco(); $("f-name").focus(); };
-  }catch{ $("e-send").textContent="沒有送出去，你填的內容都還在。請再試一次，或按「複製文字」用 LINE 傳。"; $("e-send").scrollIntoView({block:"nearest"}); }
-  sending=false; $("sendReco").textContent="送出推薦";
+  const ed=fm.mode==="edit", was=$("sendReco").textContent; sending=true; $("sendReco").textContent="儲存中…";
+  try{ const j=await ask({act:ed?"update":"add",id:fm.id,shop:r,web:$("f-web").value}); putShop(j.shop); sending=false; $("sendReco").textContent=was; openForm("add"); go(j.shop.id); toast(ed?"存好了":`「${split(j.shop.name)[0]}」加進地圖了`); }
+  catch(e){ sending=false; $("sendReco").textContent=was; oops(e); }
 };
-function resetReco(){ ["name","addr","note"].forEach(k=>$("f-"+k).value=""); pinAt=null; $("pickBtn").textContent="在地圖上標位置"; $("form").hidden=$("recoFoot").hidden=false; $("done").hidden=true; }
-function picking(on){ document.body.classList.toggle("picking",on); $("pick").hidden=!on; if(on){ map.setMaxBounds(null); map.setView(pinAt||START,17,{animate:false}); $("pickOk").focus(); } else { fence(); $("pickBtn").focus(); } }
+/* 存好的店先換進畫面，不等試算表重讀 */
+function putShop(s,gone){ const raw=(store.get("shops",null)||BUILTIN).filter(x=>x.id!==s.id), i=(store.get("shops",null)||BUILTIN).findIndex(x=>x.id===s.id); if(!gone) raw.splice(i<0?raw.length:i,0,s); store.set("shops",raw); useShops(raw); gotAt=Date.now(); syncCats(); drawPins(); }
+$("quick").onclick=async e=>{ const b=e.target.closest("button"); if(!b||sending) return; const to=b.dataset.to, id=fm.id;
+  if(to==="gone"&&!b.classList.contains("sure")){ b.classList.add("sure"); b.firstChild.data="確定歇業？"; b.querySelector("small").textContent="再按一次就拿掉"; return; }
+  sending=true; b.disabled=true; $("e-send").textContent="";
+  try{ const j=await ask({act:"state",id,to}); putShop(j.shop,j.hidden);
+    if(j.hidden){ $("form").hidden=$("recoFoot").hidden=true; $("done").hidden=false; $("done").innerHTML=`<h3 style="font-size:28px;margin:10px 0">「${esc(j.shop.name)}」拿掉了</h3><p>按錯了可以馬上放回來。</p><button class="btn" id="undo" style="margin-top:20px">放回地圖</button>`; $("done").focus(); $("undo").onclick=async()=>{ try{ const k=await ask({act:"state",id,to:"back"}); putShop(k.shop); go(id); toast("放回來了"); }catch(e){ toast(e.message||"沒有成功，再試一次"); } }; }
+    else { go(id); toast({today:"標成今天沒開，明天自動恢復",pause:"先暫停了，抽籤不會抽到",open:"恢復營業了"}[to]); }
+  }catch(e){ oops(e); } sending=false; b.disabled=false; };
+/* 在地圖上標位置：地址有寫路名，就先移到那條路 */
+const roadOf=a=>{ const g=geo.filter(g=>g.n&&g.n.length>1&&a.includes(g.n)&&/[路街道]/.test(g.n)).sort((x,y)=>y.n.length-x.n.length)[0]; if(!g) return null; const l=g.l.reduce((x,y)=>y.length>x.length?y:x); return l[l.length>>1]; };
+function picking(on){ document.body.classList.toggle("picking",on); $("pick").hidden=!on; if(on){ map.setMaxBounds(null); map.setView(pinAt||roadOf($("f-addr").value)||START,17,{animate:false}); $("pickOk").focus(); } else { fence(); $("pickBtn").focus(); } }
 $("pickBtn").onclick=()=>picking(true); $("pickNo").onclick=()=>picking(false);
-$("pickOk").onclick=()=>{ const c=map.getCenter(); if(!inTown(c.lat,c.lng)){ toast("這個位置在{{district}}外面"); return; } pinAt=c; $("pickBtn").textContent="已標好位置，點這裡重標"; $("e-addr").textContent=""; picking(false); };
+$("pickOk").onclick=()=>{ const c=map.getCenter(); if(!inTown(c.lat,c.lng)){ toast("這個位置在{{district}}外面"); return; } setPin(c); picking(false); };
 
 /* ---------- 右下角：定位、家、放大、縮小 ---------- */
 $("cIn").onclick=()=>map.zoomIn(1); $("cOut").onclick=()=>map.zoomOut(1);
@@ -791,7 +886,7 @@ $("cMe").onclick=()=>{ if(!navigator.geolocation) return toast("這個瀏覽器�
     ()=>toast("沒有取得位置，請允許瀏覽器使用定位"),{enableHighAccuracy:true,timeout:9000,maximumAge:60000}); };
 
 /* ---------- 換頁 ---------- */
-const XB=document.querySelector("button[data-back]").outerHTML, VIEWS=["pick","ticket","list","reco"], HASH={pick:"pick",ticket:"ticket",menu:"list",list:"list",book:"list",recommend:"reco"};
+const XB=document.querySelector("button[data-back]").outerHTML, VIEWS=["pick","ticket","list","reco"], HASH={pick:"pick",ticket:"ticket",menu:"list",list:"list",book:"list",recommend:"reco",add:"reco",edit:"reco"};
 const hashNow=()=>{ try{ return decodeURIComponent(location.hash.slice(1)); }catch{ return ""; } };  /* 網址壞掉時當成首頁 */
 function go(h){ if(h&&hashNow()===h) return route(); if(h){ location.hash=encodeURIComponent(h); route(); } else { history.pushState(null,"",location.pathname+location.search); route(); } }
 let routed=null;
@@ -799,6 +894,7 @@ function route(){
   routed=location.hash;
   let h=hashNow();
   if(h==="ticket"&&!won) h="pick";
+  if(h==="edit"&&fm.mode!=="edit") h=""; if(HASH[h]==="reco"&&h!=="edit"&&(fm.mode!=="add"||!$("done").hidden)) openForm("add");
   const was=view; current=shops.find(s=>s.id===h)||null; view=current?"shop":HASH[h]||"home";
   if(!$("pick").hidden) picking(false);
   for(const v of [...VIEWS,"shop"]) $("v-"+v).hidden=v!==view;
@@ -809,11 +905,10 @@ function route(){
   if(view==="ticket"&&!rolling&&was!=="ticket") mode==="choose"?renderTrio():renderTicket(was==="shop");
   if(view!=="shop") backTk=false;
   if(view==="list") renderList();
-  if(view==="reco"&&!$("done").hidden) resetReco();
     drawPins();
   if(view!=="home"&&view!==was) $("v-"+view).querySelector("h2")?.focus({preventScroll:true});
 }
-function goBack(){ go(view==="shop"&&backTk&&won?"ticket":""); }
+function goBack(){ if(view==="reco"&&fm.mode==="edit"&&shops.some(s=>s.id===fm.id)) return go(fm.id); go(view==="shop"&&backTk&&won?"ticket":""); }
 addEventListener("hashchange",()=>{ if(location.hash!==routed) route(); });
 document.addEventListener("click",e=>{ if(e.target.closest("[data-back]")) goBack(); });
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(!$("pick").hidden) picking(false); else if(view!=="home") goBack(); });
@@ -825,7 +920,7 @@ $("home").onclick=()=>{ go(""); fitAll(); };
 const cleanWeek=x=>{ const w=String(x??"").normalize("NFKC").replace(/\s/g,"").replace(/[~～–—―至到]/g,"-").replace(/[、;\/]/g,","); return /休/.test(w)?"休":w.replace(/(^|[-,])(\d:)/g,"$10$2"); };
 function useShops(a){
   const num=v=>v===""||v==null?NaN:+v;
-  shops=a.filter(s=>s&&s.id&&s.name).map(s=>({...s,id:String(s.id),name:String(s.name).trim(),cat:OLDCAT[s.cat]||s.cat||"其他",lat:num(s.lat),lng:num(s.lng),lo:+s.lo||0,hi:+s.hi||0,week:Array.isArray(s.week)?s.week.map(cleanWeek):[]}));
+  shops=a.filter(s=>s&&s.id&&s.name).map(s=>({...s,id:String(s.id),name:String(s.name).trim(),cat:OLDCAT[s.cat]||s.cat||"其他",lat:num(s.lat),lng:num(s.lng),lo:+s.lo||0,hi:+s.hi||0,off:s.off||"",week:Array.isArray(s.week)?s.week.map(cleanWeek):[]}));
 }
 let moved=false; for(const e of ["pointerdown","wheel","keydown"]) document.addEventListener(e,()=>{ moved=true; },{once:true,passive:true,capture:true});
 const saved=CONFIG.API?store.get("shops",null):null; if(Array.isArray(saved)&&saved.length) try{ useShops(saved); }catch{ shops=BUILTIN; }
@@ -856,14 +951,16 @@ function tickMinute(){ if(document.hidden) return; const g=openSig(); if(g===las
 setInterval(tickMinute,60000); document.addEventListener("visibilitychange",tickMinute);
 let gotAt=0;
 function loadShops(){ gotAt=Date.now(); fetch(CONFIG.API).then(r=>r.json()).then(j=>{
-  if(!Array.isArray(j.shops)||!j.shops.length) return;
-  const key=()=>JSON.stringify(shops.map(s=>[s.id,s.name,s.cat,s.addr,+s.lat,+s.lng,+s.lo,+s.hi,s.week,s.note,s.tel,s.by,s.pid,+s.check])), old=key();
+  if(!Array.isArray(j.shops)||!j.shops.length||sending) return;
+  const key=()=>JSON.stringify(shops.map(s=>[s.id,s.name,s.cat,s.addr,+s.lat,+s.lng,+s.lo,+s.hi,s.week,s.note,s.tel,s.by,s.pid,+s.check,s.off||""])), old=key();
   store.set("shops",j.shops); useShops(j.shops);
   if(key()===old) return;                     /* 沒有變動就不打擾正在看地圖的人 */
   drawBase(); syncCats(); const now=view==="shop"&&shops.find(s=>s.id===current.id);
   if(now){ current=now; renderShop(now); drawPins(); }
   else if(view==="reco"||view==="ticket"||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) drawPins(); else { route(); if(view==="home"&&!moved) fitAll(); }
 }).catch(()=>{}); }
+/* 從 Google 地圖的「分享」選單送過來（Android 裝到桌面後才有） */
+{ const q=new URLSearchParams(location.search), t=["title","text","url"].map(k=>q.get(k)||"").join("\n").trim(); if(CONFIG.API&&/https:\/\//.test(t)){ history.replaceState(null,"",location.pathname); openForm("add"); go("add"); $("f-link").value=(t.match(/https:\/\/\S+/)||[""])[0]; readLink(t); } }
 if(CONFIG.API){ loadShops();  /* 從桌面打開時不會重新載入，離開超過 5 分鐘再回來就自己更新名單 */
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&Date.now()-gotAt>3e5) loadShops(); }); }
 /* 網站有新版就自己換：打開時、離開再回來時各問一次。正在操作的人不打擾，同一版只換一次，避免一直重新整理 */
