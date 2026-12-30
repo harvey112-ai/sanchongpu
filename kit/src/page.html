@@ -115,6 +115,7 @@ h2:focus,#done:focus{outline:0}
 .lk{border:0;background:none;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:12px 6px;margin:-12px 0}
 
 #v-ticket{background:linear-gradient(#E98A5E,#F6B73C 62%,#FBE0AE);overflow:hidden;animation:none}
+.metro{animation:metro 9s 1.1s cubic-bezier(.3,.1,.3,1) both}@keyframes metro{from{transform:translateX(-330px)}to{transform:translateX(0)}}
 .scene{position:absolute;inset:0;width:100%;height:100%}
 .tk-h{position:relative;flex:none;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + var(--st)) 18px 8px 20px}.tk-h h2{font-size:36px}
 .mid{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 22px 18px;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center}
@@ -377,7 +378,7 @@ __DEFS__
 </section>
 
 <section class="view" id="v-ticket" hidden>
-  <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M195 340 195-120M195 340 340-90M195 340 470 20M195 340 540 180M195 340 560 340M195 340 540 500M195 340 470 680M195 340 340 820M195 340 195 900M195 340 50 820M195 340-80 680M195 340-150 500M195 340-170 340M195 340-150 180M195 340-80 20M195 340 50-90" stroke="#fff" stroke-width="16" opacity=".3"/><circle cx="292" cy="652" r="74" fill="#FFF1C4"/><g fill="none" stroke="#2B4238" stroke-width="3" stroke-linejoin="round"><path d="M-400 710H800" stroke-width="7"/><path d="M-400 686H800" stroke-width="2"/><path d="M-160 686Q-95 570-30 686M-30 686Q35 570 100 686M100 686Q165 570 230 686M230 686Q295 570 360 686M360 686Q425 570 490 686" stroke-width="5"/><path d="M35 686V628M165 686V628M295 686V628M-5 686V650M75 686V650M125 686V650M205 686V650M255 686V650M335 686V650M-5 650 35 686 75 650M125 650 165 686 205 650M255 650 295 686 335 650"/><path d="M100 710v40M230 710v40M360 710v40" stroke-width="12"/></g><path d="M-240 748q24-12 48 0t48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0V900H-240z" fill="#2B4238"/></svg>
+  <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M195 340 195-120M195 340 340-90M195 340 470 20M195 340 540 180M195 340 560 340M195 340 540 500M195 340 470 680M195 340 340 820M195 340 195 900M195 340 50 820M195 340-80 680M195 340-150 500M195 340-170 340M195 340-150 180M195 340-80 20M195 340 50-90" stroke="#fff" stroke-width="16" opacity=".3"/><circle cx="292" cy="652" r="74" fill="#FFF1C4"/>{{scene}}</svg>
   <div class="tk-h"><div><h2 id="tkH" tabindex="-1">今晚就去這間</h2><p id="tkN"></p></div><button class="x" data-back aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#2B4238" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
   <div class="mid" id="tk" aria-live="polite"></div>
   <div class="foot two" id="tkF"><button class="btn" id="again"></button><a class="btn main" id="tkGo" target="_blank" rel="noopener">帶我去</a></div>
