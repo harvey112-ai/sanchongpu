@@ -18,6 +18,7 @@ function onOpen() {
 
 /** 第一次使用請執行這個：建立兩個分頁並放入內建名單 */
 function setup() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);   // 權限少勾一項就在這裡停下來重問，不然貼 Google 地圖連結會讀不到
   const ss = SpreadsheetApp.getActive();
   if (!ss.getSheetByName('店家')) {
     const sh = ss.insertSheet('店家');
